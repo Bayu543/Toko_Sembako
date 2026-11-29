@@ -588,104 +588,142 @@ async function ensureLaragonMySQLRunning() {
 
 async function ensureTablesAndDefaultAdmin() {
   const tableDdls = [
-    `CREATE TABLE IF NOT EXISTS pengguna (
-      id_pengguna VARCHAR(20) PRIMARY KEY,
-      nama VARCHAR(100) NOT NULL,
-      username VARCHAR(50) NOT NULL UNIQUE,
-      kata_sandi_hash VARCHAR(255) NOT NULL,
-      peran ENUM('ADMIN','STAF_GUDANG') NOT NULL DEFAULT 'STAF_GUDANG',
-      jabatan_label VARCHAR(60) DEFAULT 'Pegawai Gudang',
-      no_whatsapp VARCHAR(25) DEFAULT '',
-      aktif TINYINT(1) NOT NULL DEFAULT 1,
-      terakhir_aktif VARCHAR(60) DEFAULT 'Baru terdaftar',
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
-
     `CREATE TABLE IF NOT EXISTS kategori (
-      id_kategori VARCHAR(20) PRIMARY KEY,
-      nama_kategori VARCHAR(100) NOT NULL
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+      id_kategori VARCHAR(20) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      nama_kategori VARCHAR(100) COLLATE utf8mb4_unicode_ci NOT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    `CREATE TABLE IF NOT EXISTS pengguna (
+      id_pengguna VARCHAR(30) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      nama VARCHAR(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+      username VARCHAR(80) COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
+      kata_sandi_hash VARCHAR(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+      peran ENUM('ADMIN','STAF_GUDANG') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'STAF_GUDANG',
+      jabatan_label VARCHAR(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Pegawai Gudang',
+      no_whatsapp VARCHAR(30) COLLATE utf8mb4_unicode_ci DEFAULT '',
+      aktif TINYINT(1) NOT NULL DEFAULT 1,
+      terakhir_aktif VARCHAR(80) COLLATE utf8mb4_unicode_ci DEFAULT 'Baru terdaftar',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS supplier (
-      id_supplier VARCHAR(20) PRIMARY KEY,
-      nama_perusahaan VARCHAR(120) NOT NULL,
-      kontak_pic VARCHAR(100) NOT NULL,
-      telepon VARCHAR(30) DEFAULT '',
-      kota VARCHAR(80) DEFAULT '',
+      id_supplier VARCHAR(30) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      nama_perusahaan VARCHAR(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+      kontak_pic VARCHAR(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+      telepon VARCHAR(50) COLLATE utf8mb4_unicode_ci DEFAULT '',
+      kota VARCHAR(100) COLLATE utf8mb4_unicode_ci DEFAULT '',
       pasokan INT NOT NULL DEFAULT 0,
       aktif TINYINT(1) NOT NULL DEFAULT 1,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS barang (
-      id_barang VARCHAR(40) PRIMARY KEY,
-      kode_barcode VARCHAR(60) DEFAULT NULL,
-      nama_barang VARCHAR(160) NOT NULL,
-      id_kategori VARCHAR(20) NOT NULL,
-      satuan VARCHAR(40) NOT NULL DEFAULT 'Karung',
-      lokasi_penyimpanan VARCHAR(120) DEFAULT '',
+      id_barang VARCHAR(30) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      kode_barcode VARCHAR(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      nama_barang VARCHAR(160) COLLATE utf8mb4_unicode_ci NOT NULL,
+      id_kategori VARCHAR(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+      satuan VARCHAR(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Karung',
+      lokasi_penyimpanan VARCHAR(120) COLLATE utf8mb4_unicode_ci DEFAULT '',
       harga_beli DECIMAL(15,2) NOT NULL DEFAULT 0,
       harga_jual DECIMAL(15,2) NOT NULL DEFAULT 0,
-      stok INT NOT NULL DEFAULT 0,
-      stok_minimal INT NOT NULL DEFAULT 5,
-      foto_kemasan VARCHAR(255) DEFAULT '',
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      stok DECIMAL(15,2) NOT NULL DEFAULT 0,
+      stok_minimal DECIMAL(15,2) NOT NULL DEFAULT 5,
+      foto_kemasan VARCHAR(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       CONSTRAINT fk_barang_kategori FOREIGN KEY (id_kategori) REFERENCES kategori(id_kategori) ON UPDATE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS transaksi (
-      id_transaksi VARCHAR(40) PRIMARY KEY,
+      id_transaksi VARCHAR(40) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
       tanggal DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      jenis_transaksi ENUM('Masuk','Keluar') NOT NULL,
-      catatan VARCHAR(255) DEFAULT '',
-      id_pengguna VARCHAR(20) DEFAULT NULL,
-      nama_petugas VARCHAR(100) DEFAULT 'Petugas'
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+      jenis_transaksi ENUM('Masuk','Keluar') COLLATE utf8mb4_unicode_ci NOT NULL,
+      catatan VARCHAR(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+      id_pengguna VARCHAR(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      nama_petugas VARCHAR(100) COLLATE utf8mb4_unicode_ci DEFAULT 'Petugas'
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS barang_masuk (
-      id_transaksi VARCHAR(40) PRIMARY KEY,
-      id_supplier VARCHAR(20) DEFAULT NULL,
-      nama_supplier VARCHAR(120) DEFAULT '-',
+      id_transaksi VARCHAR(40) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      id_supplier VARCHAR(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      nama_supplier VARCHAR(150) COLLATE utf8mb4_unicode_ci DEFAULT '-',
       CONSTRAINT fk_bm_transaksi FOREIGN KEY (id_transaksi) REFERENCES transaksi(id_transaksi) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS barang_keluar (
-      id_transaksi VARCHAR(40) PRIMARY KEY,
-      jenis_keluar ENUM('Terjual','Rusak','Pajangan','Penyesuaian') NOT NULL DEFAULT 'Terjual',
+      id_transaksi VARCHAR(40) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      jenis_keluar ENUM('Terjual','Rusak','Pajangan','Penyesuaian') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Terjual',
       CONSTRAINT fk_bk_transaksi FOREIGN KEY (id_transaksi) REFERENCES transaksi(id_transaksi) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS detail_transaksi (
       id_detail INT AUTO_INCREMENT PRIMARY KEY,
-      id_transaksi VARCHAR(40) NOT NULL,
-      id_barang VARCHAR(40) NOT NULL,
-      jumlah INT NOT NULL,
+      id_transaksi VARCHAR(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+      id_barang VARCHAR(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+      jumlah DECIMAL(15,2) NOT NULL,
       harga_beli_satuan DECIMAL(15,2) NOT NULL DEFAULT 0,
       harga_jual_satuan DECIMAL(15,2) NOT NULL DEFAULT 0,
       CONSTRAINT fk_dt_transaksi FOREIGN KEY (id_transaksi) REFERENCES transaksi(id_transaksi) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS notifikasi (
-      id_notif VARCHAR(40) PRIMARY KEY,
-      id_barang VARCHAR(40) NOT NULL,
-      id_admin VARCHAR(20) DEFAULT NULL,
-      jenis VARCHAR(40) DEFAULT 'Menipis',
-      pesan TEXT,
+      id_notif VARCHAR(40) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      id_barang VARCHAR(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+      id_admin VARCHAR(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+      jenis VARCHAR(60) COLLATE utf8mb4_unicode_ci DEFAULT 'Menipis',
+      pesan TEXT COLLATE utf8mb4_unicode_ci,
       waktu_kirim DATETIME DEFAULT CURRENT_TIMESTAMP,
-      status_kirim VARCHAR(60) DEFAULT 'Peringatan Stok Aktif'
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+      status_kirim VARCHAR(60) COLLATE utf8mb4_unicode_ci DEFAULT 'Peringatan Stok Aktif'
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS log_aktivitas (
-      id_log VARCHAR(40) PRIMARY KEY,
-      id_pengguna VARCHAR(20) DEFAULT NULL,
+      id_log VARCHAR(40) COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+      id_pengguna VARCHAR(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
       waktu DATETIME DEFAULT CURRENT_TIMESTAMP,
-      aktivitas TEXT,
-      hasil VARCHAR(40) DEFAULT 'BERHASIL'
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+      aktivitas TEXT COLLATE utf8mb4_unicode_ci,
+      hasil VARCHAR(50) COLLATE utf8mb4_unicode_ci DEFAULT 'BERHASIL'
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   ];
 
-  for (const ddl of tableDdls) {
-    await pool.query(ddl);
+  const conn = await pool.getConnection();
+  try {
+    await conn.query(`SET FOREIGN_KEY_CHECKS = 0`);
+
+    for (const ddl of tableDdls) {
+      try {
+        await conn.query(ddl);
+      } catch (ddlErr) {
+        if (/foreign key constraint|incompatible/i.test(ddlErr.message || '')) {
+          // Lepas FK yang tidak kompatibel dari import SQL lama lalu ulangi pembuatan tabel tanpa constraint FK
+          const fkDropStatements = [
+            `ALTER TABLE log_aktivitas DROP FOREIGN KEY fk_log_pengguna`,
+            `ALTER TABLE notifikasi DROP FOREIGN KEY fk_notif_admin`,
+            `ALTER TABLE notifikasi DROP FOREIGN KEY fk_notif_barang`,
+            `ALTER TABLE transaksi DROP FOREIGN KEY fk_transaksi_pengguna`,
+            `ALTER TABLE barang_masuk DROP FOREIGN KEY fk_bm_supplier`,
+            `ALTER TABLE barang_masuk DROP FOREIGN KEY fk_bm_transaksi`,
+            `ALTER TABLE barang_keluar DROP FOREIGN KEY fk_bk_transaksi`,
+            `ALTER TABLE detail_transaksi DROP FOREIGN KEY fk_dt_barang`,
+            `ALTER TABLE detail_transaksi DROP FOREIGN KEY fk_dt_transaksi`,
+            `ALTER TABLE barang DROP FOREIGN KEY fk_barang_kategori`,
+          ];
+          for (const dropSql of fkDropStatements) {
+            try {
+              await conn.query(dropSql);
+            } catch (_) {}
+          }
+          const ddlWithoutFk = ddl.replace(/,\s*CONSTRAINT\s+\w+\s+FOREIGN KEY[^,\n)]+/gi, '');
+          await conn.query(ddlWithoutFk);
+        } else {
+          throw ddlErr;
+        }
+      }
+    }
+  } finally {
+    try {
+      await conn.query(`SET FOREIGN_KEY_CHECKS = 1`);
+    } catch (_) {}
+    conn.release();
   }
 
   const [katCount] = await pool.query(`SELECT COUNT(*) AS cnt FROM kategori`);
@@ -704,7 +742,7 @@ async function ensureTablesAndDefaultAdmin() {
     const defaultAdminHash = hashPassword(process.env.DEFAULT_ADMIN_PASSWORD || 'admin123');
     await pool.query(
       `INSERT IGNORE INTO pengguna (id_pengguna, nama, username, kata_sandi_hash, peran, jabatan_label, no_whatsapp, aktif, terakhir_aktif)
-       VALUES ('ADM-001', 'H. Mulyono', 'mulyono', ?, 'ADMIN', 'Pemilik / Administrator', '081234567890', 1, 'Akun Utama')`,
+       VALUES ('ADM-01', 'H. Mulyono', 'mulyono', ?, 'ADMIN', 'Pemilik / Administrator', '081234567890', 1, 'Akun Utama')`,
       [defaultAdminHash]
     );
   }
