@@ -8,7 +8,7 @@
     "dev": "concurrently \"node --watch server/index.js\" \"vite\"",
     "server": "node --watch server/index.js",
     "client": "vite",
-    "build": "vite build",
+    "build": "node ./node_modules/vite/bin/vite.js build",
     "preview": "vite preview"
   },
   "dependencies": {

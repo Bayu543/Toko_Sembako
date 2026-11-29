@@ -34,11 +34,13 @@ loadDotEnv();
 const writerWasmPath = path.resolve(
   'node_modules/zxing-wasm/dist/writer/zxing_writer.wasm'
 );
-if (fs.existsSync(writerWasmPath)) {
-  prepareZXingWriter({
-    overrides: { wasmBinary: fs.readFileSync(writerWasmPath) },
-  });
-}
+try {
+  if (fs.existsSync(writerWasmPath)) {
+    prepareZXingWriter({
+      overrides: { wasmBinary: fs.readFileSync(writerWasmPath) },
+    });
+  }
+} catch (_) {}
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -49,17 +51,37 @@ const AUTH_SECRET =
 app.use(cors());
 app.use(express.json());
 
-// Konfigurasi Koneksi MySQL dari Environment (.env)
-const dbConfig = {
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'db_toko_sembako',
-  multipleStatements: true,
-};
+// Konfigurasi Koneksi MySQL / TiDB Cloud dari Environment (.env / Vercel Env)
+function buildDbConfig() {
+  const host = (process.env.DB_HOST || '127.0.0.1').trim();
+  const port = Number(process.env.DB_PORT || 3306);
+  const useSsl =
+    process.env.DB_SSL === 'true' ||
+    process.env.DB_SSL === '1' ||
+    /tidbcloud\.com|aivencloud\.com|psdb\.cloud|planetscale/i.test(host) ||
+    port === 4000;
 
+  return {
+    host,
+    port,
+    user: (process.env.DB_USER || 'root').trim(),
+    password: process.env.DB_PASSWORD || '',
+    database: (process.env.DB_NAME || 'db_toko_sembako').trim(),
+    multipleStatements: true,
+    ...(useSsl
+      ? {
+          ssl: {
+            minVersion: 'TLSv1.2',
+            rejectUnauthorized: true,
+          },
+        }
+      : {}),
+  };
+}
+
+let dbConfig = buildDbConfig();
 let pool;
+let dbInitPromise = null;
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -565,8 +587,8 @@ async function ensureLaragonMySQLRunning() {
 }
 
 async function ensureTablesAndDefaultAdmin() {
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS pengguna (
+  const tableDdls = [
+    `CREATE TABLE IF NOT EXISTS pengguna (
       id_pengguna VARCHAR(20) PRIMARY KEY,
       nama VARCHAR(100) NOT NULL,
       username VARCHAR(50) NOT NULL UNIQUE,
@@ -577,14 +599,14 @@ async function ensureTablesAndDefaultAdmin() {
       aktif TINYINT(1) NOT NULL DEFAULT 1,
       terakhir_aktif VARCHAR(60) DEFAULT 'Baru terdaftar',
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS kategori (
+    `CREATE TABLE IF NOT EXISTS kategori (
       id_kategori VARCHAR(20) PRIMARY KEY,
       nama_kategori VARCHAR(100) NOT NULL
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS supplier (
+    `CREATE TABLE IF NOT EXISTS supplier (
       id_supplier VARCHAR(20) PRIMARY KEY,
       nama_perusahaan VARCHAR(120) NOT NULL,
       kontak_pic VARCHAR(100) NOT NULL,
@@ -593,9 +615,9 @@ async function ensureTablesAndDefaultAdmin() {
       pasokan INT NOT NULL DEFAULT 0,
       aktif TINYINT(1) NOT NULL DEFAULT 1,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS barang (
+    `CREATE TABLE IF NOT EXISTS barang (
       id_barang VARCHAR(40) PRIMARY KEY,
       kode_barcode VARCHAR(60) DEFAULT NULL,
       nama_barang VARCHAR(160) NOT NULL,
@@ -609,31 +631,31 @@ async function ensureTablesAndDefaultAdmin() {
       foto_kemasan VARCHAR(255) DEFAULT '',
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       CONSTRAINT fk_barang_kategori FOREIGN KEY (id_kategori) REFERENCES kategori(id_kategori) ON UPDATE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS transaksi (
+    `CREATE TABLE IF NOT EXISTS transaksi (
       id_transaksi VARCHAR(40) PRIMARY KEY,
       tanggal DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
       jenis_transaksi ENUM('Masuk','Keluar') NOT NULL,
       catatan VARCHAR(255) DEFAULT '',
       id_pengguna VARCHAR(20) DEFAULT NULL,
       nama_petugas VARCHAR(100) DEFAULT 'Petugas'
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS barang_masuk (
+    `CREATE TABLE IF NOT EXISTS barang_masuk (
       id_transaksi VARCHAR(40) PRIMARY KEY,
       id_supplier VARCHAR(20) DEFAULT NULL,
       nama_supplier VARCHAR(120) DEFAULT '-',
       CONSTRAINT fk_bm_transaksi FOREIGN KEY (id_transaksi) REFERENCES transaksi(id_transaksi) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS barang_keluar (
+    `CREATE TABLE IF NOT EXISTS barang_keluar (
       id_transaksi VARCHAR(40) PRIMARY KEY,
       jenis_keluar ENUM('Terjual','Rusak','Pajangan','Penyesuaian') NOT NULL DEFAULT 'Terjual',
       CONSTRAINT fk_bk_transaksi FOREIGN KEY (id_transaksi) REFERENCES transaksi(id_transaksi) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS detail_transaksi (
+    `CREATE TABLE IF NOT EXISTS detail_transaksi (
       id_detail INT AUTO_INCREMENT PRIMARY KEY,
       id_transaksi VARCHAR(40) NOT NULL,
       id_barang VARCHAR(40) NOT NULL,
@@ -641,9 +663,9 @@ async function ensureTablesAndDefaultAdmin() {
       harga_beli_satuan DECIMAL(15,2) NOT NULL DEFAULT 0,
       harga_jual_satuan DECIMAL(15,2) NOT NULL DEFAULT 0,
       CONSTRAINT fk_dt_transaksi FOREIGN KEY (id_transaksi) REFERENCES transaksi(id_transaksi) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS notifikasi (
+    `CREATE TABLE IF NOT EXISTS notifikasi (
       id_notif VARCHAR(40) PRIMARY KEY,
       id_barang VARCHAR(40) NOT NULL,
       id_admin VARCHAR(20) DEFAULT NULL,
@@ -651,16 +673,20 @@ async function ensureTablesAndDefaultAdmin() {
       pesan TEXT,
       waktu_kirim DATETIME DEFAULT CURRENT_TIMESTAMP,
       status_kirim VARCHAR(60) DEFAULT 'Peringatan Stok Aktif'
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-    CREATE TABLE IF NOT EXISTS log_aktivitas (
+    `CREATE TABLE IF NOT EXISTS log_aktivitas (
       id_log VARCHAR(40) PRIMARY KEY,
       id_pengguna VARCHAR(20) DEFAULT NULL,
       waktu DATETIME DEFAULT CURRENT_TIMESTAMP,
       aktivitas TEXT,
       hasil VARCHAR(40) DEFAULT 'BERHASIL'
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-  `);
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  ];
+
+  for (const ddl of tableDdls) {
+    await pool.query(ddl);
+  }
 
   const [katCount] = await pool.query(`SELECT COUNT(*) AS cnt FROM kategori`);
   if (Number(katCount[0]?.cnt || 0) === 0) {
@@ -685,21 +711,22 @@ async function ensureTablesAndDefaultAdmin() {
 }
 
 async function initDatabase() {
+  dbConfig = buildDbConfig();
   try {
     try {
       const testConn = await mysql.createConnection(dbConfig);
       await testConn.end();
     } catch (connErr) {
-      if (connErr.code === 'ECONNREFUSED') {
+      if (connErr.code === 'ECONNREFUSED' && !process.env.VERCEL) {
         const started = await ensureLaragonMySQLRunning();
         if (!started) throw connErr;
-      } else if (connErr.code === 'ER_BAD_DB_ERROR') {
-        const rootConn = await mysql.createConnection({
-          host: dbConfig.host,
-          port: dbConfig.port,
-          user: dbConfig.user,
-          password: dbConfig.password,
-        });
+      } else if (
+        connErr.code === 'ER_BAD_DB_ERROR' ||
+        connErr.errno === 1049 ||
+        /Unknown database/i.test(connErr.message || '')
+      ) {
+        const { database, ...rootConfig } = dbConfig;
+        const rootConn = await mysql.createConnection(rootConfig);
         await rootConn.query(
           `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
         );
@@ -709,12 +736,14 @@ async function initDatabase() {
       }
     }
 
-    pool = mysql.createPool({
-      ...dbConfig,
-      waitForConnections: true,
-      connectionLimit: 10,
-      queueLimit: 0,
-    });
+    if (!pool) {
+      pool = mysql.createPool({
+        ...dbConfig,
+        waitForConnections: true,
+        connectionLimit: process.env.VERCEL ? 3 : 10,
+        queueLimit: 0,
+      });
+    }
 
     await ensureTablesAndDefaultAdmin();
     await migratePlainTextPasswords();
@@ -724,8 +753,31 @@ async function initDatabase() {
     );
   } catch (error) {
     console.error('❌ Gagal terhubung ke MySQL:', error.message);
+    throw error;
   }
 }
+
+function ensureDbReady() {
+  if (!dbInitPromise) {
+    dbInitPromise = initDatabase().catch((err) => {
+      dbInitPromise = null;
+      throw err;
+    });
+  }
+  return dbInitPromise;
+}
+
+app.use('/api', async (req, res, next) => {
+  try {
+    await ensureDbReady();
+    next();
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: `Gagal terhubung ke database (${dbConfig.host}:${dbConfig.port}): ${err.message}`,
+    });
+  }
+});
 
 // ============================================================================
 // 1. AUTENTIKASI & LOG AKTIVITAS REAL DARI MYSQL (UC-01, UC-06, FR-01, NFR-03)
@@ -3399,6 +3451,12 @@ function startHttpServer(retry = 2) {
   });
 }
 
-initDatabase().then(() => {
-  startHttpServer();
-});
+if (!process.env.VERCEL) {
+  ensureDbReady()
+    .catch(() => {})
+    .finally(() => {
+      startHttpServer();
+    });
+}
+
+export default app;
