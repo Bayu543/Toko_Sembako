@@ -109,16 +109,11 @@ export default function LoginView({
             type="submit"
             className="btn btn-block"
             disabled={isLoggingIn}
+            translate="no"
             style={{ opacity: isLoggingIn ? 0.78 : 1 }}
           >
-            {isLoggingIn ? (
-              <>
-                <RefreshCw size={15} className="spin-anim" />
-                <span>Sedang masuk...</span>
-              </>
-            ) : (
-              'Masuk'
-            )}
+            {isLoggingIn && <RefreshCw size={15} className="spin-anim" />}
+            <span>{isLoggingIn ? 'Sedang masuk...' : 'Masuk'}</span>
           </button>
         </form>
 

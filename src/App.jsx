@@ -1370,13 +1370,13 @@ export default function App() {
   };
 
   const filteredBarang = useMemo(() => {
-    return barangList.filter((b) => {
+    return (barangList || []).filter((b) => {
       const q = searchBarang.toLowerCase().trim();
       const matchSearch =
         !q ||
-        b.id_barang.toLowerCase().includes(q) ||
-        b.nama_barang.toLowerCase().includes(q) ||
-        (b.kode_barcode && b.kode_barcode.toLowerCase().includes(q));
+        String(b.id_barang || '').toLowerCase().includes(q) ||
+        String(b.nama_barang || '').toLowerCase().includes(q) ||
+        String(b.kode_barcode || '').toLowerCase().includes(q);
       const matchKat =
         filterKategori === 'Semua Kategori' ||
         b.nama_kategori === filterKategori ||
@@ -1401,13 +1401,13 @@ export default function App() {
   }, [filteredBarang, barangPage, barangPageSize, totalBarangPages]);
 
   const filteredPegawai = useMemo(() => {
-    return pegawaiList.filter((p) => {
+    return (pegawaiList || []).filter((p) => {
       const q = searchPegawai.toLowerCase().trim();
       const matchSearch =
         !q ||
-        p.nama.toLowerCase().includes(q) ||
-        p.username.toLowerCase().includes(q) ||
-        (p.jabatan_label && p.jabatan_label.toLowerCase().includes(q));
+        String(p.nama || '').toLowerCase().includes(q) ||
+        String(p.username || '').toLowerCase().includes(q) ||
+        String(p.jabatan_label || '').toLowerCase().includes(q);
       const matchStatus =
         filterStatusPegawai === 'Semua Status' ||
         (filterStatusPegawai === 'Aktif' && p.aktif) ||
@@ -1417,13 +1417,13 @@ export default function App() {
   }, [pegawaiList, searchPegawai, filterStatusPegawai]);
 
   const filteredSupplier = useMemo(() => {
-    return supplierList.filter((s) => {
+    return (supplierList || []).filter((s) => {
       const q = searchSupplier.toLowerCase().trim();
       const matchSearch =
         !q ||
-        s.nama_perusahaan.toLowerCase().includes(q) ||
-        s.kontak_pic.toLowerCase().includes(q) ||
-        s.kota.toLowerCase().includes(q);
+        String(s.nama_perusahaan || '').toLowerCase().includes(q) ||
+        String(s.kontak_pic || '').toLowerCase().includes(q) ||
+        String(s.kota || '').toLowerCase().includes(q);
       const matchStatus =
         filterStatusSupplier === 'Semua Status' ||
         (filterStatusSupplier === 'Aktif' && s.aktif) ||
@@ -1433,13 +1433,13 @@ export default function App() {
   }, [supplierList, searchSupplier, filterStatusSupplier]);
 
   const filteredTransaksi = useMemo(() => {
-    return transaksiList.filter((t) => {
+    return (transaksiList || []).filter((t) => {
       const q = searchTransaksi.toLowerCase().trim();
       const matchSearch =
         !q ||
-        t.id_transaksi.toLowerCase().includes(q) ||
-        t.nama_barang.toLowerCase().includes(q) ||
-        t.nama_petugas.toLowerCase().includes(q);
+        String(t.id_transaksi || '').toLowerCase().includes(q) ||
+        String(t.nama_barang || '').toLowerCase().includes(q) ||
+        String(t.nama_petugas || '').toLowerCase().includes(q);
       const matchStatus =
         filterJenisTransaksi === 'Semua Status' ||
         t.jenis_transaksi === filterJenisTransaksi;
@@ -1460,7 +1460,7 @@ export default function App() {
   }, [filteredTransaksi, trxPage, trxPageSize, totalTrxPages]);
 
   const kategoriStats = useMemo(() => {
-    const list = dashboardData.komposisiKategori || [];
+    const list = dashboardData?.komposisiKategori || [];
     const totalCount = list.reduce((sum, item) => sum + Number(item.jumlah_produk || 0), 0);
     return list.map((item) => {
       const pct =
@@ -1472,7 +1472,45 @@ export default function App() {
         pct,
       };
     });
-  }, [dashboardData.komposisiKategori]);
+  }, [dashboardData?.komposisiKategori]);
+
+  const filteredLaporanPenjualan = useMemo(() => {
+    const rows = laporanData?.penjualan || [];
+    if (laporanDatePreset === 'semua') return rows;
+
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+    const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+
+    return rows.filter((r) => {
+      if (!r.tanggal) return false;
+      const d = new Date(r.tanggal);
+      if (Number.isNaN(d.getTime())) return false;
+
+      if (laporanDatePreset === 'hari-ini') {
+        return d >= todayStart && d <= todayEnd;
+      }
+      if (laporanDatePreset === '7-hari') {
+        const sevenDaysAgo = new Date(todayStart.getTime() - 6 * 24 * 60 * 60 * 1000);
+        return d >= sevenDaysAgo && d <= todayEnd;
+      }
+      if (laporanDatePreset === 'bulan-ini') {
+        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+      }
+      if (laporanDatePreset === 'custom') {
+        if (laporanDateStart) {
+          const s = new Date(`${laporanDateStart}T00:00:00`);
+          if (d < s) return false;
+        }
+        if (laporanDateEnd) {
+          const e = new Date(`${laporanDateEnd}T23:59:59.999`);
+          if (d > e) return false;
+        }
+        return true;
+      }
+      return true;
+    });
+  }, [laporanData?.penjualan, laporanDatePreset, laporanDateStart, laporanDateEnd]);
 
   // ==========================================================================
   // MODE SCANNER HP -> LAPTOP (/?hp-scan=1)
@@ -1535,45 +1573,7 @@ export default function App() {
     { key: 'laporan', label: 'Laporan', icon: FileText, adminOnly: true },
   ].filter((m) => isAdmin || !m.adminOnly);
 
-  const lowStockCount = dashboardData.stokMenipis.length;
-
-  const filteredLaporanPenjualan = useMemo(() => {
-    const rows = laporanData.penjualan || [];
-    if (laporanDatePreset === 'semua') return rows;
-
-    const now = new Date();
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-    const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
-
-    return rows.filter((r) => {
-      if (!r.tanggal) return false;
-      const d = new Date(r.tanggal);
-      if (Number.isNaN(d.getTime())) return false;
-
-      if (laporanDatePreset === 'hari-ini') {
-        return d >= todayStart && d <= todayEnd;
-      }
-      if (laporanDatePreset === '7-hari') {
-        const sevenDaysAgo = new Date(todayStart.getTime() - 6 * 24 * 60 * 60 * 1000);
-        return d >= sevenDaysAgo && d <= todayEnd;
-      }
-      if (laporanDatePreset === 'bulan-ini') {
-        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
-      }
-      if (laporanDatePreset === 'custom') {
-        if (laporanDateStart) {
-          const s = new Date(`${laporanDateStart}T00:00:00`);
-          if (d < s) return false;
-        }
-        if (laporanDateEnd) {
-          const e = new Date(`${laporanDateEnd}T23:59:59.999`);
-          if (d > e) return false;
-        }
-        return true;
-      }
-      return true;
-    });
-  }, [laporanData.penjualan, laporanDatePreset, laporanDateStart, laporanDateEnd]);
+  const lowStockCount = (dashboardData?.stokMenipis || []).length;
 
   const totalOmzet = filteredLaporanPenjualan.reduce(
     (s, r) => s + Number(r.total_penjualan || 0),
@@ -1587,7 +1587,7 @@ export default function App() {
     (s, r) => s + Number(r.laba_kotor || 0),
     0
   );
-  const totalNilaiStok = laporanData.stokSisa.reduce(
+  const totalNilaiStok = (laporanData?.stokSisa || []).reduce(
     (s, b) => s + Number(b.nilai_modal || 0),
     0
   );
