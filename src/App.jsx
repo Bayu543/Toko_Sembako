@@ -22,7 +22,6 @@ import {
   Printer,
   MessageCircle,
   User,
-  Database,
 } from 'lucide-react';
 import BarcodeCameraScanner, {
   playScannerBeep,
@@ -794,28 +793,6 @@ export default function App() {
       showUiAlert('Gagal menghapus kategori.');
     } finally {
       setSavingKategori(false);
-    }
-  };
-
-  const handleDownloadDatabaseBackup = async () => {
-    try {
-      const res = await fetch('/api/backup');
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        showUiAlert(data.message || 'Gagal membuat backup database.');
-        return;
-      }
-      const jsonStr = JSON.stringify(data, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const dateStr = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `backup_toko_sembako_mulyono_${dateStr}.json`;
-      a.click();
-      showToastMsg('Backup database (.json) berhasil diunduh.');
-    } catch (_) {
-      showUiAlert('Gagal mengunduh backup database.');
     }
   };
 
@@ -3167,18 +3144,6 @@ export default function App() {
           <footer className="global-footer">
             <span>&copy; 2026 Toko Agen Sembako H. Mulyono</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              {isAdmin && (
-                <button
-                  type="button"
-                  className="footer-link"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
-                  onClick={handleDownloadDatabaseBackup}
-                  title="Unduh cadangan seluruh data gudang (.json)"
-                >
-                  <Database size={13} />
-                  <span>Backup Database (.json)</span>
-                </button>
-              )}
               <button
                 type="button"
                 className="footer-link"
