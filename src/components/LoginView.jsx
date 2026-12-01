@@ -1,5 +1,5 @@
 import React from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, RefreshCw } from 'lucide-react';
 import MulyonoSackLogo from './MulyonoSackLogo.jsx';
 
 export default function LoginView({
@@ -15,6 +15,7 @@ export default function LoginView({
   setRememberSession,
   loginError,
   setLoginError,
+  isLoggingIn = false,
   handleLoginSubmit,
 }) {
   const isStaffMode = viewMode === 'login-staff';
@@ -107,9 +108,17 @@ export default function LoginView({
           <button
             type="submit"
             className="btn btn-block"
-            onClick={(e) => handleLoginSubmit(e, viewMode)}
+            disabled={isLoggingIn}
+            style={{ opacity: isLoggingIn ? 0.78 : 1 }}
           >
-            Masuk
+            {isLoggingIn ? (
+              <>
+                <RefreshCw size={15} className="spin-anim" />
+                <span>Sedang masuk...</span>
+              </>
+            ) : (
+              'Masuk'
+            )}
           </button>
         </form>
 

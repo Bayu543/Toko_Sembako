@@ -72,6 +72,47 @@ strong {
   background: var(--primary-dark);
 }
 
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+@keyframes spin360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-anim {
+  animation: spin360 0.85s linear infinite;
+}
+
+.sync-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.sync-status-btn:hover {
+  background: #f6f6f4;
+  color: var(--text);
+}
+
+.sync-status-btn.is-syncing {
+  background: var(--primary-soft);
+  border-color: #bdd8c5;
+  color: var(--primary);
+}
+
 .btn-block {
   width: 100%;
   padding: 10px 14px;

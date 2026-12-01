@@ -68,6 +68,9 @@ function buildDbConfig() {
     password: process.env.DB_PASSWORD || '',
     database: (process.env.DB_NAME || 'db_toko_sembako').trim(),
     multipleStatements: true,
+    connectTimeout: 8000,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10000,
     ...(useSsl
       ? {
           ssl: {
@@ -82,6 +85,42 @@ function buildDbConfig() {
 let dbConfig = buildDbConfig();
 let pool;
 let dbInitPromise = null;
+
+function isTransientConnError(err) {
+  const code = String(err?.code || '');
+  const msg = String(err?.message || '');
+  return (
+    code === 'PROTOCOL_CONNECTION_LOST' ||
+    code === 'ECONNRESET' ||
+    code === 'EPIPE' ||
+    code === 'ETIMEDOUT' ||
+    /Connection lost|closed state|read ECONNRESET/i.test(msg)
+  );
+}
+
+function createResilientPool(cfg) {
+  const rawPool = mysql.createPool({
+    ...cfg,
+    waitForConnections: true,
+    connectionLimit: process.env.VERCEL ? 6 : 12,
+    maxIdle: process.env.VERCEL ? 2 : 6,
+    idleTimeout: 45000,
+    queueLimit: 0,
+  });
+
+  const origQuery = rawPool.query.bind(rawPool);
+  rawPool.query = async (...args) => {
+    try {
+      return await origQuery(...args);
+    } catch (err) {
+      if (isTransientConnError(err)) {
+        return await origQuery(...args);
+      }
+      throw err;
+    }
+  };
+  return rawPool;
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -177,6 +216,18 @@ function extractTokenFromReq(req) {
   return '';
 }
 
+// Cache singkat profil user aktif (15 detik) agar tidak query tabel pengguna berulang di request paralel
+const authUserCache = new Map();
+const AUTH_USER_CACHE_TTL_MS = 15000;
+
+function invalidateAuthUserCache(userId = null) {
+  if (userId) {
+    authUserCache.delete(String(userId));
+  } else {
+    authUserCache.clear();
+  }
+}
+
 async function requireAuth(req, res, next) {
   try {
     const token = extractTokenFromReq(req);
@@ -187,6 +238,14 @@ async function requireAuth(req, res, next) {
         message: 'Sesi login tidak ditemukan atau sudah berakhir. Silakan masuk kembali.',
       });
     }
+
+    const cacheKey = String(payload.sub);
+    const cached = authUserCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      req.user = cached.user;
+      return next();
+    }
+
     const [rows] = await pool.query(
       `SELECT id_pengguna, nama, username, peran, jabatan_label, no_whatsapp, aktif, terakhir_aktif
        FROM pengguna
@@ -196,12 +255,18 @@ async function requireAuth(req, res, next) {
     );
     const user = rows[0];
     if (!user || !user.aktif) {
+      authUserCache.delete(cacheKey);
       return res.status(401).json({
         success: false,
         message: 'Akun tidak aktif atau tidak ditemukan. Silakan masuk kembali.',
       });
     }
-    req.user = sanitizeUserRow(user);
+    const safeUser = sanitizeUserRow(user);
+    authUserCache.set(cacheKey, {
+      user: safeUser,
+      expiresAt: Date.now() + AUTH_USER_CACHE_TTL_MS,
+    });
+    req.user = safeUser;
     next();
   } catch (err) {
     return res.status(500).json({ success: false, message: err.message });
@@ -517,21 +582,23 @@ async function syncLowStockNotification(
 
 async function ensureSchemaIntegrityAndCleanup() {
   try {
-    // Pastikan ENUM barang_keluar.jenis_keluar mendukung 'Penyesuaian' untuk Stok Opname / Edit Barang
-    await pool.query(`
-      ALTER TABLE barang_keluar
-      MODIFY COLUMN jenis_keluar ENUM('Terjual','Rusak','Pajangan','Penyesuaian') NOT NULL DEFAULT 'Terjual'
-    `);
+    // Hanya jalankan ALTER TABLE bila kolom jenis_keluar belum memuat nilai 'Penyesuaian' (menghindari MDL lock saat cold start)
+    const [colRows] = await pool.query(`SHOW COLUMNS FROM barang_keluar LIKE 'jenis_keluar'`);
+    const colType = String(colRows[0]?.Type || '');
+    if (colRows.length > 0 && !colType.includes('Penyesuaian')) {
+      await pool.query(`
+        ALTER TABLE barang_keluar
+        MODIFY COLUMN jenis_keluar ENUM('Terjual','Rusak','Pajangan','Penyesuaian') NOT NULL DEFAULT 'Terjual'
+      `);
+    }
   } catch (_) {}
 
   try {
-    // Bersihkan notifikasi untuk barang yang stoknya sudah aman (> stok_minimal)
     await pool.query(`
       DELETE n FROM notifikasi n
       JOIN barang b ON n.id_barang = b.id_barang
       WHERE b.stok > b.stok_minimal
     `);
-    // Hapus duplikat notifikasi untuk id_barang yang sama (sisakan 1 terbaru per id_barang)
     const [allNotifs] = await pool.query(
       `SELECT id_notif, id_barang FROM notifikasi ORDER BY waktu_kirim DESC`
     );
@@ -751,17 +818,27 @@ async function ensureTablesAndDefaultAdmin() {
 async function initDatabase() {
   dbConfig = buildDbConfig();
   try {
+    if (!pool) {
+      pool = createResilientPool(dbConfig);
+    }
+
+    // Fast-path: Cek dalam 1 query ringan apakah database & tabel utama sudah siap (memangkas cold-start dari 22 query menjadi 1 query!)
+    let needsFullSetup = false;
     try {
-      const testConn = await mysql.createConnection(dbConfig);
-      await testConn.end();
-    } catch (connErr) {
-      if (connErr.code === 'ECONNREFUSED' && !process.env.VERCEL) {
+      const [uCheck] = await pool.query(`SELECT COUNT(*) AS cnt FROM pengguna`);
+      if (Number(uCheck[0]?.cnt || 0) === 0) {
+        needsFullSetup = true;
+      }
+    } catch (fastErr) {
+      if (fastErr.code === 'ECONNREFUSED' && !process.env.VERCEL) {
         const started = await ensureLaragonMySQLRunning();
-        if (!started) throw connErr;
+        if (!started) throw fastErr;
+        pool = createResilientPool(dbConfig);
+        needsFullSetup = true;
       } else if (
-        connErr.code === 'ER_BAD_DB_ERROR' ||
-        connErr.errno === 1049 ||
-        /Unknown database/i.test(connErr.message || '')
+        fastErr.code === 'ER_BAD_DB_ERROR' ||
+        fastErr.errno === 1049 ||
+        /Unknown database/i.test(fastErr.message || '')
       ) {
         const { database, ...rootConfig } = dbConfig;
         const rootConn = await mysql.createConnection(rootConfig);
@@ -769,23 +846,32 @@ async function initDatabase() {
           `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
         );
         await rootConn.end();
+        pool = createResilientPool(dbConfig);
+        needsFullSetup = true;
+      } else if (
+        fastErr.code === 'ER_NO_SUCH_TABLE' ||
+        fastErr.errno === 1146 ||
+        /doesn't exist/i.test(fastErr.message || '')
+      ) {
+        needsFullSetup = true;
       } else {
-        throw connErr;
+        throw fastErr;
       }
     }
 
-    if (!pool) {
-      pool = mysql.createPool({
-        ...dbConfig,
-        waitForConnections: true,
-        connectionLimit: process.env.VERCEL ? 3 : 10,
-        queueLimit: 0,
-      });
+    if (needsFullSetup) {
+      await ensureTablesAndDefaultAdmin();
+      await migratePlainTextPasswords();
+      await ensureSchemaIntegrityAndCleanup();
+    } else if (!process.env.VERCEL) {
+      // Di server lokal, jalankan pemeliharaan di latar belakang tanpa memblokir login / request pertama
+      setTimeout(() => {
+        migratePlainTextPasswords()
+          .then(() => ensureSchemaIntegrityAndCleanup())
+          .catch(() => {});
+      }, 500);
     }
 
-    await ensureTablesAndDefaultAdmin();
-    await migratePlainTextPasswords();
-    await ensureSchemaIntegrityAndCleanup();
     console.log(
       `✅ Terhubung langsung ke Database MySQL (${dbConfig.host}:${dbConfig.port} / ${dbConfig.database})`
     );
@@ -952,21 +1038,34 @@ app.post('/api/auth/login', async (req, res) => {
       });
     }
 
-    try {
-      await pool.query(`UPDATE pengguna SET terakhir_aktif = ? WHERE id_pengguna = ?`, [
-        `Hari ini, ${jamMenit}`,
-        user.id_pengguna,
-      ]);
+    const terakhirAktifStr = `Hari ini, ${jamMenit}`;
+    const safeUser = sanitizeUserRow({
+      ...user,
+      terakhir_aktif: terakhirAktifStr,
+    });
 
-      await pool.query(
-        `INSERT IGNORE INTO log_aktivitas (id_log, id_pengguna, waktu, aktivitas, hasil)
-         VALUES (?, ?, NOW(), ?, 'BERHASIL')`,
-        [
-          logId,
+    authUserCache.set(String(user.id_pengguna), {
+      user: safeUser,
+      expiresAt: Date.now() + AUTH_USER_CACHE_TTL_MS,
+    });
+
+    // Jalankan update terakhir_aktif & log_aktivitas secara paralel (1 roundtrip, bukan 2 sekuensial)
+    try {
+      await Promise.all([
+        pool.query(`UPDATE pengguna SET terakhir_aktif = ? WHERE id_pengguna = ?`, [
+          terakhirAktifStr,
           user.id_pengguna,
-          `Masuk ke ${user.peran === 'ADMIN' ? 'Portal Admin' : 'Terminal Shift Pegawai'} (${user.nama})`,
-        ]
-      );
+        ]),
+        pool.query(
+          `INSERT IGNORE INTO log_aktivitas (id_log, id_pengguna, waktu, aktivitas, hasil)
+           VALUES (?, ?, NOW(), ?, 'BERHASIL')`,
+          [
+            logId,
+            user.id_pengguna,
+            `Masuk ke ${user.peran === 'ADMIN' ? 'Portal Admin' : 'Terminal Shift Pegawai'} (${user.nama})`,
+          ]
+        ),
+      ]);
     } catch (_) {}
 
     const token = createAuthToken(user, Boolean(rememberSession));
@@ -974,7 +1073,7 @@ app.post('/api/auth/login', async (req, res) => {
     res.json({
       success: true,
       token,
-      user: sanitizeUserRow(user),
+      user: safeUser,
     });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -1055,6 +1154,7 @@ app.put('/api/auth/profile', requireAuth, async (req, res) => {
       `SELECT * FROM pengguna WHERE id_pengguna = ? LIMIT 1`,
       [userId]
     );
+    invalidateAuthUserCache(userId);
 
     res.json({
       success: true,
@@ -1835,12 +1935,16 @@ app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res)
       });
     }
 
-    // 3. Cek Paralel ke OpenFoodFacts, OpenProductsFacts, OpenBeautyFacts, & UPCitemdb
-    const [offData, opfData, obfData, upcData] = await Promise.all([
-      fetchJsonWithTimeout(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(kode)}.json`),
-      fetchJsonWithTimeout(`https://world.openproductsfacts.org/api/v2/product/${encodeURIComponent(kode)}.json`),
-      fetchJsonWithTimeout(`https://world.openbeautyfacts.org/api/v2/product/${encodeURIComponent(kode)}.json`),
-      fetchJsonWithTimeout(`https://api.upcitemdb.com/prod/trial/lookup?upc=${encodeURIComponent(kode)}`),
+    // 3. Cek Paralel ke OpenFoodFacts, OpenProductsFacts, OpenBeautyFacts, UPCitemdb & Web E-Commerce (dibatasi <= 1200ms sesuai NFR-01 <= 2 detik)
+    const [offData, opfData, obfData, upcData, webHit] = await Promise.all([
+      fetchJsonWithTimeout(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(kode)}.json`, 1100),
+      fetchJsonWithTimeout(`https://world.openproductsfacts.org/api/v2/product/${encodeURIComponent(kode)}.json`, 1100),
+      fetchJsonWithTimeout(`https://world.openbeautyfacts.org/api/v2/product/${encodeURIComponent(kode)}.json`, 1100),
+      fetchJsonWithTimeout(`https://api.upcitemdb.com/prod/trial/lookup?upc=${encodeURIComponent(kode)}`, 1100),
+      Promise.race([
+        searchWebForBarcodeName(kode),
+        new Promise((resolve) => setTimeout(() => resolve(null), 1200)),
+      ]),
     ]);
 
     let detectedName = '';
@@ -1890,14 +1994,11 @@ app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res)
       }
     }
 
-    // 4. Bila belum ditemukan di API di atas, cari otomatis lewat pencarian web e-commerce Indonesia
-    if (!detectedName) {
-      const webHit = await searchWebForBarcodeName(kode);
-      if (webHit && webHit.title) {
-        detectedName = webHit.title;
-        detectedWebPrice = webHit.price || 0;
-        detectedSource = 'Katalog Retail & E-Commerce Indonesia';
-      }
+    // 4. Bila belum ditemukan di API di atas, gunakan hasil pencarian web e-commerce Indonesia
+    if (!detectedName && webHit && webHit.title) {
+      detectedName = webHit.title;
+      detectedWebPrice = webHit.price || 0;
+      detectedSource = 'Katalog Retail & E-Commerce Indonesia';
     }
 
     // 5. Bila masih belum ditemukan di katalog online, kenali dari Prefix GS1 Produsen Indonesia & otomatis isi semua field
@@ -2039,6 +2140,22 @@ app.post('/api/barang', requireAdmin, async (req, res) => {
       await conn.rollback();
       return res.status(400).json({
         message: 'Nama barang, harga beli, dan harga jual wajib diisi.',
+      });
+    }
+
+    if (
+      Number.isNaN(Number(harga_beli)) ||
+      Number.isNaN(Number(harga_jual)) ||
+      Number.isNaN(Number(stok)) ||
+      Number.isNaN(Number(stok_minimal)) ||
+      Number(harga_beli) < 0 ||
+      Number(harga_jual) < 0 ||
+      Number(stok) < 0 ||
+      Number(stok_minimal) < 0
+    ) {
+      await conn.rollback();
+      return res.status(400).json({
+        message: 'Harga beli, harga jual, stok, dan stok minimal tidak boleh bernilai negatif.',
       });
     }
 
@@ -2259,6 +2376,22 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
     const newStok = Number(stok);
     const oldStok = Number(oldItem.stok);
     const diffStok = newStok - oldStok;
+
+    if (
+      Number.isNaN(Number(harga_beli)) ||
+      Number.isNaN(Number(harga_jual)) ||
+      Number.isNaN(newStok) ||
+      Number.isNaN(Number(stok_minimal)) ||
+      Number(harga_beli) < 0 ||
+      Number(harga_jual) < 0 ||
+      newStok < 0 ||
+      Number(stok_minimal) < 0
+    ) {
+      await conn.rollback();
+      return res.status(400).json({
+        message: 'Harga beli, harga jual, stok, dan stok minimal tidak boleh bernilai negatif.',
+      });
+    }
 
     await conn.query(
       `UPDATE barang
@@ -2577,6 +2710,7 @@ app.put('/api/pegawai/:id', requireAdmin, async (req, res) => {
     );
 
     const [updated] = await pool.query(`SELECT * FROM pengguna WHERE id_pengguna = ?`, [id]);
+    invalidateAuthUserCache(id);
     res.json({
       message: 'Data akun pegawai berhasil diperbarui.',
       pegawai: sanitizeUserRow(updated[0]),
@@ -2596,6 +2730,7 @@ app.patch('/api/pegawai/:id/status', requireAdmin, async (req, res) => {
       });
     }
     await pool.query(`UPDATE pengguna SET aktif = ? WHERE id_pengguna = ?`, [aktif ? 1 : 0, id]);
+    invalidateAuthUserCache(id);
     res.json({ message: `Status akun berhasil diperbarui menjadi ${aktif ? 'Aktif' : 'Nonaktif'}.` });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -2607,6 +2742,7 @@ app.delete('/api/pegawai/:id', requireAdmin, async (req, res) => {
   try {
     await conn.beginTransaction();
     const { id } = req.params;
+    invalidateAuthUserCache(id);
 
     if (req.user && req.user.id_pengguna === id) {
       await conn.rollback();
@@ -2699,8 +2835,8 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
     const {
       nama_perusahaan,
       kontak_pic,
-      telepon,
-      kota,
+      telepon = '',
+      kota = '',
       pasokan = 0,
       aktif = 1,
     } = req.body;
@@ -2715,7 +2851,15 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
     await pool.query(
       `INSERT INTO supplier (id_supplier, nama_perusahaan, kontak_pic, telepon, kota, pasokan, aktif)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [id_supplier, nama_perusahaan.trim(), kontak_pic.trim(), telepon, kota, Number(pasokan), aktif ? 1 : 0]
+      [
+        id_supplier,
+        nama_perusahaan.trim(),
+        kontak_pic.trim(),
+        String(telepon ?? '').trim(),
+        String(kota ?? '').trim(),
+        Number(pasokan) || 0,
+        aktif ? 1 : 0,
+      ]
     );
     await syncSupplierPasokanCount(pool, id_supplier);
 
@@ -2731,12 +2875,27 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
 app.put('/api/supplier/:id', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
-    const { nama_perusahaan, kontak_pic, telepon, kota, pasokan, aktif } = req.body;
+    const {
+      nama_perusahaan,
+      kontak_pic,
+      telepon = '',
+      kota = '',
+      pasokan = 0,
+      aktif = 1,
+    } = req.body;
     await pool.query(
       `UPDATE supplier
        SET nama_perusahaan = ?, kontak_pic = ?, telepon = ?, kota = ?, pasokan = ?, aktif = ?
        WHERE id_supplier = ?`,
-      [nama_perusahaan, kontak_pic, telepon, kota, Number(pasokan), aktif ? 1 : 0, id]
+      [
+        nama_perusahaan,
+        kontak_pic,
+        String(telepon ?? '').trim(),
+        String(kota ?? '').trim(),
+        Number(pasokan) || 0,
+        aktif ? 1 : 0,
+        id,
+      ]
     );
     const [updated] = await pool.query(`SELECT * FROM supplier WHERE id_supplier = ?`, [id]);
     res.json({ message: 'Data supplier berhasil diperbarui.', supplier: updated[0] });
@@ -3092,59 +3251,40 @@ app.delete('/api/notifikasi', requireAuth, async (req, res) => {
 });
 
 // ============================================================================
-// 6. DASHBOARD & LAPORAN 100% REAL DARI DATABASE MYSQL (UC-09, UC-10, UC-11, UC-12)
+// 6. DASHBOARD, LAPORAN, & BOOTSTRAP PARALEL 1-REQUEST (UC-09..12)
 // ============================================================================
-app.get('/api/dashboard', requireAuth, async (req, res) => {
-  try {
-    const [barangRows] = await pool.query(`
-      SELECT b.*, k.nama_kategori
-      FROM barang b
-      LEFT JOIN kategori k ON b.id_kategori = k.id_kategori
-      ORDER BY b.stok ASC
-    `);
+async function buildDashboardPayload(preloadedBarangRows = null) {
+  const barangQueryPromise = preloadedBarangRows
+    ? Promise.resolve([preloadedBarangRows])
+    : pool.query(`
+        SELECT b.*, k.nama_kategori
+        FROM barang b
+        LEFT JOIN kategori k ON b.id_kategori = k.id_kategori
+        ORDER BY b.stok ASC
+      `);
 
-    const stokMenipis = barangRows
-      .filter((b) => Number(b.stok) <= Number(b.stok_minimal))
-      .map((b) => ({
-        ...b,
-        status_stok:
-          Number(b.stok) <= Number(b.stok_minimal) * 0.5 ? 'Krisis' : 'Menipis',
-      }));
-
-    // Hitung KPI Real dari MySQL
-    const totalProduk = barangRows.length;
-    const totalStokFisik = barangRows.reduce((acc, b) => acc + Number(b.stok || 0), 0);
-
-    const [penjualanRows] = await pool.query(`
-      SELECT 
-        COALESCE(SUM(dt.jumlah * dt.harga_jual_satuan), 0) AS total_nilai_penjualan,
-        COUNT(DISTINCT t.id_transaksi) AS total_trx_penjualan
-      FROM transaksi t
-      JOIN barang_keluar bk ON t.id_transaksi = bk.id_transaksi
-      JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
-      WHERE bk.jenis_keluar = 'Terjual'
-    `);
-
-    const [masukRows] = await pool.query(`
-      SELECT 
-        COALESCE(SUM(dt.jumlah), 0) AS total_qty_masuk,
-        COUNT(DISTINCT t.id_transaksi) AS total_trx_masuk
+  const [
+    [rawBarangRows],
+    [kpiTrxRows],
+    [komposisiRows],
+    [trenRows],
+    [notifikasiRows],
+    [logRows],
+  ] = await Promise.all([
+    barangQueryPromise,
+    pool.query(`
+      SELECT
+        COALESCE(SUM(CASE WHEN bk.jenis_keluar = 'Terjual' THEN dt.jumlah * dt.harga_jual_satuan ELSE 0 END), 0) AS total_nilai_penjualan,
+        COUNT(DISTINCT CASE WHEN bk.jenis_keluar = 'Terjual' THEN t.id_transaksi END) AS total_trx_penjualan,
+        COALESCE(SUM(CASE WHEN t.jenis_transaksi = 'Masuk' THEN dt.jumlah ELSE 0 END), 0) AS total_qty_masuk,
+        COUNT(DISTINCT CASE WHEN t.jenis_transaksi = 'Masuk' THEN t.id_transaksi END) AS total_trx_masuk,
+        COALESCE(SUM(CASE WHEN t.jenis_transaksi = 'Keluar' THEN dt.jumlah ELSE 0 END), 0) AS total_qty_keluar,
+        COUNT(DISTINCT CASE WHEN t.jenis_transaksi = 'Keluar' THEN t.id_transaksi END) AS total_trx_keluar
       FROM transaksi t
       JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
-      WHERE t.jenis_transaksi = 'Masuk'
-    `);
-
-    const [keluarRows] = await pool.query(`
-      SELECT 
-        COALESCE(SUM(dt.jumlah), 0) AS total_qty_keluar,
-        COUNT(DISTINCT t.id_transaksi) AS total_trx_keluar
-      FROM transaksi t
-      JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
-      WHERE t.jenis_transaksi = 'Keluar'
-    `);
-
-    // Komposisi Kategori Real dari tabel barang & kategori
-    const [komposisiRows] = await pool.query(`
+      LEFT JOIN barang_keluar bk ON t.id_transaksi = bk.id_transaksi
+    `),
+    pool.query(`
       SELECT 
         k.id_kategori,
         k.nama_kategori,
@@ -3155,10 +3295,8 @@ app.get('/api/dashboard', requireAuth, async (req, res) => {
       LEFT JOIN barang b ON k.id_kategori = b.id_kategori
       GROUP BY k.id_kategori, k.nama_kategori
       ORDER BY nilai_persediaan DESC, jumlah_produk DESC
-    `);
-
-    // Tren Penjualan Real per Bulan dari MySQL
-    const [trenRows] = await pool.query(`
+    `),
+    pool.query(`
       SELECT 
         DATE_FORMAT(t.tanggal, '%b %Y') AS label_bulan,
         DATE_FORMAT(t.tanggal, '%Y-%m') AS ym,
@@ -3170,51 +3308,72 @@ app.get('/api/dashboard', requireAuth, async (req, res) => {
       GROUP BY ym, label_bulan
       ORDER BY ym ASC
       LIMIT 12
-    `);
-
-    const [notifikasiRows] = await pool.query(
+    `),
+    pool.query(
       `SELECT n.*, b.nama_barang FROM notifikasi n LEFT JOIN barang b ON n.id_barang = b.id_barang ORDER BY n.waktu_kirim DESC LIMIT 15`
-    );
+    ),
+    pool.query(`SELECT * FROM log_aktivitas ORDER BY waktu DESC LIMIT 20`),
+  ]);
 
-    const [logRows] = await pool.query(
-      `SELECT * FROM log_aktivitas ORDER BY waktu DESC LIMIT 20`
-    );
+  const barangSortedByStok = [...rawBarangRows].sort((a, b) => Number(a.stok) - Number(b.stok));
+  const stokMenipis = barangSortedByStok
+    .filter((b) => Number(b.stok) <= Number(b.stok_minimal))
+    .map((b) => ({
+      ...b,
+      status_stok: Number(b.stok) <= Number(b.stok_minimal) * 0.5 ? 'Krisis' : 'Menipis',
+    }));
 
-    res.json({
-      stokMenipis,
-      totalProdukDb: totalProduk,
-      stats: {
-        totalProduk,
-        totalStokFisik,
-        totalNilaiPenjualan: Number(penjualanRows[0]?.total_nilai_penjualan || 0),
-        totalTrxPenjualan: Number(penjualanRows[0]?.total_trx_penjualan || 0),
-        totalQtyMasuk: Number(masukRows[0]?.total_qty_masuk || 0),
-        totalTrxMasuk: Number(masukRows[0]?.total_trx_masuk || 0),
-        totalQtyKeluar: Number(keluarRows[0]?.total_qty_keluar || 0),
-        totalTrxKeluar: Number(keluarRows[0]?.total_trx_keluar || 0),
-      },
-      komposisiKategori: komposisiRows,
-      trenPenjualan: trenRows,
-      notifikasi: notifikasiRows,
-      logAktivitas: logRows,
-    });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
+  const totalProduk = rawBarangRows.length;
+  const totalStokFisik = rawBarangRows.reduce((acc, b) => acc + Number(b.stok || 0), 0);
+  const kpi = kpiTrxRows[0] || {};
 
-app.get('/api/laporan', requireAdmin, async (req, res) => {
-  try {
-    const [stokSisa] = await pool.query(`
-      SELECT b.*, k.nama_kategori,
-             (b.stok * b.harga_beli) AS nilai_modal,
-             (b.stok * b.harga_jual) AS nilai_jual
-      FROM barang b
-      LEFT JOIN kategori k ON b.id_kategori = k.id_kategori
-      ORDER BY k.nama_kategori ASC, b.nama_barang ASC
-    `);
+  return {
+    stokMenipis,
+    totalProdukDb: totalProduk,
+    stats: {
+      totalProduk,
+      totalStokFisik,
+      totalNilaiPenjualan: Number(kpi.total_nilai_penjualan || 0),
+      totalTrxPenjualan: Number(kpi.total_trx_penjualan || 0),
+      totalQtyMasuk: Number(kpi.total_qty_masuk || 0),
+      totalTrxMasuk: Number(kpi.total_trx_masuk || 0),
+      totalQtyKeluar: Number(kpi.total_qty_keluar || 0),
+      totalTrxKeluar: Number(kpi.total_trx_keluar || 0),
+    },
+    komposisiKategori: komposisiRows,
+    trenPenjualan: trenRows,
+    notifikasi: notifikasiRows,
+    logAktivitas: logRows,
+  };
+}
 
-    const [penjualan] = await pool.query(`
+async function buildLaporanPayload(preloadedBarangRows = null) {
+  const stokSisaPromise = preloadedBarangRows
+    ? Promise.resolve([
+        [...preloadedBarangRows]
+          .map((b) => ({
+            ...b,
+            nilai_modal: Number(b.stok || 0) * Number(b.harga_beli || 0),
+            nilai_jual: Number(b.stok || 0) * Number(b.harga_jual || 0),
+          }))
+          .sort(
+            (a, b) =>
+              String(a.nama_kategori || '').localeCompare(String(b.nama_kategori || '')) ||
+              String(a.nama_barang || '').localeCompare(String(b.nama_barang || ''))
+          ),
+      ])
+    : pool.query(`
+        SELECT b.*, k.nama_kategori,
+               (b.stok * b.harga_beli) AS nilai_modal,
+               (b.stok * b.harga_jual) AS nilai_jual
+        FROM barang b
+        LEFT JOIN kategori k ON b.id_kategori = k.id_kategori
+        ORDER BY k.nama_kategori ASC, b.nama_barang ASC
+      `);
+
+  const [[stokSisa], [penjualan]] = await Promise.all([
+    stokSisaPromise,
+    pool.query(`
       SELECT 
         t.id_transaksi,
         t.tanggal,
@@ -3237,12 +3396,118 @@ app.get('/api/laporan', requireAdmin, async (req, res) => {
       LEFT JOIN kategori k ON b.id_kategori = k.id_kategori
       WHERE bk.jenis_keluar = 'Terjual'
       ORDER BY t.tanggal DESC
-    `);
+    `),
+  ]);
+
+  return { stokSisa, penjualan };
+}
+
+// Endpoint terpadu 1-request saat masuk ke Dashboard agar tidak memicu 7 serverless cold-start terpisah
+app.get('/api/bootstrap', requireAuth, async (req, res) => {
+  try {
+    const isAdmin = req.user?.peran === 'ADMIN';
+
+    const [
+      [barangRows],
+      [kategoriRows],
+      [supplierRows],
+      [transaksiRows],
+      pegawaiRes,
+    ] = await Promise.all([
+      pool.query(`
+        SELECT b.*, k.nama_kategori
+        FROM barang b
+        LEFT JOIN kategori k ON b.id_kategori = k.id_kategori
+        ORDER BY b.created_at DESC, b.id_barang ASC
+      `),
+      pool.query(`SELECT * FROM kategori ORDER BY id_kategori ASC`),
+      pool.query(`
+        SELECT
+          s.*,
+          GREATEST(
+            s.pasokan,
+            (
+              SELECT COUNT(DISTINCT dt.id_barang)
+              FROM barang_masuk bm
+              JOIN detail_transaksi dt ON bm.id_transaksi = dt.id_transaksi
+              WHERE bm.id_supplier = s.id_supplier
+                 OR LOWER(TRIM(bm.nama_supplier)) = LOWER(TRIM(s.nama_perusahaan))
+            )
+          ) AS pasokan_aktual
+        FROM supplier s
+        ORDER BY s.created_at DESC, s.id_supplier ASC
+      `),
+      pool.query(`
+        SELECT 
+          t.id_transaksi,
+          t.tanggal,
+          t.jenis_transaksi,
+          t.catatan,
+          t.id_pengguna,
+          t.nama_petugas,
+          dt.id_detail,
+          dt.id_barang,
+          b.nama_barang,
+          b.satuan,
+          dt.jumlah,
+          dt.harga_beli_satuan,
+          dt.harga_jual_satuan,
+          bk.jenis_keluar,
+          bm.nama_supplier
+        FROM transaksi t
+        JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
+        JOIN barang b ON dt.id_barang = b.id_barang
+        LEFT JOIN barang_keluar bk ON t.id_transaksi = bk.id_transaksi
+        LEFT JOIN barang_masuk bm ON t.id_transaksi = bm.id_transaksi
+        ORDER BY t.tanggal DESC, dt.id_detail DESC
+        LIMIT 500 OFFSET 0
+      `),
+      isAdmin
+        ? pool.query(`
+            SELECT id_pengguna, nama, username, peran, jabatan_label, no_whatsapp, aktif, terakhir_aktif, created_at
+            FROM pengguna
+            ORDER BY created_at ASC
+          `)
+        : Promise.resolve([[]]),
+    ]);
+
+    const [dashboard, laporan] = await Promise.all([
+      buildDashboardPayload(barangRows),
+      isAdmin ? buildLaporanPayload(barangRows) : Promise.resolve({ stokSisa: [], penjualan: [] }),
+    ]);
 
     res.json({
-      stokSisa,
-      penjualan,
+      success: true,
+      user: req.user,
+      barang: barangRows,
+      kategori: kategoriRows,
+      pegawai: (pegawaiRes[0] || []).map(sanitizeUserRow),
+      supplier: supplierRows.map((r) => ({
+        ...r,
+        pasokan: Number(r.pasokan_aktual ?? r.pasokan ?? 0),
+      })),
+      transaksi: transaksiRows,
+      dashboard,
+      laporan,
     });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+app.get('/api/dashboard', requireAuth, async (req, res) => {
+  try {
+    const payload = await buildDashboardPayload();
+    res.json(payload);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+app.get('/api/laporan', requireAdmin, async (req, res) => {
+  try {
+    const payload = await buildLaporanPayload();
+    res.json(payload);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

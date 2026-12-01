@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ScanBarcode,
   Bell,
@@ -53,6 +53,7 @@ import {
   saveStoredAuthSession,
   clearStoredAuthSession,
   installAuthFetchInterceptor,
+  fetchJsonWithRetry,
 } from './utils/authSession.js';
 
 installAuthFetchInterceptor();
@@ -101,6 +102,9 @@ export default function App() {
   const [showPass, setShowPass] = useState(false);
   const [rememberSession, setRememberSession] = useState(true);
   const [loginError, setLoginError] = useState('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [isSyncingData, setIsSyncingData] = useState(false);
+  const fetchSeqRef = useRef(0);
 
   const [barangList, setBarangList] = useState([]);
   const [kategoriList, setKategoriList] = useState([]);
@@ -278,78 +282,139 @@ export default function App() {
     if (!activeSession?.token) return;
     const role = roleOverride || activeSession.user?.peran || portalRoleView;
     const isAdminRole = role === 'ADMIN';
-    const shouldFetch = (key) => !targets || targets.includes(key);
+    const seqId = ++fetchSeqRef.current;
 
+    setIsSyncingData(true);
     try {
-      const [resBarang, resKat, resPeg, resSup, resTrx, resDash, resLap] =
-        await Promise.all([
-          shouldFetch('barang') ? fetch('/api/barang') : Promise.resolve({ ok: false }),
-          shouldFetch('kategori') ? fetch('/api/kategori') : Promise.resolve({ ok: false }),
-          isAdminRole && shouldFetch('pegawai')
-            ? fetch('/api/pegawai')
-            : Promise.resolve({ ok: false }),
-          shouldFetch('supplier') ? fetch('/api/supplier') : Promise.resolve({ ok: false }),
-          shouldFetch('transaksi') ? fetch('/api/transaksi') : Promise.resolve({ ok: false }),
-          shouldFetch('dashboard') ? fetch('/api/dashboard') : Promise.resolve({ ok: false }),
-          isAdminRole && shouldFetch('laporan')
-            ? fetch('/api/laporan')
-            : Promise.resolve({ ok: false }),
-        ]);
+      // Saat muat penuh (login awal / buka ulang aplikasi / tombol muat ulang), ambil semuanya lewat 1 request /api/bootstrap!
+      if (!targets) {
+        try {
+          const bootRes = await fetchJsonWithRetry(
+            '/api/bootstrap',
+            {},
+            { timeoutMs: 12000, retries: 1 }
+          );
 
-      if (resBarang.status === 401 || resDash.status === 401 || resTrx.status === 401) {
+          if (bootRes.status === 401) {
+            clearStoredAuthSession();
+            setViewMode('login-admin');
+            setLoginError('Sesi login Anda telah berakhir. Silakan masuk kembali.');
+            return;
+          }
+
+          if (bootRes.ok && bootRes.data?.success) {
+            if (seqId !== fetchSeqRef.current) return;
+            const d = bootRes.data;
+            if (d.user) {
+              setCurrentUser(d.user);
+              setPortalRoleView(d.user.peran);
+            }
+            if (Array.isArray(d.barang)) {
+              setBarangList(d.barang);
+              if (d.barang.length > 0) {
+                setSelectedScanBarangId((prev) => prev || d.barang[0].id_barang);
+              }
+            }
+            if (Array.isArray(d.kategori)) setKategoriList(d.kategori);
+            if (Array.isArray(d.pegawai)) setPegawaiList(d.pegawai);
+            if (Array.isArray(d.supplier)) {
+              setSupplierList(d.supplier);
+              if (d.supplier.length > 0) {
+                setScanPageSupplier((prev) => prev || d.supplier[0].nama_perusahaan);
+              }
+            }
+            if (Array.isArray(d.transaksi)) setTransaksiList(d.transaksi);
+            if (d.dashboard) setDashboardData(d.dashboard);
+            if (d.laporan) setLaporanData(d.laporan);
+            return;
+          }
+        } catch (_) {
+          // Lanjut ke fallback individual endpoint di bawah bila /api/bootstrap gagal
+        }
+      }
+
+      const shouldFetch = (key) => !targets || targets.includes(key);
+
+      // Gunakan Promise.allSettled agar 1 endpoint yang lambat/gagal tidak pernah membuat dashboard macet ("stack")
+      const settled = await Promise.allSettled([
+        shouldFetch('barang')
+          ? fetchJsonWithRetry('/api/barang', {}, { timeoutMs: 10000, retries: 1 })
+          : Promise.resolve(null),
+        shouldFetch('kategori')
+          ? fetchJsonWithRetry('/api/kategori', {}, { timeoutMs: 10000, retries: 1 })
+          : Promise.resolve(null),
+        isAdminRole && shouldFetch('pegawai')
+          ? fetchJsonWithRetry('/api/pegawai', {}, { timeoutMs: 10000, retries: 1 })
+          : Promise.resolve(null),
+        shouldFetch('supplier')
+          ? fetchJsonWithRetry('/api/supplier', {}, { timeoutMs: 10000, retries: 1 })
+          : Promise.resolve(null),
+        shouldFetch('transaksi')
+          ? fetchJsonWithRetry('/api/transaksi', {}, { timeoutMs: 10000, retries: 1 })
+          : Promise.resolve(null),
+        shouldFetch('dashboard')
+          ? fetchJsonWithRetry('/api/dashboard', {}, { timeoutMs: 10000, retries: 1 })
+          : Promise.resolve(null),
+        isAdminRole && shouldFetch('laporan')
+          ? fetchJsonWithRetry('/api/laporan', {}, { timeoutMs: 10000, retries: 1 })
+          : Promise.resolve(null),
+      ]);
+
+      if (seqId !== fetchSeqRef.current) return;
+
+      const unwrap = (idx) =>
+        settled[idx]?.status === 'fulfilled' ? settled[idx].value : null;
+
+      const resBarang = unwrap(0);
+      const resKat = unwrap(1);
+      const resPeg = unwrap(2);
+      const resSup = unwrap(3);
+      const resTrx = unwrap(4);
+      const resDash = unwrap(5);
+      const resLap = unwrap(6);
+
+      if (
+        resBarang?.status === 401 ||
+        resDash?.status === 401 ||
+        resTrx?.status === 401
+      ) {
         clearStoredAuthSession();
         setViewMode('login-admin');
         setLoginError('Sesi login Anda telah berakhir. Silakan masuk kembali.');
         return;
       }
 
-      if (resBarang.ok) {
-        const bData = await resBarang.json();
-        setBarangList(bData);
-        if (bData.length > 0 && !selectedScanBarangId) {
-          setSelectedScanBarangId(bData[0].id_barang);
+      if (resBarang?.ok && Array.isArray(resBarang.data)) {
+        setBarangList(resBarang.data);
+        if (resBarang.data.length > 0) {
+          setSelectedScanBarangId((prev) => prev || resBarang.data[0].id_barang);
         }
       }
-      if (resKat.ok) setKategoriList(await resKat.json());
-      if (resPeg.ok) setPegawaiList(await resPeg.json());
-      if (resSup.ok) {
-        const sData = await resSup.json();
-        setSupplierList(sData);
-        if (sData.length > 0 && !scanPageSupplier) {
-          setScanPageSupplier(sData[0].nama_perusahaan);
+      if (resKat?.ok && Array.isArray(resKat.data)) setKategoriList(resKat.data);
+      if (resPeg?.ok && Array.isArray(resPeg.data)) setPegawaiList(resPeg.data);
+      if (resSup?.ok && Array.isArray(resSup.data)) {
+        setSupplierList(resSup.data);
+        if (resSup.data.length > 0) {
+          setScanPageSupplier((prev) => prev || resSup.data[0].nama_perusahaan);
         }
       }
-      if (resTrx.ok) setTransaksiList(await resTrx.json());
-      if (resDash.ok) setDashboardData(await resDash.json());
-      if (resLap.ok) setLaporanData(await resLap.json());
+      if (resTrx?.ok && Array.isArray(resTrx.data)) setTransaksiList(resTrx.data);
+      if (resDash?.ok && resDash.data) setDashboardData(resDash.data);
+      if (resLap?.ok && resLap.data) setLaporanData(resLap.data);
     } catch (error) {
       console.error('Gagal memuat data:', error);
+    } finally {
+      if (seqId === fetchSeqRef.current) {
+        setIsSyncingData(false);
+      }
     }
   };
 
   useEffect(() => {
     const stored = getStoredAuthSession();
     if (!stored?.token) return;
-
-    (async () => {
-      try {
-        const res = await fetch('/api/auth/me');
-        if (!res.ok) {
-          clearStoredAuthSession();
-          setViewMode('login-admin');
-          return;
-        }
-        const data = await res.json();
-        if (data?.success && data?.user) {
-          setCurrentUser(data.user);
-          setPortalRoleView(data.user.peran);
-          setViewMode('app');
-          fetchAllData(data.user.peran);
-        }
-      } catch (_) {
-        fetchAllData(stored.user?.peran);
-      }
-    })();
+    // Langsung muat semua data & verifikasi sesi lewat 1 request /api/bootstrap (tanpa double roundtrip /api/auth/me)
+    fetchAllData(stored.user?.peran);
   }, []);
 
   const marginCalculation = useMemo(() => {
@@ -366,6 +431,7 @@ export default function App() {
 
   const handleLoginSubmit = async (e, mode) => {
     if (e && e.preventDefault) e.preventDefault();
+    if (isLoggingIn) return;
     setLoginError('');
 
     const activeMode = mode || viewMode;
@@ -376,21 +442,25 @@ export default function App() {
       return;
     }
 
+    setIsLoggingIn(true);
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          identifier: loginId.trim(),
-          password: loginPassword.trim(),
-          portalType: isStaff ? 'Shift Pegawai' : 'Portal Admin',
-          rememberSession,
-        }),
-      });
+      const { ok, data } = await fetchJsonWithRetry(
+        '/api/auth/login',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            identifier: loginId.trim(),
+            password: loginPassword.trim(),
+            portalType: isStaff ? 'Shift Pegawai' : 'Portal Admin',
+            rememberSession,
+          }),
+        },
+        { timeoutMs: 12000, retries: 1 }
+      );
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setLoginError(data.message || 'Username atau kata sandi salah.');
+      if (!ok || !data?.success) {
+        setLoginError(data?.message || 'Username atau kata sandi salah.');
         return;
       }
 
@@ -414,8 +484,14 @@ export default function App() {
       setActiveMenu(data.user.peran === 'STAF_GUDANG' ? 'scan' : 'dashboard');
       showToastMsg(`Masuk sebagai ${data.user.nama}`);
       fetchAllData(data.user.peran);
-    } catch (_) {
-      setLoginError('Tidak bisa terhubung ke server. Pastikan server sudah dijalankan.');
+    } catch (err) {
+      if (err?.name === 'AbortError') {
+        setLoginError('Koneksi ke server terlalu lama (timeout). Silakan klik Masuk sekali lagi.');
+      } else {
+        setLoginError('Tidak bisa terhubung ke server. Pastikan server atau koneksi internet aktif.');
+      }
+    } finally {
+      setIsLoggingIn(false);
     }
   };
 
@@ -1430,6 +1506,7 @@ export default function App() {
         setRememberSession={setRememberSession}
         loginError={loginError}
         setLoginError={setLoginError}
+        isLoggingIn={isLoggingIn}
         handleLoginSubmit={handleLoginSubmit}
       />
     );
@@ -1640,6 +1717,15 @@ export default function App() {
           <header className="content-topbar">
             <h1 className="topbar-title">{MENU_TITLES[activeMenu] || 'Dashboard'}</h1>
             <div className="topbar-actions-right">
+              <button
+                type="button"
+                className={`sync-status-btn ${isSyncingData ? 'is-syncing' : ''}`}
+                title="Muat ulang data terbaru dari server"
+                onClick={() => fetchAllData()}
+              >
+                <RefreshCw size={13} className={isSyncingData ? 'spin-anim' : ''} />
+                <span>{isSyncingData ? 'Memuat data...' : 'Segarkan'}</span>
+              </button>
               <span className="topbar-date">{todayFullStr}</span>
               <button
                 type="button"

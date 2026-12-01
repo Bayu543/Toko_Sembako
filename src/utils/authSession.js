@@ -56,3 +56,48 @@ export function installAuthFetchInterceptor() {
     };
   }
 }
+
+export async function fetchJsonWithRetry(
+  url,
+  options = {},
+  { timeoutMs = 12000, retries = 1 } = {}
+) {
+  let lastError = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        ...options,
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+
+      const rawText = await res.text();
+      let data = null;
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          data = null;
+        }
+      }
+
+      // Retry sekali otomatis bila terkena cold-start timeout / gateway 502/503/504
+      if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < retries) {
+        await new Promise((r) => setTimeout(r, 350));
+        continue;
+      }
+
+      return { ok: res.ok, status: res.status, data };
+    } catch (err) {
+      clearTimeout(timer);
+      lastError = err;
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, 350));
+        continue;
+      }
+    }
+  }
+  throw lastError || new Error('Gagal terhubung ke server.');
+}
