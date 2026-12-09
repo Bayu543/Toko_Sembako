@@ -32,4 +32,13 @@ export function buildWhatsAppUrl(rawPhone, text = '') {
   return `https://wa.me/${digits}${encodedText ? `?text=${encodedText}` : ''}`;
 }
 
-export const SATUAN_OPTIONS = ['Karung', 'Dus/Karton', 'Sak', 'Peti Kayu', 'Pcs', 'Bal'];
+export const SATUAN_OPTIONS = [
+  'Karung',
+  'Dus/Karton',
+  'Kilogram',
+  'Pcs',
+  'Renceng',
+  'Sak',
+  'Peti Kayu',
+  'Bal',
+];

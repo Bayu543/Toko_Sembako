@@ -164,6 +164,7 @@ export default function App() {
     harga_jual: '',
     stok: 0,
     stok_minimal: 5,
+    foto_kemasan: '',
   });
 
   const [showPegawaiModal, setShowPegawaiModal] = useState(false);
@@ -621,6 +622,7 @@ export default function App() {
       harga_jual: '',
       stok: 1,
       stok_minimal: 5,
+      foto_kemasan: '',
     });
     setShowModalCamera(Boolean(withCameraOpen));
     setShowBarangModal(true);
@@ -647,8 +649,35 @@ export default function App() {
       harga_jual: Number(b.harga_jual),
       stok: Number(b.stok),
       stok_minimal: Number(b.stok_minimal || 5),
+      foto_kemasan: b.foto_kemasan || '',
     });
     setShowBarangModal(true);
+  };
+
+  const handleFotoKemasanFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 220;
+        const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round((img.width || maxDim) * scale));
+        const h = Math.max(1, Math.round((img.height || maxDim) * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          setBarangForm((prev) => ({ ...prev, foto_kemasan: dataUrl }));
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveBarang = async (e) => {
@@ -852,16 +881,24 @@ export default function App() {
   };
 
   const handleExportCSV = () => {
+    const isAdminUser = portalRoleView === 'ADMIN';
     const headers = [
-      'SKU,Barcode,Nama Barang,Kategori,Satuan,Lokasi,Harga Beli,Harga Jual,Stok,Stok Minimum',
+      isAdminUser
+        ? 'SKU,Barcode,Nama Barang,Kategori,Satuan,Lokasi,Harga Beli,Harga Jual,Stok,Stok Minimum'
+        : 'SKU,Barcode,Nama Barang,Kategori,Satuan,Lokasi,Harga Jual,Stok,Stok Minimum',
     ];
-    const rows = filteredBarang.map(
-      (b) =>
-        `"${b.id_barang}","${b.kode_barcode || ''}","${b.nama_barang}","${
-          b.nama_kategori || ''
-        }","${b.satuan}","${b.lokasi_penyimpanan || ''}",${b.harga_beli},${
-          b.harga_jual
-        },${b.stok},${b.stok_minimal}`
+    const rows = filteredBarang.map((b) =>
+      isAdminUser
+        ? `"${b.id_barang}","${b.kode_barcode || ''}","${b.nama_barang}","${
+            b.nama_kategori || ''
+          }","${b.satuan}","${b.lokasi_penyimpanan || ''}",${b.harga_beli ?? 0},${
+            b.harga_jual
+          },${b.stok},${b.stok_minimal}`
+        : `"${b.id_barang}","${b.kode_barcode || ''}","${b.nama_barang}","${
+            b.nama_kategori || ''
+          }","${b.satuan}","${b.lokasi_penyimpanan || ''}",${b.harga_jual},${b.stok},${
+            b.stok_minimal
+          }`
     );
     const csv = [...headers, ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1959,7 +1996,7 @@ export default function App() {
                       <th>SKU</th>
                       <th>Nama Barang</th>
                       <th>Kategori</th>
-                      <th className="num">Harga Beli</th>
+                      {isAdmin && <th className="num">Harga Beli</th>}
                       <th className="num">Harga Jual</th>
                       <th className="num">Stok</th>
                       <th style={{ textAlign: 'right' }}>Aksi</th>
@@ -1968,7 +2005,7 @@ export default function App() {
                   <tbody>
                     {paginatedBarang.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="empty-cell">
+                        <td colSpan={isAdmin ? 7 : 6} className="empty-cell">
                           {barangList.length === 0
                             ? 'Belum ada barang. Klik "Tambah Barang" untuk mulai.'
                             : 'Tidak ada barang yang cocok.'}
@@ -1984,11 +2021,47 @@ export default function App() {
                           <tr key={b.id_barang}>
                             <td className="mono">{b.id_barang}</td>
                             <td>
-                              <div>{b.nama_barang}</div>
-                              {info && <div className="cell-sub">{info}</div>}
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                                {b.foto_kemasan ? (
+                                  <img
+                                    src={b.foto_kemasan}
+                                    alt={b.nama_barang}
+                                    style={{
+                                      width: 34,
+                                      height: 34,
+                                      objectFit: 'cover',
+                                      borderRadius: 5,
+                                      border: '1px solid var(--border)',
+                                      flexShrink: 0,
+                                    }}
+                                  />
+                                ) : (
+                                  <div
+                                    style={{
+                                      width: 34,
+                                      height: 34,
+                                      borderRadius: 5,
+                                      border: '1px solid var(--border-soft)',
+                                      background: '#f5f6f3',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      color: 'var(--muted)',
+                                      flexShrink: 0,
+                                    }}
+                                    title="Belum ada foto kemasan"
+                                  >
+                                    <Package size={15} />
+                                  </div>
+                                )}
+                                <div>
+                                  <div>{b.nama_barang}</div>
+                                  {info && <div className="cell-sub">{info}</div>}
+                                </div>
+                              </div>
                             </td>
                             <td>{b.nama_kategori || '-'}</td>
-                            <td className="num">{formatRP(b.harga_beli)}</td>
+                            {isAdmin && <td className="num">{formatRP(b.harga_beli)}</td>}
                             <td className="num">{formatRP(b.harga_jual)}</td>
                             <td className={`num ${isLow ? 'text-danger' : ''}`}>
                               {Number(b.stok)} {b.satuan}
@@ -2204,17 +2277,33 @@ export default function App() {
                     <>
                       <div className="scanned-product-banner">
                         <div className="scanned-product-head">
-                          <div>
-                            <h3>{activeScannedBarang.nama_barang}</h3>
-                            <div className="scanned-meta-badges">
-                              <span>{activeScannedBarang.nama_kategori || '-'}</span>
-                              <span>SKU {activeScannedBarang.id_barang}</span>
-                              {activeScannedBarang.kode_barcode && (
-                                <span>Barcode {activeScannedBarang.kode_barcode}</span>
-                              )}
-                              {cleanLokasi(activeScannedBarang.lokasi_penyimpanan) && (
-                                <span>Lokasi: {activeScannedBarang.lokasi_penyimpanan}</span>
-                              )}
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                            {activeScannedBarang.foto_kemasan && (
+                              <img
+                                src={activeScannedBarang.foto_kemasan}
+                                alt={activeScannedBarang.nama_barang}
+                                style={{
+                                  width: 48,
+                                  height: 48,
+                                  objectFit: 'cover',
+                                  borderRadius: 6,
+                                  border: '1px solid var(--border)',
+                                  flexShrink: 0,
+                                }}
+                              />
+                            )}
+                            <div>
+                              <h3>{activeScannedBarang.nama_barang}</h3>
+                              <div className="scanned-meta-badges">
+                                <span>{activeScannedBarang.nama_kategori || '-'}</span>
+                                <span>SKU {activeScannedBarang.id_barang}</span>
+                                {activeScannedBarang.kode_barcode && (
+                                  <span>Barcode {activeScannedBarang.kode_barcode}</span>
+                                )}
+                                {cleanLokasi(activeScannedBarang.lokasi_penyimpanan) && (
+                                  <span>Lokasi: {activeScannedBarang.lokasi_penyimpanan}</span>
+                                )}
+                              </div>
                             </div>
                           </div>
                           {isAdmin && (
@@ -2250,12 +2339,14 @@ export default function App() {
                             {Number(activeScannedBarang.stok_minimal)} {activeScannedBarang.satuan}
                           </div>
                         </div>
-                        <div className="scanned-stat-box">
-                          <div className="scanned-stat-label">Harga beli</div>
-                          <div className="scanned-stat-val">
-                            {formatRupiahNormal(activeScannedBarang.harga_beli)}
+                        {isAdmin && (
+                          <div className="scanned-stat-box">
+                            <div className="scanned-stat-label">Harga beli</div>
+                            <div className="scanned-stat-val">
+                              {formatRupiahNormal(activeScannedBarang.harga_beli)}
+                            </div>
                           </div>
-                        </div>
+                        )}
                         <div className="scanned-stat-box">
                           <div className="scanned-stat-label">Harga jual</div>
                           <div className="scanned-stat-val">
@@ -3475,6 +3566,63 @@ export default function App() {
                         {sat}
                       </button>
                     ))}
+                  </div>
+                </div>
+
+                <div className="komoditas-field" style={{ marginTop: 12 }}>
+                  <div className="komoditas-field-label-row">
+                    <label className="komoditas-label">Foto kemasan (opsional)</label>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    {barangForm.foto_kemasan ? (
+                      <img
+                        src={barangForm.foto_kemasan}
+                        alt="Preview kemasan"
+                        style={{
+                          width: 48,
+                          height: 48,
+                          objectFit: 'cover',
+                          borderRadius: 6,
+                          border: '1px solid var(--border)',
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{
+                          width: 48,
+                          height: 48,
+                          borderRadius: 6,
+                          border: '1px dashed var(--border)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: 'var(--muted)',
+                        }}
+                      >
+                        <Package size={18} />
+                      </div>
+                    )}
+                    <label className="btn-outline-action" style={{ cursor: 'pointer' }}>
+                      <Camera size={14} />
+                      <span>Pilih / Ambil Foto</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        style={{ display: 'none' }}
+                        onChange={handleFotoKemasanFileChange}
+                      />
+                    </label>
+                    {barangForm.foto_kemasan && (
+                      <button
+                        type="button"
+                        className="btn-outline-action"
+                        onClick={() => setBarangForm((prev) => ({ ...prev, foto_kemasan: '' }))}
+                      >
+                        <X size={14} />
+                        <span>Hapus Foto</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 

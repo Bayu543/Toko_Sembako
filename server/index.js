@@ -43,13 +43,20 @@ try {
 } catch (_) {}
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = Number(process.env.PORT || 3001);
 const HTTPS_PORT = Number(process.env.HTTPS_PORT || 3443);
 const AUTH_SECRET =
   process.env.AUTH_SECRET || 'toko-agen-sembako-hmulyono-wms-secret-key-2026';
 
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '4mb' }));
 
 // Konfigurasi Koneksi MySQL / TiDB Cloud dari Environment (.env / Vercel Env)
 function buildDbConfig() {
@@ -164,6 +171,19 @@ function sanitizeUserRow(u) {
     ...safeUser,
     aktif: Boolean(u.aktif),
   };
+}
+
+// NFR-03: Data harga beli hanya boleh diakses oleh akun Admin
+function sanitizeBarangForRole(row, peran) {
+  if (!row || peran === 'ADMIN') return row;
+  const { harga_beli, ...safeRow } = row;
+  return { ...safeRow, harga_beli: null };
+}
+
+function sanitizeTransaksiForRole(row, peran) {
+  if (!row || peran === 'ADMIN') return row;
+  const { harga_beli_satuan, ...safeRow } = row;
+  return { ...safeRow, harga_beli_satuan: null };
 }
 
 function createAuthToken(user, remember = true) {
@@ -591,6 +611,13 @@ async function ensureSchemaIntegrityAndCleanup() {
         MODIFY COLUMN jenis_keluar ENUM('Terjual','Rusak','Pajangan','Penyesuaian') NOT NULL DEFAULT 'Terjual'
       `);
     }
+    const [fotoColRows] = await pool.query(`SHOW COLUMNS FROM barang LIKE 'foto_kemasan'`);
+    const fotoColType = String(fotoColRows[0]?.Type || '').toLowerCase();
+    if (fotoColRows.length > 0 && !fotoColType.includes('text')) {
+      await pool.query(
+        `ALTER TABLE barang MODIFY COLUMN foto_kemasan MEDIUMTEXT COLLATE utf8mb4_unicode_ci`
+      );
+    }
   } catch (_) {}
 
   try {
@@ -899,6 +926,27 @@ app.use('/api', async (req, res, next) => {
     res.status(500).json({
       success: false,
       message: `Gagal terhubung ke database (${dbConfig.host}:${dbConfig.port}): ${err.message}`,
+    });
+  }
+});
+
+// Endpoint Health-Check untuk verifikasi kesiapan peluncuran & pemantauan produksi
+app.get('/api/health', async (req, res) => {
+  const startedAt = Date.now();
+  try {
+    await pool.query('SELECT 1 AS ok');
+    res.json({
+      status: 'ok',
+      database: 'connected',
+      latencyMs: Date.now() - startedAt,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    res.status(503).json({
+      status: 'degraded',
+      database: 'disconnected',
+      message: err.message,
+      timestamp: new Date().toISOString(),
     });
   }
 });
@@ -1447,7 +1495,7 @@ app.get('/api/barang', requireAuth, async (req, res) => {
 
     sql += ` ORDER BY b.created_at DESC, b.id_barang ASC`;
     const [rows] = await pool.query(sql, params);
-    res.json(rows);
+    res.json(rows.map((r) => sanitizeBarangForRole(r, req.user?.peran)));
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -2107,7 +2155,7 @@ app.get('/api/barang/barcode/:kode', requireAuth, async (req, res) => {
         message: 'Barcode ini belum terdaftar.',
       });
     }
-    res.json({ found: true, barang: rows[0] });
+    res.json({ found: true, barang: sanitizeBarangForRole(rows[0], req.user?.peran) });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -2951,7 +2999,7 @@ app.get('/api/transaksi', requireAuth, async (req, res) => {
     `,
       [limit, offset]
     );
-    res.json(rows);
+    res.json(rows.map((r) => sanitizeTransaksiForRole(r, req.user?.peran)));
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -3476,18 +3524,27 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
       isAdmin ? buildLaporanPayload(barangRows) : Promise.resolve({ stokSisa: [], penjualan: [] }),
     ]);
 
+    const safeBarangRows = barangRows.map((r) => sanitizeBarangForRole(r, req.user?.peran));
+    const safeTransaksiRows = transaksiRows.map((r) => sanitizeTransaksiForRole(r, req.user?.peran));
+    const safeDashboard = {
+      ...dashboard,
+      stokMenipis: (dashboard.stokMenipis || []).map((r) =>
+        sanitizeBarangForRole(r, req.user?.peran)
+      ),
+    };
+
     res.json({
       success: true,
       user: req.user,
-      barang: barangRows,
+      barang: safeBarangRows,
       kategori: kategoriRows,
       pegawai: (pegawaiRes[0] || []).map(sanitizeUserRow),
       supplier: supplierRows.map((r) => ({
         ...r,
         pasokan: Number(r.pasokan_aktual ?? r.pasokan ?? 0),
       })),
-      transaksi: transaksiRows,
-      dashboard,
+      transaksi: safeTransaksiRows,
+      dashboard: safeDashboard,
       laporan,
     });
   } catch (err) {
@@ -3498,7 +3555,12 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
 app.get('/api/dashboard', requireAuth, async (req, res) => {
   try {
     const payload = await buildDashboardPayload();
-    res.json(payload);
+    res.json({
+      ...payload,
+      stokMenipis: (payload.stokMenipis || []).map((r) =>
+        sanitizeBarangForRole(r, req.user?.peran)
+      ),
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -3755,11 +3817,8 @@ function startHttpServer(retry = 2) {
 }
 
 if (!process.env.VERCEL) {
-  ensureDbReady()
-    .catch(() => {})
-    .finally(() => {
-      startHttpServer();
-    });
+  startHttpServer();
+  ensureDbReady().catch(() => {});
 }
 
 export default app;
