@@ -160,6 +160,26 @@ async function safeRollback(conn) {
   } catch (_) {}
 }
 
+function sendServerError(res, err, fallbackMessage = 'Terjadi kesalahan internal pada server.', extra = {}) {
+  const code = err?.code || '';
+  const errno = err?.errno;
+  console.error('[API ERROR]', code || errno || '', err?.message || err);
+
+  if (code === 'ER_NO_REFERENCED_ROW_2' || errno === 1452) {
+    return res.status(400).json({ ...extra, message: 'Data referensi yang dipilih tidak ditemukan.' });
+  }
+  if (code === 'ER_DUP_ENTRY' || errno === 1062) {
+    return res.status(409).json({ ...extra, message: 'Data yang dimasukkan sudah terdaftar.' });
+  }
+  if (code === 'ER_DATA_TOO_LONG' || errno === 1406) {
+    return res.status(400).json({ ...extra, message: 'Panjang data melebihi batas yang diizinkan.' });
+  }
+  if (code === 'ER_TRUNCATED_WRONG_VALUE' || errno === 1292 || errno === 1366) {
+    return res.status(400).json({ ...extra, message: 'Format nilai data tidak valid.' });
+  }
+  return res.status(500).json({ ...extra, message: fallbackMessage });
+}
+
 function isValidFotoKemasan(value) {
   if (value === undefined || value === null || value === '') return true;
   if (typeof value !== 'string') return false;
@@ -389,7 +409,7 @@ async function requireAuth(req, res, next) {
     req.user = safeUser;
     next();
   } catch (err) {
-    return res.status(500).json({ success: false, message: err.message });
+    return sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 }
 
@@ -1091,9 +1111,10 @@ app.use('/api', async (req, res, next) => {
     await ensureDbReady();
     next();
   } catch (err) {
+    console.error('[DB INIT ERROR]', err?.code || '', err?.message || err);
     res.status(500).json({
       success: false,
-      message: `Gagal terhubung ke database (${dbConfig.host}:${dbConfig.port}): ${err.message}`,
+      message: 'Gagal terhubung ke database. Silakan coba lagi beberapa saat.',
     });
   }
 });
@@ -1110,10 +1131,11 @@ app.get('/api/health', async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
+    console.error('[HEALTH ERROR]', err?.code || '', err?.message || err);
     res.status(503).json({
       status: 'degraded',
       database: 'disconnected',
-      message: err.message,
+      message: 'Koneksi database belum tersedia.',
       timestamp: new Date().toISOString(),
     });
   }
@@ -1292,7 +1314,7 @@ app.post('/api/auth/login', async (req, res) => {
       user: safeUser,
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 });
 
@@ -1380,7 +1402,7 @@ app.put('/api/auth/profile', requireAuth, async (req, res) => {
       user: sanitizeUserRow(updatedRows[0]),
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 });
 
@@ -1406,7 +1428,7 @@ app.get('/api/kategori', requireAuth, async (req, res) => {
     const [rows] = await pool.query(`SELECT * FROM kategori ORDER BY id_kategori ASC`);
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -1433,7 +1455,7 @@ app.post('/api/kategori', requireAdmin, async (req, res) => {
     ]);
     res.status(201).json({ id_kategori, nama_kategori: cleanName });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -1466,7 +1488,7 @@ app.put('/api/kategori/:id', requireAdmin, async (req, res) => {
       message: `Kategori ${id_kategori} berhasil diubah menjadi "${cleanName}".`,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -1492,7 +1514,7 @@ app.delete('/api/kategori/:id', requireAdmin, async (req, res) => {
     await pool.query(`DELETE FROM kategori WHERE id_kategori = ?`, [id_kategori]);
     res.json({ message: `Kategori ${id_kategori} berhasil dihapus.` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -1582,7 +1604,7 @@ app.get('/api/barcode-svg/:code', requireAuth, async (req, res) => {
       svg,
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 });
 
@@ -1636,7 +1658,7 @@ app.get('/api/backup', requireAdmin, async (req, res) => {
       },
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 });
 
@@ -1666,7 +1688,7 @@ app.get('/api/barang', requireAuth, async (req, res) => {
     const [rows] = await pool.query(sql, params);
     res.json(rows.map((r) => sanitizeBarangForRole(r, req.user?.peran)));
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -2311,7 +2333,7 @@ app.get('/api/barcode-identify/:kode', barcodeIdentifyRateLimiter, requireAuthOr
       },
     });
   } catch (err) {
-    res.status(500).json({ recognized: false, message: err.message });
+    sendServerError(res, err, 'Gagal mengidentifikasi barcode saat ini.', { recognized: false });
   }
 });
 
@@ -2336,7 +2358,7 @@ app.get('/api/barang/barcode/:kode', requireAuth, async (req, res) => {
     }
     res.json({ found: true, barang: sanitizeBarangForRole(rows[0], req.user?.peran) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -2478,7 +2500,7 @@ app.post('/api/barang', requireAdmin, async (req, res) => {
         finalId,
         finalBarcode,
         nama_barang.trim(),
-        id_kategori || 'KAT-01',
+        cleanKatId,
         satuan,
         lokasi_penyimpanan || '-',
         Number(harga_beli),
@@ -2559,7 +2581,7 @@ app.post('/api/barang', requireAdmin, async (req, res) => {
     if (err?.code === 'ER_NO_REFERENCED_ROW_2' || err?.errno === 1452) {
       return res.status(400).json({ message: 'Kategori yang dipilih tidak ditemukan.' });
     }
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   } finally {
     conn.release();
   }
@@ -2828,7 +2850,7 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
     if (err?.code === 'ER_NO_REFERENCED_ROW_2' || err?.errno === 1452) {
       return res.status(400).json({ message: 'Kategori yang dipilih tidak ditemukan.' });
     }
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   } finally {
     conn.release();
   }
@@ -2924,7 +2946,7 @@ app.delete('/api/barang/:id', requireAdmin, async (req, res) => {
     });
   } catch (err) {
     await safeRollback(conn);
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   } finally {
     conn.release();
   }
@@ -2942,7 +2964,7 @@ app.get('/api/pegawai', requireAdmin, async (req, res) => {
     );
     res.json(rows.map(sanitizeUserRow));
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3000,7 +3022,7 @@ app.post('/api/pegawai', requireAdmin, async (req, res) => {
       pegawai: sanitizeUserRow(created[0]),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3045,7 +3067,7 @@ app.put('/api/pegawai/:id', requireAdmin, async (req, res) => {
       pegawai: sanitizeUserRow(updated[0]),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3062,7 +3084,7 @@ app.patch('/api/pegawai/:id/status', requireAdmin, async (req, res) => {
     invalidateAuthUserCache(id);
     res.json({ message: `Status akun berhasil diperbarui menjadi ${aktif ? 'Aktif' : 'Nonaktif'}.` });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3149,7 +3171,7 @@ app.delete('/api/pegawai/:id', requireAdmin, async (req, res) => {
     res.json({ message: `Akun pegawai @${targetUser.username} (${targetUser.nama}) berhasil dihapus.` });
   } catch (err) {
     await safeRollback(conn);
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   } finally {
     conn.release();
   }
@@ -3183,7 +3205,7 @@ app.get('/api/supplier', requireAuth, async (req, res) => {
       }))
     );
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3225,7 +3247,7 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
     ]);
     res.status(201).json({ message: 'Supplier berhasil ditambahkan.', supplier: created[0] });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3272,7 +3294,7 @@ app.put('/api/supplier/:id', requireAdmin, async (req, res) => {
     const [updated] = await pool.query(`SELECT * FROM supplier WHERE id_supplier = ?`, [id]);
     res.json({ message: 'Data supplier berhasil diperbarui.', supplier: updated[0] });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3317,7 +3339,7 @@ app.delete('/api/supplier/:id', requireAdmin, async (req, res) => {
     res.json({ message: `Supplier "${sup.nama_perusahaan}" berhasil dihapus.` });
   } catch (err) {
     await safeRollback(conn);
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   } finally {
     conn.release();
   }
@@ -3372,7 +3394,7 @@ app.get('/api/transaksi', requireAuth, async (req, res) => {
     res.setHeader('Access-Control-Expose-Headers', 'X-Total-Count, X-Has-More');
     res.json(rows.map((r) => sanitizeTransaksiForRole(r, req.user?.peran)));
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3550,6 +3572,9 @@ app.post('/api/transaksi', requireAuth, async (req, res) => {
     });
   } catch (err) {
     await safeRollback(conn);
+    if (err?.code || err?.errno || err?.sqlState) {
+      return sendServerError(res, err, 'Transaksi gagal diproses. Silakan coba lagi.', { success: false });
+    }
     res.status(400).json({ success: false, message: err.message });
   } finally {
     conn.release();
@@ -3651,7 +3676,7 @@ app.delete('/api/transaksi/:id_detail', requireAdmin, async (req, res) => {
     });
   } catch (err) {
     await safeRollback(conn);
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   } finally {
     conn.release();
   }
@@ -3664,7 +3689,7 @@ app.delete('/api/notifikasi/:id', requireAdmin, async (req, res) => {
     await pool.query(`DELETE FROM notifikasi WHERE id_notif = ?`, [id]);
     res.json({ success: true, message: 'Peringatan stok ditandai selesai.' });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 });
 
@@ -3673,7 +3698,7 @@ app.delete('/api/notifikasi', requireAdmin, async (req, res) => {
     await pool.query(`DELETE FROM notifikasi`);
     res.json({ success: true, message: 'Semua peringatan stok telah dibersihkan.' });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 });
 
@@ -3968,7 +3993,7 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
       laporan,
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
   }
 });
 
@@ -3982,7 +4007,7 @@ app.get('/api/dashboard', requireAuth, async (req, res) => {
       ),
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -3991,7 +4016,7 @@ app.get('/api/laporan', requireAdmin, async (req, res) => {
     const payload = await buildLaporanPayload();
     res.json(payload);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -4108,7 +4133,7 @@ app.get('/api/scanner-bridge/info', requireAuth, async (req, res) => {
       connectedLaptops: scannerBridgeClients.size,
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendServerError(res, err);
   }
 });
 
@@ -4163,6 +4188,15 @@ if (fs.existsSync(distDir)) {
     next();
   });
 }
+
+// Global error handler agar payload JSON rusak atau error tak terduga tidak membocorkan stack trace HTML
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err?.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
+    return res.status(400).json({ success: false, message: 'Format data JSON tidak valid.' });
+  }
+  return sendServerError(res, err, 'Terjadi kesalahan internal pada server.', { success: false });
+});
 
 function freePortIfInUse(port) {
   if (process.platform !== 'win32') {
