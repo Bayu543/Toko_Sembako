@@ -32,6 +32,29 @@ export function buildWhatsAppUrl(rawPhone, text = '') {
   return `https://wa.me/${digits}${encodedText ? `?text=${encodedText}` : ''}`;
 }
 
+export function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function sanitizeSvgMarkup(svgStr) {
+  const raw = String(svgStr || '').trim();
+  if (!raw.startsWith('<svg')) return '';
+  return raw
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+}
+
+export function csvCell(val) {
+  const raw = String(val ?? '');
+  const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${neutralized.replace(/"/g, '""')}"`;
+}
+
 export const SATUAN_OPTIONS = [
   'Karung',
   'Dus/Karton',

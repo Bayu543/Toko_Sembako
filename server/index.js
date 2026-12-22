@@ -44,18 +44,66 @@ try {
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', process.env.VERCEL ? 1 : false);
 const PORT = Number(process.env.PORT || 3001);
 const HTTPS_PORT = Number(process.env.HTTPS_PORT || 3443);
-const AUTH_SECRET =
-  process.env.AUTH_SECRET || 'toko-agen-sembako-hmulyono-wms-secret-key-2026';
+const IS_PROD = Boolean(process.env.VERCEL || process.env.NODE_ENV === 'production');
+const AUTH_SECRET = (() => {
+  const fromEnv = (process.env.AUTH_SECRET || '').trim();
+  if (fromEnv) return fromEnv;
+  if (IS_PROD) {
+    throw new Error('AUTH_SECRET wajib disetel pada environment produksi.');
+  }
+  console.warn(
+    '⚠️ AUTH_SECRET tidak ditemukan di .env lokal — menggunakan kunci sementara per-proses.'
+  );
+  return crypto.randomBytes(32).toString('hex');
+})();
+
+const ALLOWED_CORS_ORIGINS = new Set(
+  [
+    'https://toko-sembako-one.vercel.app',
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+    ...(process.env.CORS_ORIGINS || '').split(','),
+  ]
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean)
+);
+
+function isAllowedCorsOrigin(origin) {
+  if (!origin) return true; // same-origin, Postman, curl, server-to-server
+  const clean = origin.trim().replace(/\/$/, '');
+  if (ALLOWED_CORS_ORIGINS.has(clean)) return true;
+  try {
+    const { protocol, hostname } = new URL(clean);
+    if (protocol !== 'http:' && protocol !== 'https:') return false;
+    if (hostname === 'localhost' || hostname === '127.0.0.1') return true;
+    // Izinkan jaringan LAN privat untuk jembatan scanner HP lokal
+    if (/^(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)$/.test(hostname)) {
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
 
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
+  if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   next();
 });
-app.use(cors());
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (isAllowedCorsOrigin(origin)) return callback(null, true);
+      return callback(null, false);
+    },
+  })
+);
 app.use(express.json({ limit: '4mb' }));
 
 // Konfigurasi Koneksi MySQL / TiDB Cloud dari Environment (.env / Vercel Env)
@@ -103,6 +151,30 @@ function isTransientConnError(err) {
     code === 'ETIMEDOUT' ||
     /Connection lost|closed state|read ECONNRESET/i.test(msg)
   );
+}
+
+async function safeRollback(conn) {
+  if (!conn) return;
+  try {
+    await conn.rollback();
+  } catch (_) {}
+}
+
+function isValidFotoKemasan(value) {
+  if (value === undefined || value === null || value === '') return true;
+  if (typeof value !== 'string') return false;
+  const clean = value.trim();
+  if (!clean) return true;
+  if (clean.length > 500000) return false;
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=\r\n]+$/i.test(clean)) {
+    return true;
+  }
+  try {
+    const parsed = new URL(clean);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch (_) {
+    return false;
+  }
 }
 
 function createResilientPool(cfg) {
@@ -225,12 +297,12 @@ function verifyAuthToken(token) {
   }
 }
 
-function extractTokenFromReq(req) {
+function extractTokenFromReq(req, { allowQuery = false } = {}) {
   const authHeader = req.headers.authorization || '';
   if (authHeader.startsWith('Bearer ')) {
     return authHeader.slice(7).trim();
   }
-  if (req.query && typeof req.query.token === 'string') {
+  if (allowQuery && req.query && typeof req.query.token === 'string') {
     return req.query.token.trim();
   }
   return '';
@@ -239,6 +311,31 @@ function extractTokenFromReq(req) {
 // Cache singkat profil user aktif (15 detik) agar tidak query tabel pengguna berulang di request paralel
 const authUserCache = new Map();
 const AUTH_USER_CACHE_TTL_MS = 15000;
+
+// Daftar pencabutan token saat logout (hash SHA-256 agar tidak menyimpan token mentah di memori)
+const revokedTokenHashes = new Map();
+
+function revokeAuthToken(token, expMs) {
+  if (!token) return;
+  const hash = crypto.createHash('sha256').update(token).digest('hex');
+  const now = Date.now();
+  for (const [k, exp] of revokedTokenHashes.entries()) {
+    if (exp <= now) revokedTokenHashes.delete(k);
+  }
+  revokedTokenHashes.set(hash, Number(expMs) || now + 24 * 60 * 60 * 1000);
+}
+
+function isTokenRevoked(token) {
+  if (!token) return false;
+  const hash = crypto.createHash('sha256').update(token).digest('hex');
+  const exp = revokedTokenHashes.get(hash);
+  if (!exp) return false;
+  if (exp <= Date.now()) {
+    revokedTokenHashes.delete(hash);
+    return false;
+  }
+  return true;
+}
 
 function invalidateAuthUserCache(userId = null) {
   if (userId) {
@@ -250,14 +347,17 @@ function invalidateAuthUserCache(userId = null) {
 
 async function requireAuth(req, res, next) {
   try {
-    const token = extractTokenFromReq(req);
+    const allowQuery = Boolean(req.allowQueryAuthToken);
+    const token = extractTokenFromReq(req, { allowQuery });
     const payload = verifyAuthToken(token);
-    if (!payload || !payload.sub) {
+    if (!payload || !payload.sub || isTokenRevoked(token)) {
       return res.status(401).json({
         success: false,
         message: 'Sesi login tidak ditemukan atau sudah berakhir. Silakan masuk kembali.',
       });
     }
+    req.authToken = token;
+    req.authPayload = payload;
 
     const cacheKey = String(payload.sub);
     const cached = authUserCache.get(cacheKey);
@@ -329,16 +429,88 @@ function isValidBridgePair(candidate) {
   return crypto.timingSafeEqual(a, b);
 }
 
+// Rate limiter per-IP untuk endpoint sensitif (pairing scanner HP & identifikasi barcode eksternal)
+function createIpRateLimiter({ max = 30, windowMs = 60 * 1000, message = 'Terlalu banyak permintaan. Coba lagi sebentar.' }) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const now = Date.now();
+    const ip = getClientIp(req);
+    const prev = hits.get(ip);
+    if (!prev || now - prev.windowStart > windowMs) {
+      hits.set(ip, { count: 1, windowStart: now });
+      return next();
+    }
+    prev.count += 1;
+    if (prev.count > max) {
+      const retryAfterSec = Math.max(1, Math.ceil((prev.windowStart + windowMs - now) / 1000));
+      res.setHeader('Retry-After', String(retryAfterSec));
+      return res.status(429).json({
+        success: false,
+        retryAfterSec,
+        message,
+      });
+    }
+    next();
+  };
+}
+
+const barcodeIdentifyRateLimiter = createIpRateLimiter({
+  max: 30,
+  windowMs: 60 * 1000,
+  message: 'Terlalu banyak permintaan identifikasi barcode. Tunggu 1 menit sebelum mencoba lagi.',
+});
+
+const bridgeRateLimiter = createIpRateLimiter({
+  max: 40,
+  windowMs: 60 * 1000,
+  message: 'Terlalu banyak permintaan jembatan scanner. Tunggu sebentar sebelum mencoba lagi.',
+});
+
+const pairFailureTracker = new Map();
+const MAX_PAIR_FAILS = 10;
+const PAIR_WINDOW_MS = 5 * 60 * 1000;
+const PAIR_LOCK_MS = 5 * 60 * 1000;
+
 async function requireAuthOrBridgePair(req, res, next) {
-  const token = extractTokenFromReq(req);
+  const allowQuery = req.path === '/api/scanner-bridge/stream';
+  const token = extractTokenFromReq(req, { allowQuery });
   if (token && verifyAuthToken(token)) {
+    req.allowQueryAuthToken = allowQuery;
     return requireAuth(req, res, next);
   }
+
+  const ip = getClientIp(req);
+  const now = Date.now();
+  const failEntry = pairFailureTracker.get(ip);
+  if (failEntry && failEntry.lockedUntil && failEntry.lockedUntil > now) {
+    const retryAfterSec = Math.ceil((failEntry.lockedUntil - now) / 1000);
+    return res.status(429).json({
+      success: false,
+      recognized: false,
+      retryAfterSec,
+      message: `Terlalu banyak percobaan Kode Pairing salah. Coba lagi dalam ${retryAfterSec} detik.`,
+    });
+  }
+
   const pairCandidate = extractBridgePairFromReq(req);
   if (isValidBridgePair(pairCandidate)) {
+    pairFailureTracker.delete(ip);
     req.bridgePaired = true;
     return next();
   }
+
+  if (pairCandidate) {
+    if (!failEntry || now - failEntry.firstAttemptAt > PAIR_WINDOW_MS) {
+      pairFailureTracker.set(ip, { count: 1, firstAttemptAt: now, lockedUntil: 0 });
+    } else {
+      failEntry.count += 1;
+      if (failEntry.count >= MAX_PAIR_FAILS) {
+        failEntry.lockedUntil = now + PAIR_LOCK_MS;
+      }
+      pairFailureTracker.set(ip, failEntry);
+    }
+  }
+
   return res.status(401).json({
     success: false,
     recognized: false,
@@ -353,11 +525,7 @@ const LOGIN_WINDOW_MS = 5 * 60 * 1000; // 5 menit
 const LOGIN_LOCK_MS = 3 * 60 * 1000; // Kunci 3 menit setelah 5x gagal
 
 function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim();
-  }
-  return req.socket?.remoteAddress || req.ip || 'unknown';
+  return req.ip || req.socket?.remoteAddress || 'unknown';
 }
 
 function checkLoginRateLimit(ip, identifier) {
@@ -1159,10 +1327,10 @@ app.put('/api/auth/profile', requireAuth, async (req, res) => {
 
     let nextPasswordHash = '';
     if (password_baru && password_baru.trim()) {
-      if (password_baru.trim().length < 4) {
+      if (password_baru.trim().length < 8) {
         return res.status(400).json({
           success: false,
-          message: 'Kata sandi baru minimal 4 karakter.',
+          message: 'Kata sandi baru minimal 8 karakter.',
         });
       }
       if (!password_lama || !verifyPassword(password_lama, currentDbUser.kata_sandi_hash)) {
@@ -1217,6 +1385,7 @@ app.put('/api/auth/profile', requireAuth, async (req, res) => {
 });
 
 app.post('/api/auth/logout', requireAuth, async (req, res) => {
+  revokeAuthToken(req.authToken, req.authPayload?.exp);
   try {
     const logId =
       'LOG-' + Date.now().toString().slice(-6) + '-' + Math.floor(100 + Math.random() * 900);
@@ -1922,8 +2091,18 @@ async function searchWebForBarcodeName(barcode) {
   return null;
 }
 
-// Endpoint Pengenalan Produk Otomatis saat Scan Barcode Pertama Kali (Diproteksi Token Auth atau Kode Pairing Scanner HP)
-app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res) => {
+// Endpoint Pengenalan Produk Otomatis saat Scan Barcode Pertama Kali (Diproteksi Token Auth atau Kode Pairing Scanner HP + Rate Limit)
+app.get('/api/barcode-identify/:kode', barcodeIdentifyRateLimiter, requireAuthOrBridgePair, async (req, res) => {
+  const canSeeCost = Boolean(req.user && req.user.peran === 'ADMIN');
+  const sendIdentify = (payload) => {
+    if (payload?.product && !canSeeCost) {
+      return res.json({
+        ...payload,
+        product: { ...payload.product, harga_beli: null },
+      });
+    }
+    return res.json(payload);
+  };
   try {
     const rawKode = (req.params.kode || '').trim();
     const kode = /^0\d{12}$/.test(rawKode) ? rawKode.slice(1) : rawKode;
@@ -1943,7 +2122,7 @@ app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res)
     if (dbRows.length > 0) {
       const b = dbRows[0];
       const classifiedExisting = classifyProductFromName(b.nama_barang);
-      return res.json({
+      return sendIdentify({
         recognized: true,
         alreadyInDb: true,
         source: 'Katalog Gudang H. Mulyono',
@@ -1965,7 +2144,7 @@ app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res)
     if (INDONESIAN_BARCODE_DICTIONARY[kode]) {
       const dictItem = INDONESIAN_BARCODE_DICTIONARY[kode];
       const classified = classifyProductFromName(dictItem.nama);
-      return res.json({
+      return sendIdentify({
         recognized: true,
         alreadyInDb: false,
         source: 'Katalog Barcode Sembako & FMCG Indonesia',
@@ -2058,7 +2237,7 @@ app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res)
       if (matchedPrefix) {
         const autoName = `${matchedPrefix.defaultName || matchedPrefix.brand} #${kode.slice(-4)}`;
         const classified = classifyProductFromName(autoName);
-        return res.json({
+        return sendIdentify({
           recognized: true,
           alreadyInDb: false,
           source: 'Identifikasi GS1 Produsen Indonesia',
@@ -2087,7 +2266,7 @@ app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res)
         fallbackTitle = `Produk Pangan Kemasan #${kode.slice(-4)}`;
       }
       const classifiedFallback = classifyProductFromName(fallbackTitle);
-      return res.json({
+      return sendIdentify({
         recognized: true,
         alreadyInDb: false,
         source: 'Identifikasi Standar GS1',
@@ -2115,7 +2294,7 @@ app.get('/api/barcode-identify/:kode', requireAuthOrBridgePair, async (req, res)
     } = classifyProductFromName(detectedName, detectedWebPrice);
     const id_barang = buildSkuFromNameAndBarcode(detectedName, kode);
 
-    return res.json({
+    return sendIdentify({
       recognized: true,
       alreadyInDb: false,
       source: detectedSource,
@@ -2182,10 +2361,11 @@ app.post('/api/barang', requireAdmin, async (req, res) => {
       nama_petugas = 'Admin',
       id_pengguna = null,
       nama_supplier = 'Stok Awal Gudang',
+      allow_below_cost = false,
     } = req.body;
 
     if (!nama_barang || harga_beli === undefined || harga_jual === undefined) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(400).json({
         message: 'Nama barang, harga beli, dan harga jual wajib diisi.',
       });
@@ -2201,9 +2381,38 @@ app.post('/api/barang', requireAdmin, async (req, res) => {
       Number(stok) < 0 ||
       Number(stok_minimal) < 0
     ) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(400).json({
         message: 'Harga beli, harga jual, stok, dan stok minimal tidak boleh bernilai negatif.',
+      });
+    }
+
+    // Validasi keberadaan id_kategori sebelum INSERT (menutup DEF-SQA-01 tanpa bocor skema SQL)
+    const cleanKatId = String(id_kategori || '').trim() || 'KAT-01';
+    const [katRows] = await conn.query(
+      `SELECT id_kategori FROM kategori WHERE id_kategori = ? LIMIT 1`,
+      [cleanKatId]
+    );
+    if (katRows.length === 0) {
+      await safeRollback(conn);
+      return res.status(400).json({
+        message: 'Kategori yang dipilih tidak ditemukan.',
+      });
+    }
+
+    // Peringatan margin negatif (harga jual di bawah modal) kecuali dikonfirmasi eksplisit
+    if (Number(harga_jual) < Number(harga_beli) && !allow_below_cost) {
+      await safeRollback(conn);
+      return res.status(400).json({
+        belowCost: true,
+        message: `Harga jual (Rp ${Number(harga_jual).toLocaleString('id-ID')}) lebih rendah dari harga beli modal (Rp ${Number(harga_beli).toLocaleString('id-ID')}). Konfirmasi jika memang ingin menjual di bawah modal.`,
+      });
+    }
+
+    if (!isValidFotoKemasan(foto_kemasan)) {
+      await safeRollback(conn);
+      return res.status(400).json({
+        message: 'Format foto kemasan tidak valid. Gunakan gambar JPG/PNG/WebP (maks. 500 KB) atau URL http/https yang valid.',
       });
     }
 
@@ -2222,7 +2431,7 @@ app.post('/api/barang', requireAdmin, async (req, res) => {
       );
       if (dupRows.length > 0) {
         const ex = dupRows[0];
-        await conn.rollback();
+        await safeRollback(conn);
         return res.status(409).json({
           duplicateBarcode: true,
           existingBarang: ex,
@@ -2346,7 +2555,10 @@ app.post('/api/barang', requireAdmin, async (req, res) => {
       barang: created[0],
     });
   } catch (err) {
-    await conn.rollback();
+    await safeRollback(conn);
+    if (err?.code === 'ER_NO_REFERENCED_ROW_2' || err?.errno === 1452) {
+      return res.status(400).json({ message: 'Kategori yang dipilih tidak ditemukan.' });
+    }
     res.status(500).json({ message: err.message });
   } finally {
     conn.release();
@@ -2372,6 +2584,8 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
       stok,
       stok_minimal,
       foto_kemasan,
+      expected_stok,
+      allow_below_cost = false,
     } = req.body;
 
     const [existingRows] = await conn.query(
@@ -2379,7 +2593,7 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
       [oldId]
     );
     if (existingRows.length === 0) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(404).json({ message: 'Barang tidak ditemukan.' });
     }
     const oldItem = existingRows[0];
@@ -2392,7 +2606,7 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
         [targetId, oldId]
       );
       if (idDup.length > 0) {
-        await conn.rollback();
+        await safeRollback(conn);
         return res.status(409).json({
           message: `SKU "${targetId}" sudah dipakai oleh barang "${idDup[0].nama_barang}".`,
         });
@@ -2412,7 +2626,7 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
         [finalBarcode, rawBarcode, oldId]
       );
       if (bcDup.length > 0) {
-        await conn.rollback();
+        await safeRollback(conn);
         return res.status(409).json({
           duplicateBarcode: true,
           existingBarang: bcDup[0],
@@ -2421,9 +2635,8 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
       }
     }
 
-    const newStok = Number(stok);
+    let newStok = Number(stok);
     const oldStok = Number(oldItem.stok);
-    const diffStok = newStok - oldStok;
 
     if (
       Number.isNaN(Number(harga_beli)) ||
@@ -2435,11 +2648,66 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
       newStok < 0 ||
       Number(stok_minimal) < 0
     ) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(400).json({
         message: 'Harga beli, harga jual, stok, dan stok minimal tidak boleh bernilai negatif.',
       });
     }
+
+    // Validasi keberadaan id_kategori sebelum UPDATE (menutup DEF-SQA-01 tanpa bocor skema SQL)
+    const cleanKatIdPut = String(id_kategori || '').trim() || 'KAT-01';
+    const [katRowsPut] = await conn.query(
+      `SELECT id_kategori FROM kategori WHERE id_kategori = ? LIMIT 1`,
+      [cleanKatIdPut]
+    );
+    if (katRowsPut.length === 0) {
+      await safeRollback(conn);
+      return res.status(400).json({
+        message: 'Kategori yang dipilih tidak ditemukan.',
+      });
+    }
+
+    // Peringatan margin negatif (harga jual di bawah modal) kecuali dikonfirmasi eksplisit
+    if (Number(harga_jual) < Number(harga_beli) && !allow_below_cost) {
+      await safeRollback(conn);
+      return res.status(400).json({
+        belowCost: true,
+        message: `Harga jual (Rp ${Number(harga_jual).toLocaleString('id-ID')}) lebih rendah dari harga beli modal (Rp ${Number(harga_beli).toLocaleString('id-ID')}). Konfirmasi jika memang ingin menjual di bawah modal.`,
+      });
+    }
+
+    if (!isValidFotoKemasan(foto_kemasan)) {
+      await safeRollback(conn);
+      return res.status(400).json({
+        message: 'Format foto kemasan tidak valid. Gunakan gambar JPG/PNG/WebP (maks. 500 KB) atau URL http/https yang valid.',
+      });
+    }
+
+    // Proteksi stale stock: hindari menimpa transaksi pegawai yang masuk bersamaan saat form Edit terbuka
+    let preservedConcurrentStok = false;
+    const hasExpectedStok =
+      expected_stok !== undefined &&
+      expected_stok !== null &&
+      expected_stok !== '' &&
+      !Number.isNaN(Number(expected_stok));
+    if (hasExpectedStok) {
+      const expStok = Number(expected_stok);
+      if (newStok === expStok) {
+        if (oldStok !== expStok) {
+          newStok = oldStok;
+          preservedConcurrentStok = true;
+        }
+      } else if (oldStok !== expStok) {
+        await safeRollback(conn);
+        return res.status(409).json({
+          staleStock: true,
+          currentStok: oldStok,
+          message: `Stok "${oldItem.nama_barang}" sudah berubah di server dari ${expStok} menjadi ${oldStok} ${satuan} saat form edit dibuka. Tutup lalu buka ulang form edit sebelum melakukan penyesuaian stok opname.`,
+        });
+      }
+    }
+
+    const diffStok = newStok - oldStok;
 
     await conn.query(
       `UPDATE barang
@@ -2450,7 +2718,7 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
         targetId,
         finalBarcode,
         nama_barang,
-        id_kategori || 'KAT-01',
+        cleanKatIdPut,
         satuan,
         lokasi_penyimpanan,
         Number(harga_beli),
@@ -2548,11 +2816,18 @@ app.put('/api/barang/:id', requireAdmin, async (req, res) => {
     );
 
     res.json({
-      message: `Data barang berhasil diperbarui.${adjustmentInfo}`,
+      message: `Data barang berhasil diperbarui.${adjustmentInfo}${
+        preservedConcurrentStok
+          ? ` (Stok tetap ${oldStok} ${satuan} mengikuti transaksi terbaru.)`
+          : ''
+      }`,
       barang: updated[0],
     });
   } catch (err) {
-    await conn.rollback();
+    await safeRollback(conn);
+    if (err?.code === 'ER_NO_REFERENCED_ROW_2' || err?.errno === 1452) {
+      return res.status(400).json({ message: 'Kategori yang dipilih tidak ditemukan.' });
+    }
     res.status(500).json({ message: err.message });
   } finally {
     conn.release();
@@ -2572,7 +2847,7 @@ app.delete('/api/barang/:id', requireAdmin, async (req, res) => {
       [id]
     );
     if (barangRows.length === 0) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(404).json({ message: 'Barang tidak ditemukan.' });
     }
     const item = barangRows[0];
@@ -2593,7 +2868,7 @@ app.delete('/api/barang/:id', requireAdmin, async (req, res) => {
     const trxMasuk = Number(trxStats[0]?.trx_masuk || 0);
 
     if (totalTrx > 0 && !forceDelete) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(409).json({
         hasTransactions: true,
         totalTrx,
@@ -2648,7 +2923,7 @@ app.delete('/api/barang/:id', requireAdmin, async (req, res) => {
           : `Barang "${item.nama_barang}" berhasil dihapus.`,
     });
   } catch (err) {
-    await conn.rollback();
+    await safeRollback(conn);
     res.status(500).json({ message: err.message });
   } finally {
     conn.release();
@@ -2686,6 +2961,9 @@ app.post('/api/pegawai', requireAdmin, async (req, res) => {
     const cleanUsername = (username || '').trim().replace(/^@/, '');
     if (!nama || !cleanUsername || !kata_sandi_hash) {
       return res.status(400).json({ message: 'Nama lengkap, username, dan kata sandi wajib diisi.' });
+    }
+    if (String(kata_sandi_hash).trim().length < 8) {
+      return res.status(400).json({ message: 'Kata sandi pegawai minimal 8 karakter.' });
     }
 
     const [exist] = await pool.query(`SELECT id_pengguna FROM pengguna WHERE username = ?`, [
@@ -2745,7 +3023,10 @@ app.put('/api/pegawai/:id', requireAdmin, async (req, res) => {
       }
     }
 
-    const hashedPass = kata_sandi_hash ? hashPassword(kata_sandi_hash) : '';
+    if (kata_sandi_hash && String(kata_sandi_hash).trim().length < 8) {
+      return res.status(400).json({ message: 'Kata sandi baru minimal 8 karakter.' });
+    }
+    const hashedPass = kata_sandi_hash ? hashPassword(String(kata_sandi_hash).trim()) : '';
 
     await pool.query(
       `UPDATE pengguna
@@ -2793,7 +3074,7 @@ app.delete('/api/pegawai/:id', requireAdmin, async (req, res) => {
     invalidateAuthUserCache(id);
 
     if (req.user && req.user.id_pengguna === id) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(400).json({
         message: 'Tidak dapat menghapus akun Anda sendiri yang sedang digunakan.',
       });
@@ -2804,22 +3085,50 @@ app.delete('/api/pegawai/:id', requireAdmin, async (req, res) => {
       [id]
     );
     if (targetRows.length === 0) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(404).json({ message: 'Akun pegawai tidak ditemukan.' });
     }
     const targetUser = targetRows[0];
 
-    // Alihkan referensi FK transaksi & notifikasi ke admin yang sedang login agar riwayat transaksi tetap utuh
+    const forceDelete = req.query.force === '1' || req.query.force === 'true';
+
+    // Lindungi jejak audit: jika pegawai punya riwayat transaksi, sarankan nonaktifkan akun (soft delete)
+    const [trxCountRows] = await conn.query(
+      `SELECT COUNT(*) AS cnt FROM transaksi WHERE id_pengguna = ?`,
+      [id]
+    );
+    const totalTrx = Number(trxCountRows[0]?.cnt || 0);
+    if (totalTrx > 0 && !forceDelete) {
+      await safeRollback(conn);
+      return res.status(409).json({
+        hasTransactions: true,
+        totalTrx,
+        message: `Pegawai "${targetUser.nama}" (@${targetUser.username}) memiliki ${totalTrx} riwayat transaksi. Demi keutuhan audit, disarankan menonaktifkan akun (Nonaktif) daripada menghapus permanen.`,
+      });
+    }
+
+    // Upayakan SET NULL agar id_pengguna transaksi/notifikasi tidak salah diatribusikan ke Admin;
+    // bila skema SQL lama menolak NULL (NOT NULL), baru fallback ke ID Admin.
     const fallbackAdminId = req.user?.id_pengguna || null;
-    if (fallbackAdminId) {
-      await conn.query(`UPDATE transaksi SET id_pengguna = ? WHERE id_pengguna = ?`, [
-        fallbackAdminId,
-        id,
-      ]);
-      await conn.query(`UPDATE notifikasi SET id_admin = ? WHERE id_admin = ?`, [
-        fallbackAdminId,
-        id,
-      ]);
+    try {
+      await conn.query(`UPDATE transaksi SET id_pengguna = NULL WHERE id_pengguna = ?`, [id]);
+    } catch (_) {
+      if (fallbackAdminId) {
+        await conn.query(`UPDATE transaksi SET id_pengguna = ? WHERE id_pengguna = ?`, [
+          fallbackAdminId,
+          id,
+        ]);
+      }
+    }
+    try {
+      await conn.query(`UPDATE notifikasi SET id_admin = NULL WHERE id_admin = ?`, [id]);
+    } catch (_) {
+      if (fallbackAdminId) {
+        await conn.query(`UPDATE notifikasi SET id_admin = ? WHERE id_admin = ?`, [
+          fallbackAdminId,
+          id,
+        ]);
+      }
     }
     await conn.query(`UPDATE log_aktivitas SET id_pengguna = NULL WHERE id_pengguna = ?`, [id]);
     await conn.query(`DELETE FROM pengguna WHERE id_pengguna = ?`, [id]);
@@ -2839,7 +3148,7 @@ app.delete('/api/pegawai/:id', requireAdmin, async (req, res) => {
     await conn.commit();
     res.json({ message: `Akun pegawai @${targetUser.username} (${targetUser.nama}) berhasil dihapus.` });
   } catch (err) {
-    await conn.rollback();
+    await safeRollback(conn);
     res.status(500).json({ message: err.message });
   } finally {
     conn.release();
@@ -2922,7 +3231,7 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
 
 app.put('/api/supplier/:id', requireAdmin, async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = decodeURIComponent(req.params.id);
     const {
       nama_perusahaan,
       kontak_pic,
@@ -2931,13 +3240,28 @@ app.put('/api/supplier/:id', requireAdmin, async (req, res) => {
       pasokan = 0,
       aktif = 1,
     } = req.body;
+
+    if (!nama_perusahaan || !String(nama_perusahaan).trim() || !kontak_pic || !String(kontak_pic).trim()) {
+      return res.status(400).json({
+        message: 'Nama perusahaan dan nama kontak wajib diisi.',
+      });
+    }
+
+    const [exist] = await pool.query(
+      `SELECT id_supplier FROM supplier WHERE id_supplier = ? LIMIT 1`,
+      [id]
+    );
+    if (exist.length === 0) {
+      return res.status(404).json({ message: 'Supplier tidak ditemukan.' });
+    }
+
     await pool.query(
       `UPDATE supplier
        SET nama_perusahaan = ?, kontak_pic = ?, telepon = ?, kota = ?, pasokan = ?, aktif = ?
        WHERE id_supplier = ?`,
       [
-        nama_perusahaan,
-        kontak_pic,
+        String(nama_perusahaan).trim(),
+        String(kontak_pic).trim(),
         String(telepon ?? '').trim(),
         String(kota ?? '').trim(),
         Number(pasokan) || 0,
@@ -2953,12 +3277,49 @@ app.put('/api/supplier/:id', requireAdmin, async (req, res) => {
 });
 
 app.delete('/api/supplier/:id', requireAdmin, async (req, res) => {
+  const conn = await pool.getConnection();
   try {
-    const { id } = req.params;
-    await pool.query(`DELETE FROM supplier WHERE id_supplier = ?`, [id]);
-    res.json({ message: 'Supplier berhasil dihapus.' });
+    await conn.beginTransaction();
+    const id = decodeURIComponent(req.params.id);
+    const forceDelete = req.query.force === '1' || req.query.force === 'true';
+
+    const [supRows] = await conn.query(
+      `SELECT id_supplier, nama_perusahaan FROM supplier WHERE id_supplier = ? LIMIT 1`,
+      [id]
+    );
+    if (supRows.length === 0) {
+      await safeRollback(conn);
+      return res.status(404).json({ message: 'Supplier tidak ditemukan.' });
+    }
+    const sup = supRows[0];
+
+    const [bmCountRows] = await conn.query(
+      `SELECT COUNT(*) AS cnt FROM barang_masuk
+       WHERE id_supplier = ? OR LOWER(TRIM(nama_supplier)) = LOWER(TRIM(?))`,
+      [id, sup.nama_perusahaan]
+    );
+    const totalTrx = Number(bmCountRows[0]?.cnt || 0);
+    if (totalTrx > 0 && !forceDelete) {
+      await safeRollback(conn);
+      return res.status(409).json({
+        hasTransactions: true,
+        totalTrx,
+        message: `Supplier "${sup.nama_perusahaan}" (${id}) terhubung dengan ${totalTrx} riwayat barang masuk. Hapus paksa hanya akan melepas relasi ID tanpa menghilangkan catatan nama pemasok di riwayat.`,
+      });
+    }
+
+    if (totalTrx > 0 && forceDelete) {
+      await conn.query(`UPDATE barang_masuk SET id_supplier = NULL WHERE id_supplier = ?`, [id]);
+    }
+
+    await conn.query(`DELETE FROM supplier WHERE id_supplier = ?`, [id]);
+    await conn.commit();
+    res.json({ message: `Supplier "${sup.nama_perusahaan}" berhasil dihapus.` });
   } catch (err) {
+    await safeRollback(conn);
     res.status(500).json({ message: err.message });
+  } finally {
+    conn.release();
   }
 });
 
@@ -2969,36 +3330,46 @@ app.get('/api/transaksi', requireAuth, async (req, res) => {
   try {
     const limit = Math.min(1000, Math.max(1, Number(req.query.limit) || 500));
     const page = Math.max(1, Number(req.query.page) || 1);
-    const offset = (page - 1) * limit;
+    const offset =
+      req.query.offset !== undefined && !Number.isNaN(Number(req.query.offset))
+        ? Math.max(0, Number(req.query.offset))
+        : (page - 1) * limit;
 
-    const [rows] = await pool.query(
-      `
-      SELECT 
-        t.id_transaksi,
-        t.tanggal,
-        t.jenis_transaksi,
-        t.catatan,
-        t.id_pengguna,
-        t.nama_petugas,
-        dt.id_detail,
-        dt.id_barang,
-        b.nama_barang,
-        b.satuan,
-        dt.jumlah,
-        dt.harga_beli_satuan,
-        dt.harga_jual_satuan,
-        bk.jenis_keluar,
-        bm.nama_supplier
-      FROM transaksi t
-      JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
-      JOIN barang b ON dt.id_barang = b.id_barang
-      LEFT JOIN barang_keluar bk ON t.id_transaksi = bk.id_transaksi
-      LEFT JOIN barang_masuk bm ON t.id_transaksi = bm.id_transaksi
-      ORDER BY t.tanggal DESC, dt.id_detail DESC
-      LIMIT ? OFFSET ?
-    `,
-      [limit, offset]
-    );
+    const [[rows], [countRows]] = await Promise.all([
+      pool.query(
+        `
+        SELECT 
+          t.id_transaksi,
+          t.tanggal,
+          t.jenis_transaksi,
+          t.catatan,
+          t.id_pengguna,
+          t.nama_petugas,
+          dt.id_detail,
+          dt.id_barang,
+          b.nama_barang,
+          b.satuan,
+          dt.jumlah,
+          dt.harga_beli_satuan,
+          dt.harga_jual_satuan,
+          bk.jenis_keluar,
+          bm.nama_supplier
+        FROM transaksi t
+        JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
+        JOIN barang b ON dt.id_barang = b.id_barang
+        LEFT JOIN barang_keluar bk ON t.id_transaksi = bk.id_transaksi
+        LEFT JOIN barang_masuk bm ON t.id_transaksi = bm.id_transaksi
+        ORDER BY t.tanggal DESC, dt.id_detail DESC
+        LIMIT ? OFFSET ?
+      `,
+        [limit, offset]
+      ),
+      pool.query(`SELECT COUNT(*) AS total FROM detail_transaksi`),
+    ]);
+    const totalCount = Number(countRows[0]?.total || 0);
+    res.setHeader('X-Total-Count', String(totalCount));
+    res.setHeader('X-Has-More', offset + rows.length < totalCount ? 'true' : 'false');
+    res.setHeader('Access-Control-Expose-Headers', 'X-Total-Count, X-Has-More');
     res.json(rows.map((r) => sanitizeTransaksiForRole(r, req.user?.peran)));
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -3021,6 +3392,14 @@ app.post('/api/transaksi', requireAuth, async (req, res) => {
       nama_petugas = 'Petugas',
       tanggal,
     } = req.body;
+
+    if (jenis_transaksi !== 'Masuk' && jenis_transaksi !== 'Keluar') {
+      await safeRollback(conn);
+      return res.status(400).json({
+        success: false,
+        message: 'Jenis transaksi harus bernilai "Masuk" atau "Keluar".',
+      });
+    }
 
     const rawItems =
       Array.isArray(items) && items.length > 0
@@ -3056,7 +3435,7 @@ app.post('/api/transaksi', requireAuth, async (req, res) => {
       }
       const item = barangRows[0];
       if (jenis_transaksi === 'Keluar' && q > Number(item.stok)) {
-        await conn.rollback();
+        await safeRollback(conn);
         return res.status(400).json({
           success: false,
           message: `Stok tidak cukup. ${item.nama_barang} tinggal ${Number(item.stok)} ${item.satuan}, tidak bisa keluar ${q}.`,
@@ -3170,15 +3549,15 @@ app.post('/api/transaksi', requireAuth, async (req, res) => {
       whatsappAlert: lastAlert,
     });
   } catch (err) {
-    await conn.rollback();
+    await safeRollback(conn);
     res.status(400).json({ success: false, message: err.message });
   } finally {
     conn.release();
   }
 });
 
-// Batal / Koreksi Transaksi (Void) & Kembalikan Stok Otomatis
-app.delete('/api/transaksi/:id_detail', requireAuth, async (req, res) => {
+// Batal / Koreksi Transaksi (Void) & Kembalikan Stok Otomatis (Khusus Admin)
+app.delete('/api/transaksi/:id_detail', requireAdmin, async (req, res) => {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
@@ -3198,7 +3577,7 @@ app.delete('/api/transaksi/:id_detail', requireAuth, async (req, res) => {
     );
 
     if (rows.length === 0) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(404).json({
         success: false,
         message: 'Data transaksi tidak ditemukan.',
@@ -3211,7 +3590,7 @@ app.delete('/api/transaksi/:id_detail', requireAuth, async (req, res) => {
 
     // Bila yang dibatalkan adalah Barang Masuk, pastikan stok saat ini cukup untuk dikurangi kembali
     if (trx.jenis_transaksi === 'Masuk' && curStok < qty) {
-      await conn.rollback();
+      await safeRollback(conn);
       return res.status(400).json({
         success: false,
         message: `Tidak bisa membatalkan transaksi masuk ini karena stok ${trx.nama_barang} saat ini (${curStok} ${trx.satuan}) lebih kecil dari jumlah masuk (${qty} ${trx.satuan}).`,
@@ -3271,15 +3650,15 @@ app.delete('/api/transaksi/:id_detail', requireAuth, async (req, res) => {
       stok_terbaru: restoredStok,
     });
   } catch (err) {
-    await conn.rollback();
+    await safeRollback(conn);
     res.status(500).json({ success: false, message: err.message });
   } finally {
     conn.release();
   }
 });
 
-// Kelola / Tandai Selesai Notifikasi Peringatan Stok Menipis
-app.delete('/api/notifikasi/:id', requireAuth, async (req, res) => {
+// Kelola / Tandai Selesai Notifikasi Peringatan Stok Menipis (Khusus Admin)
+app.delete('/api/notifikasi/:id', requireAdmin, async (req, res) => {
   try {
     const id = decodeURIComponent(req.params.id);
     await pool.query(`DELETE FROM notifikasi WHERE id_notif = ?`, [id]);
@@ -3289,7 +3668,7 @@ app.delete('/api/notifikasi/:id', requireAuth, async (req, res) => {
   }
 });
 
-app.delete('/api/notifikasi', requireAuth, async (req, res) => {
+app.delete('/api/notifikasi', requireAdmin, async (req, res) => {
   try {
     await pool.query(`DELETE FROM notifikasi`);
     res.json({ success: true, message: 'Semua peringatan stok telah dibersihkan.' });
@@ -3301,7 +3680,8 @@ app.delete('/api/notifikasi', requireAuth, async (req, res) => {
 // ============================================================================
 // 6. DASHBOARD, LAPORAN, & BOOTSTRAP PARALEL 1-REQUEST (UC-09..12)
 // ============================================================================
-async function buildDashboardPayload(preloadedBarangRows = null) {
+async function buildDashboardPayload(preloadedBarangRows = null, peran = 'ADMIN') {
+  const isAdmin = peran === 'ADMIN';
   const barangQueryPromise = preloadedBarangRows
     ? Promise.resolve([preloadedBarangRows])
     : pool.query(`
@@ -3344,23 +3724,24 @@ async function buildDashboardPayload(preloadedBarangRows = null) {
       GROUP BY k.id_kategori, k.nama_kategori
       ORDER BY nilai_persediaan DESC, jumlah_produk DESC
     `),
-    pool.query(`
-      SELECT 
-        DATE_FORMAT(t.tanggal, '%b %Y') AS label_bulan,
-        DATE_FORMAT(t.tanggal, '%Y-%m') AS ym,
-        COALESCE(SUM(dt.jumlah * dt.harga_jual_satuan), 0) AS total_penjualan
-      FROM transaksi t
-      JOIN barang_keluar bk ON t.id_transaksi = bk.id_transaksi
-      JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
-      WHERE bk.jenis_keluar = 'Terjual'
-      GROUP BY ym, label_bulan
-      ORDER BY ym ASC
-      LIMIT 12
-    `),
+    isAdmin
+      ? pool.query(`
+          SELECT
+            t.tanggal,
+            (dt.jumlah * dt.harga_jual_satuan) AS nilai_penjualan
+          FROM transaksi t
+          JOIN barang_keluar bk ON t.id_transaksi = bk.id_transaksi
+          JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi
+          WHERE bk.jenis_keluar = 'Terjual'
+          ORDER BY t.tanggal ASC
+        `)
+      : Promise.resolve([[]]),
     pool.query(
       `SELECT n.*, b.nama_barang FROM notifikasi n LEFT JOIN barang b ON n.id_barang = b.id_barang ORDER BY n.waktu_kirim DESC LIMIT 15`
     ),
-    pool.query(`SELECT * FROM log_aktivitas ORDER BY waktu DESC LIMIT 20`),
+    isAdmin
+      ? pool.query(`SELECT * FROM log_aktivitas ORDER BY waktu DESC LIMIT 20`)
+      : Promise.resolve([[]]),
   ]);
 
   const barangSortedByStok = [...rawBarangRows].sort((a, b) => Number(a.stok) - Number(b.stok));
@@ -3375,23 +3756,59 @@ async function buildDashboardPayload(preloadedBarangRows = null) {
   const totalStokFisik = rawBarangRows.reduce((acc, b) => acc + Number(b.stok || 0), 0);
   const kpi = kpiTrxRows[0] || {};
 
+  // NFR-03: Sembunyikan omzet, nilai modal persediaan (HPP), tren penjualan, & log audit dari STAF_GUDANG
+  const safeKomposisi = isAdmin
+    ? komposisiRows
+    : komposisiRows
+        .map(({ nilai_persediaan, ...rest }) => ({ ...rest, nilai_persediaan: null }))
+        .sort((a, b) => Number(b.jumlah_produk) - Number(a.jumlah_produk));
+
+  // Agregasi tren penjualan per bulan dalam zona waktu WIB (Asia/Jakarta)
+  let trenPenjualan = [];
+  if (isAdmin && Array.isArray(trenRows) && trenRows.length > 0) {
+    const ymFmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+    });
+    const labelFmt = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      month: 'short',
+      year: 'numeric',
+    });
+    const buckets = new Map();
+    for (const row of trenRows) {
+      if (!row.tanggal) continue;
+      const d = row.tanggal instanceof Date ? row.tanggal : new Date(row.tanggal);
+      if (Number.isNaN(d.getTime())) continue;
+      const ym = ymFmt.format(d).slice(0, 7);
+      const label = labelFmt.format(d);
+      const prev = buckets.get(ym) || { ym, label_bulan: label, total_penjualan: 0 };
+      prev.total_penjualan += Number(row.nilai_penjualan || 0);
+      buckets.set(ym, prev);
+    }
+    trenPenjualan = [...buckets.values()]
+      .sort((a, b) => a.ym.localeCompare(b.ym))
+      .slice(-12);
+  }
+
   return {
     stokMenipis,
     totalProdukDb: totalProduk,
     stats: {
       totalProduk,
       totalStokFisik,
-      totalNilaiPenjualan: Number(kpi.total_nilai_penjualan || 0),
-      totalTrxPenjualan: Number(kpi.total_trx_penjualan || 0),
+      totalNilaiPenjualan: isAdmin ? Number(kpi.total_nilai_penjualan || 0) : null,
+      totalTrxPenjualan: isAdmin ? Number(kpi.total_trx_penjualan || 0) : 0,
       totalQtyMasuk: Number(kpi.total_qty_masuk || 0),
       totalTrxMasuk: Number(kpi.total_trx_masuk || 0),
       totalQtyKeluar: Number(kpi.total_qty_keluar || 0),
       totalTrxKeluar: Number(kpi.total_trx_keluar || 0),
     },
-    komposisiKategori: komposisiRows,
-    trenPenjualan: trenRows,
+    komposisiKategori: safeKomposisi,
+    trenPenjualan,
     notifikasi: notifikasiRows,
-    logAktivitas: logRows,
+    logAktivitas: isAdmin ? logRows : [],
   };
 }
 
@@ -3460,6 +3877,7 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
       [kategoriRows],
       [supplierRows],
       [transaksiRows],
+      [trxCountRows],
       pegawaiRes,
     ] = await Promise.all([
       pool.query(`
@@ -3510,6 +3928,7 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
         ORDER BY t.tanggal DESC, dt.id_detail DESC
         LIMIT 500 OFFSET 0
       `),
+      pool.query(`SELECT COUNT(*) AS total FROM detail_transaksi`),
       isAdmin
         ? pool.query(`
             SELECT id_pengguna, nama, username, peran, jabatan_label, no_whatsapp, aktif, terakhir_aktif, created_at
@@ -3520,7 +3939,7 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
     ]);
 
     const [dashboard, laporan] = await Promise.all([
-      buildDashboardPayload(barangRows),
+      buildDashboardPayload(barangRows, req.user?.peran),
       isAdmin ? buildLaporanPayload(barangRows) : Promise.resolve({ stokSisa: [], penjualan: [] }),
     ]);
 
@@ -3544,6 +3963,7 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
         pasokan: Number(r.pasokan_aktual ?? r.pasokan ?? 0),
       })),
       transaksi: safeTransaksiRows,
+      transaksiTotal: Number(trxCountRows[0]?.total || safeTransaksiRows.length),
       dashboard: safeDashboard,
       laporan,
     });
@@ -3554,7 +3974,7 @@ app.get('/api/bootstrap', requireAuth, async (req, res) => {
 
 app.get('/api/dashboard', requireAuth, async (req, res) => {
   try {
-    const payload = await buildDashboardPayload();
+    const payload = await buildDashboardPayload(null, req.user?.peran);
     res.json({
       ...payload,
       stokMenipis: (payload.stokMenipis || []).map((r) =>
@@ -3692,7 +4112,7 @@ app.get('/api/scanner-bridge/info', requireAuth, async (req, res) => {
   }
 });
 
-app.get('/api/scanner-bridge/stream', requireAuthOrBridgePair, (req, res) => {
+app.get('/api/scanner-bridge/stream', bridgeRateLimiter, requireAuthOrBridgePair, (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
@@ -3712,7 +4132,7 @@ app.get('/api/scanner-bridge/stream', requireAuthOrBridgePair, (req, res) => {
   });
 });
 
-app.post('/api/scanner-bridge/push', requireAuthOrBridgePair, (req, res) => {
+app.post('/api/scanner-bridge/push', bridgeRateLimiter, requireAuthOrBridgePair, (req, res) => {
   const code = String(req.body?.code || '').trim();
   if (!code) {
     return res.status(400).json({ success: false, message: 'Kode barcode kosong.' });

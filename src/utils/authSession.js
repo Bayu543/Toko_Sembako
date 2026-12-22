@@ -89,7 +89,7 @@ export async function fetchJsonWithRetry(
         continue;
       }
 
-      return { ok: res.ok, status: res.status, data };
+      return { ok: res.ok, status: res.status, data, headers: res.headers };
     } catch (err) {
       clearTimeout(timer);
       lastError = err;

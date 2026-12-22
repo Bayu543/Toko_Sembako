@@ -44,6 +44,7 @@ import {
   formatRibuanTitik,
   cleanLokasi,
   buildWhatsAppUrl,
+  csvCell,
   SATUAN_OPTIONS,
 } from './utils/formatters.js';
 import {
@@ -110,6 +111,8 @@ export default function App() {
   const [pegawaiList, setPegawaiList] = useState([]);
   const [supplierList, setSupplierList] = useState([]);
   const [transaksiList, setTransaksiList] = useState([]);
+  const [transaksiTotal, setTransaksiTotal] = useState(0);
+  const [loadingMoreTrx, setLoadingMoreTrx] = useState(false);
   const [dashboardData, setDashboardData] = useState({
     stokMenipis: [],
     stats: {
@@ -297,7 +300,7 @@ export default function App() {
 
           if (bootRes.status === 401) {
             clearStoredAuthSession();
-            setViewMode('login-admin');
+            setViewMode(role === 'STAF_GUDANG' ? 'login-staff' : 'login-admin');
             setLoginError('Sesi login Anda telah berakhir. Silakan masuk kembali.');
             return;
           }
@@ -323,7 +326,10 @@ export default function App() {
                 setScanPageSupplier((prev) => prev || d.supplier[0].nama_perusahaan);
               }
             }
-            if (Array.isArray(d.transaksi)) setTransaksiList(d.transaksi);
+            if (Array.isArray(d.transaksi)) {
+              setTransaksiList(d.transaksi);
+              setTransaksiTotal(Number(d.transaksiTotal ?? d.transaksi.length));
+            }
             if (d.dashboard) setDashboardData(d.dashboard);
             if (d.laporan) setLaporanData(d.laporan);
             return;
@@ -379,7 +385,7 @@ export default function App() {
         resTrx?.status === 401
       ) {
         clearStoredAuthSession();
-        setViewMode('login-admin');
+        setViewMode(role === 'STAF_GUDANG' ? 'login-staff' : 'login-admin');
         setLoginError('Sesi login Anda telah berakhir. Silakan masuk kembali.');
         return;
       }
@@ -398,7 +404,11 @@ export default function App() {
           setScanPageSupplier((prev) => prev || resSup.data[0].nama_perusahaan);
         }
       }
-      if (resTrx?.ok && Array.isArray(resTrx.data)) setTransaksiList(resTrx.data);
+      if (resTrx?.ok && Array.isArray(resTrx.data)) {
+        setTransaksiList(resTrx.data);
+        const totalHdr = Number(resTrx.headers?.get('X-Total-Count'));
+        setTransaksiTotal(!Number.isNaN(totalHdr) && totalHdr > 0 ? totalHdr : resTrx.data.length);
+      }
       if (resDash?.ok && resDash.data) setDashboardData(resDash.data);
       if (resLap?.ok && resLap.data) setLaporanData(resLap.data);
     } catch (error) {
@@ -680,25 +690,44 @@ export default function App() {
     reader.readAsDataURL(file);
   };
 
-  const handleSaveBarang = async (e) => {
-    e.preventDefault();
+  const handleSaveBarang = async (e, { allowBelowCost = false } = {}) => {
+    if (e && e.preventDefault) e.preventDefault();
     try {
       const url = editingBarang
         ? `/api/barang/${encodeURIComponent(editingBarang.id_barang)}`
         : '/api/barang';
       const method = editingBarang ? 'PUT' : 'POST';
 
+      const payload = {
+        ...barangForm,
+        id_pengguna: currentUser.id_pengguna,
+        nama_petugas: currentUser.nama,
+        allow_below_cost: allowBelowCost,
+      };
+      if (editingBarang) {
+        payload.expected_stok = Number(editingBarang.stok);
+      }
+
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...barangForm,
-          id_pengguna: currentUser.id_pengguna,
-          nama_petugas: currentUser.nama,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.belowCost && !allowBelowCost) {
+          const confirmLoss = await askConfirm({
+            title: 'Konfirmasi Harga di Bawah Modal',
+            message: `${data.message}\n\nTetap simpan barang ini?`,
+            confirmLabel: 'Ya, Tetap Simpan',
+            cancelLabel: 'Perbaiki Harga',
+            danger: true,
+          });
+          if (confirmLoss) {
+            await handleSaveBarang(null, { allowBelowCost: true });
+          }
+          return;
+        }
         if (data.duplicateBarcode && data.existingBarang) {
           setBarcodeLookupStatus({
             loading: false,
@@ -708,6 +737,9 @@ export default function App() {
           });
         }
         showUiAlert(data.message || 'Gagal menyimpan data barang.', 'Gagal Menyimpan Barang');
+        if (data.staleStock) {
+          fetchAllData(undefined, ['barang', 'transaksi', 'dashboard', 'laporan']);
+        }
         return;
       }
       setShowBarangModal(false);
@@ -889,16 +921,29 @@ export default function App() {
     ];
     const rows = filteredBarang.map((b) =>
       isAdminUser
-        ? `"${b.id_barang}","${b.kode_barcode || ''}","${b.nama_barang}","${
-            b.nama_kategori || ''
-          }","${b.satuan}","${b.lokasi_penyimpanan || ''}",${b.harga_beli ?? 0},${
-            b.harga_jual
-          },${b.stok},${b.stok_minimal}`
-        : `"${b.id_barang}","${b.kode_barcode || ''}","${b.nama_barang}","${
-            b.nama_kategori || ''
-          }","${b.satuan}","${b.lokasi_penyimpanan || ''}",${b.harga_jual},${b.stok},${
-            b.stok_minimal
-          }`
+        ? [
+            csvCell(b.id_barang),
+            csvCell(b.kode_barcode || ''),
+            csvCell(b.nama_barang),
+            csvCell(b.nama_kategori || ''),
+            csvCell(b.satuan),
+            csvCell(b.lokasi_penyimpanan || ''),
+            Number(b.harga_beli ?? 0),
+            Number(b.harga_jual ?? 0),
+            Number(b.stok ?? 0),
+            Number(b.stok_minimal ?? 0),
+          ].join(',')
+        : [
+            csvCell(b.id_barang),
+            csvCell(b.kode_barcode || ''),
+            csvCell(b.nama_barang),
+            csvCell(b.nama_kategori || ''),
+            csvCell(b.satuan),
+            csvCell(b.lokasi_penyimpanan || ''),
+            Number(b.harga_jual ?? 0),
+            Number(b.stok ?? 0),
+            Number(b.stok_minimal ?? 0),
+          ].join(',')
     );
     const csv = [...headers, ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -907,6 +952,7 @@ export default function App() {
     a.href = url;
     a.download = 'data_barang_mulyono.csv';
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToastMsg('File CSV berhasil diunduh.');
   };
 
@@ -981,6 +1027,43 @@ export default function App() {
     fetchAllData(undefined, ['pegawai']);
   };
 
+  const handleLoadMoreTransaksi = async () => {
+    if (loadingMoreTrx || transaksiList.length >= transaksiTotal) return;
+    setLoadingMoreTrx(true);
+    try {
+      const res = await fetch(
+        `/api/transaksi?limit=500&offset=${transaksiList.length}`
+      );
+      if (!res.ok) {
+        showUiAlert('Gagal memuat transaksi lama.');
+        return;
+      }
+      const totalHeader = Number(res.headers.get('X-Total-Count'));
+      const olderRows = await res.json();
+      if (Array.isArray(olderRows) && olderRows.length > 0) {
+        setTransaksiList((prev) => {
+          const seen = new Set(prev.map((x) => `${x.id_transaksi}-${x.id_detail}`));
+          const merged = [...prev];
+          for (const row of olderRows) {
+            const k = `${row.id_transaksi}-${row.id_detail}`;
+            if (!seen.has(k)) {
+              seen.add(k);
+              merged.push(row);
+            }
+          }
+          return merged;
+        });
+      }
+      if (!Number.isNaN(totalHeader) && totalHeader > 0) {
+        setTransaksiTotal(totalHeader);
+      }
+    } catch (_) {
+      showUiAlert('Gagal memuat transaksi lama. Cek koneksi ke server.');
+    } finally {
+      setLoadingMoreTrx(false);
+    }
+  };
+
   const handleDeletePegawai = async (p) => {
     if (p.id_pengguna === currentUser.id_pengguna) {
       showUiAlert('Tidak dapat menghapus akun Anda sendiri yang sedang digunakan.');
@@ -988,7 +1071,7 @@ export default function App() {
     }
     const ok = await askConfirm({
       title: 'Hapus Akun Pegawai',
-      message: `Hapus akun pegawai "${p.nama}" (@${p.username})?\n\nRiwayat transaksi gudang yang pernah dicatat oleh pegawai ini akan tetap tersimpan.`,
+      message: `Hapus akun pegawai "${p.nama}" (@${p.username})?\n\nTip: Bila pegawai masih punya riwayat kerja, lebih baik nonaktifkan akun agar audit tetap utuh.`,
       confirmLabel: 'Hapus Akun',
       cancelLabel: 'Batal',
       danger: true,
@@ -1000,6 +1083,28 @@ export default function App() {
         method: 'DELETE',
       });
       const data = await res.json();
+      if (res.status === 409 && data.hasTransactions) {
+        const forceOk = await askConfirm({
+          title: 'Pegawai Memiliki Riwayat Transaksi',
+          message: `${data.message}\n\nPilih "Batal" lalu ubah status ke Nonaktif, atau "Tetap Hapus" untuk menghapus permanen.`,
+          confirmLabel: 'Tetap Hapus',
+          cancelLabel: 'Batal (Sarankan Nonaktif)',
+          danger: true,
+        });
+        if (!forceOk) return;
+        const resForce = await fetch(
+          `/api/pegawai/${encodeURIComponent(p.id_pengguna)}?force=1`,
+          { method: 'DELETE' }
+        );
+        const dataForce = await resForce.json();
+        if (!resForce.ok) {
+          showUiAlert(dataForce.message || 'Gagal menghapus akun pegawai.');
+          return;
+        }
+        showToastMsg(dataForce.message || 'Akun pegawai berhasil dihapus.');
+        fetchAllData(undefined, ['pegawai', 'dashboard']);
+        return;
+      }
       if (!res.ok) {
         showUiAlert(data.message || 'Gagal menghapus akun pegawai.');
         return;
@@ -1039,23 +1144,27 @@ export default function App() {
 
   const handleSaveSupplier = async (e) => {
     e.preventDefault();
-    const url = editingSupplier
-      ? `/api/supplier/${editingSupplier.id_supplier}`
-      : '/api/supplier';
-    const method = editingSupplier ? 'PUT' : 'POST';
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(supplierForm),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showUiAlert(data.message || 'Gagal menyimpan data supplier.');
-      return;
+    try {
+      const url = editingSupplier
+        ? `/api/supplier/${encodeURIComponent(editingSupplier.id_supplier)}`
+        : '/api/supplier';
+      const method = editingSupplier ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(supplierForm),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showUiAlert(data.message || 'Gagal menyimpan data supplier.');
+        return;
+      }
+      setShowSupplierModal(false);
+      showToastMsg(data.message);
+      fetchAllData(undefined, ['supplier']);
+    } catch (_) {
+      showUiAlert('Gagal menyimpan data supplier. Cek koneksi ke server.', 'Kesalahan Koneksi');
     }
-    setShowSupplierModal(false);
-    showToastMsg(data.message);
-    fetchAllData(undefined, ['supplier']);
   };
 
   const handleDeleteSupplier = async (s) => {
@@ -1068,9 +1177,42 @@ export default function App() {
     });
     if (!ok) return;
 
-    await fetch(`/api/supplier/${s.id_supplier}`, { method: 'DELETE' });
-    showToastMsg('Supplier dihapus.');
-    fetchAllData(undefined, ['supplier']);
+    try {
+      const res = await fetch(`/api/supplier/${encodeURIComponent(s.id_supplier)}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      if (res.status === 409 && data.hasTransactions) {
+        const forceOk = await askConfirm({
+          title: 'Supplier Memiliki Riwayat Barang Masuk',
+          message: `${data.message}\n\nTetap hapus data master supplier ini?`,
+          confirmLabel: 'Tetap Hapus',
+          cancelLabel: 'Batal',
+          danger: true,
+        });
+        if (!forceOk) return;
+        const resForce = await fetch(
+          `/api/supplier/${encodeURIComponent(s.id_supplier)}?force=1`,
+          { method: 'DELETE' }
+        );
+        const dataForce = await resForce.json();
+        if (!resForce.ok) {
+          showUiAlert(dataForce.message || 'Gagal menghapus supplier.');
+          return;
+        }
+        showToastMsg(dataForce.message || 'Supplier dihapus.');
+        fetchAllData(undefined, ['supplier']);
+        return;
+      }
+      if (!res.ok) {
+        showUiAlert(data.message || 'Gagal menghapus supplier.');
+        return;
+      }
+      showToastMsg(data.message || 'Supplier dihapus.');
+      fetchAllData(undefined, ['supplier']);
+    } catch (_) {
+      showUiAlert('Gagal menghapus supplier. Cek koneksi ke server.', 'Kesalahan Koneksi');
+    }
   };
 
   const openTransaksiModal = () => {
@@ -1162,29 +1304,33 @@ export default function App() {
       showUiAlert('Pilih minimal 1 barang terlebih dahulu.');
       return;
     }
-    const res = await fetch('/api/transaksi', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...transaksiForm,
-        items: itemsPayload,
-        id_pengguna: currentUser.id_pengguna,
-        nama_petugas: transaksiForm.nama_petugas || currentUser.nama,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      showUiAlert(data.message || 'Gagal mencatat transaksi.', 'Transaksi Ditolak');
-      return;
+    try {
+      const res = await fetch('/api/transaksi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...transaksiForm,
+          items: itemsPayload,
+          id_pengguna: currentUser.id_pengguna,
+          nama_petugas: transaksiForm.nama_petugas || currentUser.nama,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showUiAlert(data.message || 'Gagal mencatat transaksi.', 'Transaksi Ditolak');
+        return;
+      }
+      setShowTransaksiModal(false);
+      setTrxCartItems([]);
+      if (data.whatsappAlert) {
+        showToastMsg(`${data.message} ${data.whatsappAlert.pesan}`);
+      } else {
+        showToastMsg(data.message);
+      }
+      fetchAllData(undefined, ['barang', 'transaksi', 'dashboard', 'laporan', 'supplier']);
+    } catch (_) {
+      showUiAlert('Gagal mencatat transaksi. Cek koneksi ke server.', 'Kesalahan Koneksi');
     }
-    setShowTransaksiModal(false);
-    setTrxCartItems([]);
-    if (data.whatsappAlert) {
-      showToastMsg(`${data.message} ${data.whatsappAlert.pesan}`);
-    } else {
-      showToastMsg(data.message);
-    }
-    fetchAllData(undefined, ['barang', 'transaksi', 'dashboard', 'laporan', 'supplier']);
   };
 
   const handleVoidTransaksi = async (t) => {
@@ -1611,11 +1757,17 @@ export default function App() {
     let filename = '';
     if (laporanTab === 'stoksisa') {
       const headers = ['SKU,Nama Barang,Kategori,Lokasi,Stok,Satuan,Minimum,Nilai Modal'];
-      const rows = (laporanData.stokSisa || []).map(
-        (b) =>
-          `"${b.id_barang}","${b.nama_barang}","${b.nama_kategori || ''}","${
-            b.lokasi_penyimpanan || ''
-          }",${Number(b.stok)},"${b.satuan}",${Number(b.stok_minimal)},${Number(b.nilai_modal || 0)}`
+      const rows = (laporanData.stokSisa || []).map((b) =>
+        [
+          csvCell(b.id_barang),
+          csvCell(b.nama_barang),
+          csvCell(b.nama_kategori || ''),
+          csvCell(b.lokasi_penyimpanan || ''),
+          Number(b.stok),
+          csvCell(b.satuan),
+          Number(b.stok_minimal),
+          Number(b.nilai_modal || 0),
+        ].join(',')
       );
       rows.push(`"TOTAL NILAI STOK","","","","","","",${totalNilaiStok}`);
       csv = [...headers, ...rows].join('\n');
@@ -1624,15 +1776,20 @@ export default function App() {
       const headers = [
         'No Faktur,Tanggal,Nama Barang,Jumlah,Satuan,Harga Beli,Harga Jual,Total Modal,Total Penjualan,Laba Kotor,Petugas',
       ];
-      const rows = filteredLaporanPenjualan.map(
-        (r) =>
-          `"${r.id_transaksi}","${new Date(r.tanggal).toLocaleDateString('id-ID')}","${
-            r.nama_barang
-          }",${Number(r.jumlah)},"${r.satuan || ''}",${Number(r.harga_beli_satuan || 0)},${Number(
-            r.harga_jual_satuan || 0
-          )},${Number(r.total_modal || 0)},${Number(r.total_penjualan || 0)},${Number(
-            r.laba_kotor || 0
-          )},"${r.nama_petugas || ''}"`
+      const rows = filteredLaporanPenjualan.map((r) =>
+        [
+          csvCell(r.id_transaksi),
+          csvCell(new Date(r.tanggal).toLocaleDateString('id-ID')),
+          csvCell(r.nama_barang),
+          Number(r.jumlah),
+          csvCell(r.satuan || ''),
+          Number(r.harga_beli_satuan || 0),
+          Number(r.harga_jual_satuan || 0),
+          Number(r.total_modal || 0),
+          Number(r.total_penjualan || 0),
+          Number(r.laba_kotor || 0),
+          csvCell(r.nama_petugas || ''),
+        ].join(',')
       );
       rows.push(
         `"TOTAL","","","","","","",${totalModalTerjual},${totalOmzet},${totalLaba},""`
@@ -1646,6 +1803,7 @@ export default function App() {
     a.href = url;
     a.download = filename;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToastMsg(`File ${filename} berhasil diunduh.`);
   };
 
@@ -1758,7 +1916,7 @@ export default function App() {
               ================================================================ */}
           {activeMenu === 'dashboard' && (
             <div className="page-body">
-              <div className="kpi-grid">
+              <div className={isAdmin ? 'kpi-grid' : 'kpi-grid kpi-grid-staff'}>
                 <div className="kpi-card">
                   <div className="kpi-label">Jumlah barang</div>
                   <div className="kpi-value">
@@ -1770,15 +1928,17 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="kpi-card">
-                  <div className="kpi-label">Penjualan</div>
-                  <div className="kpi-value">
-                    {formatRupiahNormal(dashboardData.stats?.totalNilaiPenjualan || 0)}
+                {isAdmin && (
+                  <div className="kpi-card">
+                    <div className="kpi-label">Penjualan</div>
+                    <div className="kpi-value">
+                      {formatRupiahNormal(dashboardData.stats?.totalNilaiPenjualan || 0)}
+                    </div>
+                    <div className="kpi-subtext">
+                      {Number(dashboardData.stats?.totalTrxPenjualan || 0)} transaksi
+                    </div>
                   </div>
-                  <div className="kpi-subtext">
-                    {Number(dashboardData.stats?.totalTrxPenjualan || 0)} transaksi
-                  </div>
-                </div>
+                )}
 
                 <div className="kpi-card">
                   <div className="kpi-label">Barang masuk</div>
@@ -1801,24 +1961,26 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="charts-row">
-                <div className="chart-card">
-                  <div className="chart-card-title">Penjualan per bulan</div>
-                  {dashboardData.trenPenjualan && dashboardData.trenPenjualan.length > 0 ? (
-                    <table className="mini-table">
-                      <tbody>
-                        {dashboardData.trenPenjualan.map((tr, i) => (
-                          <tr key={i}>
-                            <td>{tr.label_bulan}</td>
-                            <td>{formatRupiahNormal(tr.total_penjualan)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  ) : (
-                    <div className="empty-box">Belum ada penjualan.</div>
-                  )}
-                </div>
+              <div className={isAdmin ? 'charts-row' : 'charts-row charts-row-single'}>
+                {isAdmin && (
+                  <div className="chart-card">
+                    <div className="chart-card-title">Penjualan per bulan</div>
+                    {dashboardData.trenPenjualan && dashboardData.trenPenjualan.length > 0 ? (
+                      <table className="mini-table">
+                        <tbody>
+                          {dashboardData.trenPenjualan.map((tr, i) => (
+                            <tr key={i}>
+                              <td>{tr.label_bulan}</td>
+                              <td>{formatRupiahNormal(tr.total_penjualan)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : (
+                      <div className="empty-box">Belum ada penjualan.</div>
+                    )}
+                  </div>
+                )}
 
                 <div className="chart-card">
                   <div className="chart-card-title">Barang per kategori</div>
@@ -2461,19 +2623,21 @@ export default function App() {
                                 </select>
                               </>
                             )}
-                            <div className="field-helper-note" style={{ marginTop: 8 }}>
-                              Nilai:{' '}
-                              <strong style={{ color: 'var(--text)' }}>
-                                {formatRupiahNormal(
-                                  Number(scanPageQty) *
-                                    Number(
-                                      scanPageAction === 'Masuk'
-                                        ? activeScannedBarang.harga_beli
-                                        : activeScannedBarang.harga_jual
-                                    )
-                                )}
-                              </strong>
-                            </div>
+                            {(isAdmin || scanPageAction === 'Keluar') && (
+                              <div className="field-helper-note" style={{ marginTop: 8 }}>
+                                Nilai:{' '}
+                                <strong style={{ color: 'var(--text)' }}>
+                                  {formatRupiahNormal(
+                                    Number(scanPageQty) *
+                                      Number(
+                                        scanPageAction === 'Masuk'
+                                          ? activeScannedBarang.harga_beli
+                                          : activeScannedBarang.harga_jual
+                                      )
+                                  )}
+                                </strong>
+                              </div>
+                            )}
                           </div>
                         </div>
 
@@ -2894,15 +3058,17 @@ export default function App() {
                                 <Printer size={12} />
                                 <span>Bukti</span>
                               </button>
-                              <button
-                                type="button"
-                                className="btn-outline-action"
-                                style={{ padding: '3px 8px', fontSize: 12 }}
-                                onClick={() => handleVoidTransaksi(t)}
-                                title="Batalkan transaksi ini dan kembalikan stok barang"
-                              >
-                                Batalkan
-                              </button>
+                              {isAdmin && (
+                                <button
+                                  type="button"
+                                  className="btn-outline-action"
+                                  style={{ padding: '3px 8px', fontSize: 12 }}
+                                  onClick={() => handleVoidTransaksi(t)}
+                                  title="Batalkan transaksi ini dan kembalikan stok barang"
+                                >
+                                  Batalkan
+                                </button>
+                              )}
                             </td>
                           </tr>
                         );
@@ -2924,7 +3090,23 @@ export default function App() {
                 >
                   <span>
                     Menampilkan {paginatedTransaksi.length} dari {filteredTransaksi.length} transaksi
+                    {transaksiTotal > transaksiList.length
+                      ? ` (${transaksiTotal} total di database)`
+                      : ''}
                   </span>
+                  {transaksiTotal > transaksiList.length && (
+                    <button
+                      type="button"
+                      className="btn-outline-action"
+                      style={{ padding: '4px 10px', fontSize: 12 }}
+                      disabled={loadingMoreTrx}
+                      onClick={handleLoadMoreTransaksi}
+                    >
+                      {loadingMoreTrx
+                        ? 'Memuat...'
+                        : `Muat lebih lama (${transaksiTotal - transaksiList.length} tersisa)`}
+                    </button>
+                  )}
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <select
                       className="select-pill"
@@ -3234,15 +3416,17 @@ export default function App() {
 
           <footer className="global-footer">
             <span>&copy; 2026 Toko Agen Sembako H. Mulyono</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <button
-                type="button"
-                className="footer-link"
-                onClick={() => setShowAuditModal(true)}
-              >
-                Log aktivitas
-              </button>
-            </div>
+            {isAdmin && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <button
+                  type="button"
+                  className="footer-link"
+                  onClick={() => setShowAuditModal(true)}
+                >
+                  Log aktivitas
+                </button>
+              </div>
+            )}
           </footer>
         </div>
       </div>
@@ -3917,7 +4101,8 @@ export default function App() {
                         kata_sandi_hash: e.target.value,
                       })
                     }
-                    placeholder=""
+                    placeholder="Minimal 8 karakter"
+                    minLength={editingPegawai && !pegawaiForm.kata_sandi_hash ? undefined : 8}
                     required={!editingPegawai}
                   />
                 </div>
@@ -4370,6 +4555,7 @@ export default function App() {
         setShowNotifModal={setShowNotifModal}
         notifikasi={dashboardData.notifikasi}
         supplierList={supplierList}
+        isAdmin={isAdmin}
         showToastMsg={showToastMsg}
         onRefreshDashboard={() => fetchAllData(undefined, ['dashboard'])}
         onJumpToRestock={(idBarang) => {
@@ -4381,7 +4567,7 @@ export default function App() {
       />
 
       <AuditModal
-        showAuditModal={showAuditModal}
+        showAuditModal={isAdmin && showAuditModal}
         setShowAuditModal={setShowAuditModal}
         logAktivitas={dashboardData.logAktivitas}
       />

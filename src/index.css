@@ -542,6 +542,10 @@ strong {
   margin-bottom: 16px;
 }
 
+.kpi-grid-staff {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .kpi-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -571,6 +575,10 @@ strong {
   grid-template-columns: 1.5fr 1fr;
   gap: 12px;
   margin-bottom: 16px;
+}
+
+.charts-row-single {
+  grid-template-columns: 1fr;
 }
 
 .chart-card {

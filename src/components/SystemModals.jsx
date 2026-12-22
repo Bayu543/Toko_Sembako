@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { X, Printer, MessageCircle, Save } from 'lucide-react';
-import { formatRupiahNormal, buildWhatsAppUrl } from '../utils/formatters.js';
+import {
+  formatRupiahNormal,
+  buildWhatsAppUrl,
+  escapeHtml,
+  sanitizeSvgMarkup,
+} from '../utils/formatters.js';
 
 export function NotifModal({
   showNotifModal,
   setShowNotifModal,
   notifikasi = [],
   supplierList = [],
+  isAdmin = false,
   showToastMsg,
   onRefreshDashboard,
   onJumpToRestock,
@@ -22,15 +28,24 @@ export function NotifModal({
         <div className="modal-header">
           <h3>Peringatan Stok</h3>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            {notifikasi.length > 0 && (
+            {isAdmin && notifikasi.length > 0 && (
               <button
                 type="button"
                 className="btn-outline-action"
                 style={{ padding: '4px 9px', fontSize: 12 }}
                 onClick={async () => {
-                  await fetch('/api/notifikasi', { method: 'DELETE' });
-                  showToastMsg('Semua peringatan stok dibersihkan.');
-                  onRefreshDashboard();
+                  try {
+                    const res = await fetch('/api/notifikasi', { method: 'DELETE' });
+                    if (!res.ok) {
+                      const err = await res.json().catch(() => ({}));
+                      showToastMsg(err.message || 'Tidak memiliki izin membersihkan peringatan.');
+                      return;
+                    }
+                    showToastMsg('Semua peringatan stok dibersihkan.');
+                    onRefreshDashboard();
+                  } catch (_) {
+                    showToastMsg('Gagal membersihkan peringatan stok.');
+                  }
                 }}
               >
                 Bersihkan semua
@@ -95,19 +110,30 @@ export function NotifModal({
                             Isi stok
                           </button>
                         )}
-                        <button
-                          type="button"
-                          className="btn-outline-action"
-                          style={{ padding: '3px 8px', fontSize: 12 }}
-                          onClick={async () => {
-                            await fetch(`/api/notifikasi/${encodeURIComponent(n.id_notif)}`, {
-                              method: 'DELETE',
-                            });
-                            onRefreshDashboard();
-                          }}
-                        >
-                          Selesai
-                        </button>
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            className="btn-outline-action"
+                            style={{ padding: '3px 8px', fontSize: 12 }}
+                            onClick={async () => {
+                              try {
+                                const res = await fetch(`/api/notifikasi/${encodeURIComponent(n.id_notif)}`, {
+                                  method: 'DELETE',
+                                });
+                                if (!res.ok) {
+                                  const err = await res.json().catch(() => ({}));
+                                  showToastMsg(err.message || 'Tidak memiliki izin menandai selesai.');
+                                  return;
+                                }
+                                onRefreshDashboard();
+                              } catch (_) {
+                                showToastMsg('Gagal menandai peringatan selesai.');
+                              }
+                            }}
+                          >
+                            Selesai
+                          </button>
+                        )}
                       </td>
                     </tr>
                   );
@@ -268,17 +294,22 @@ export function BarcodeLabelModal({ item, onClose }) {
   const handlePrintLabels = () => {
     const win = window.open('', '_blank', 'width=720,height=640');
     if (!win) return;
+    const safeName = escapeHtml(item.nama_barang);
+    const safeCode = escapeHtml(targetCode);
+    const safeSku = escapeHtml(item.id_barang);
+    const safeSatuan = escapeHtml(item.satuan);
+    const safeSvg = sanitizeSvgMarkup(svg);
     const cardsHtml = Array.from({ length: Math.max(1, Number(copies) || 1) })
       .map(
         () => `
         <div class="label-box">
           <div class="store">TOKO AGEN SEMBAKO H. MULYONO</div>
-          <div class="name">${item.nama_barang}</div>
-          <div class="barcode-svg">${svg}</div>
-          <div class="code">${targetCode}</div>
-          <div class="meta">SKU: ${item.id_barang} &middot; ${formatRupiahNormal(
-          item.harga_jual
-        )} / ${item.satuan}</div>
+          <div class="name">${safeName}</div>
+          <div class="barcode-svg">${safeSvg}</div>
+          <div class="code">${safeCode}</div>
+          <div class="meta">SKU: ${safeSku} &middot; ${escapeHtml(
+          formatRupiahNormal(item.harga_jual)
+        )} / ${safeSatuan}</div>
         </div>`
       )
       .join('');
@@ -287,7 +318,7 @@ export function BarcodeLabelModal({ item, onClose }) {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>Label Barcode - ${item.nama_barang}</title>
+  <title>Label Barcode - ${safeName}</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 12px; color: #111; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -392,6 +423,7 @@ export function TransaksiReceiptModal({ trx, onClose }) {
   if (!trx) return null;
 
   const isKeluar = trx.jenis_transaksi === 'Keluar';
+  const hasUnitPrice = isKeluar ? true : trx.harga_beli_satuan !== null && trx.harga_beli_satuan !== undefined;
   const unitPrice = isKeluar
     ? Number(trx.harga_jual_satuan || 0)
     : Number(trx.harga_beli_satuan || 0);
@@ -407,11 +439,27 @@ export function TransaksiReceiptModal({ trx, onClose }) {
   const handlePrintReceipt = () => {
     const win = window.open('', '_blank', 'width=640,height=580');
     if (!win) return;
+    const safeTrxId = escapeHtml(trx.id_transaksi);
+    const safeJenis = escapeHtml(trx.jenis_transaksi);
+    const safeCatatan = escapeHtml(trx.catatan || '-');
+    const safeSupplier =
+      !isKeluar && trx.nama_supplier && trx.nama_supplier !== '-'
+        ? ` (${escapeHtml(trx.nama_supplier)})`
+        : '';
+    const safePetugas = escapeHtml(trx.nama_petugas || '-');
+    const safeBarang = escapeHtml(trx.nama_barang);
+    const safeSku = escapeHtml(trx.id_barang);
+    const safeSatuan = escapeHtml(trx.satuan || '');
+    const safeSignRight =
+      !isKeluar && trx.nama_supplier && trx.nama_supplier !== '-'
+        ? escapeHtml(trx.nama_supplier)
+        : '....................';
+
     win.document.write(`<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>Bukti Transaksi ${trx.id_transaksi}</title>
+  <title>Bukti Transaksi ${safeTrxId}</title>
   <style>
     body { font-family: Arial, sans-serif; padding: 20px; color: #111; max-width: 520px; margin: 0 auto; }
     .head { border-bottom: 2px solid #20372a; padding-bottom: 10px; margin-bottom: 12px; }
@@ -431,12 +479,10 @@ export function TransaksiReceiptModal({ trx, onClose }) {
     <div class="sub">Bukti Transaksi Gudang (${isKeluar ? 'BARANG KELUAR' : 'BARANG MASUK'})</div>
   </div>
   <table>
-    <tr><td><strong>No. Transaksi</strong></td><td>${trx.id_transaksi}</td></tr>
-    <tr><td><strong>Tanggal</strong></td><td>${tglStr}</td></tr>
-    <tr><td><strong>Jenis / Keterangan</strong></td><td>${trx.jenis_transaksi} &middot; ${trx.catatan || '-'}${
-      !isKeluar && trx.nama_supplier && trx.nama_supplier !== '-' ? ' (' + trx.nama_supplier + ')' : ''
-    }</td></tr>
-    <tr><td><strong>Petugas Gudang</strong></td><td>${trx.nama_petugas || '-'}</td></tr>
+    <tr><td><strong>No. Transaksi</strong></td><td>${safeTrxId}</td></tr>
+    <tr><td><strong>Tanggal</strong></td><td>${escapeHtml(tglStr)}</td></tr>
+    <tr><td><strong>Jenis / Keterangan</strong></td><td>${safeJenis} &middot; ${safeCatatan}${safeSupplier}</td></tr>
+    <tr><td><strong>Petugas Gudang</strong></td><td>${safePetugas}</td></tr>
   </table>
   <table>
     <thead>
@@ -449,18 +495,16 @@ export function TransaksiReceiptModal({ trx, onClose }) {
     </thead>
     <tbody>
       <tr>
-        <td>${trx.nama_barang}<br/><small>${trx.id_barang}</small></td>
-        <td class="num">${Number(trx.jumlah)} ${trx.satuan || ''}</td>
-        <td class="num">${formatRupiahNormal(unitPrice)}</td>
-        <td class="num"><strong>${formatRupiahNormal(totalPrice)}</strong></td>
+        <td>${safeBarang}<br/><small>${safeSku}</small></td>
+        <td class="num">${Number(trx.jumlah)} ${safeSatuan}</td>
+        <td class="num">${hasUnitPrice ? escapeHtml(formatRupiahNormal(unitPrice)) : '-'}</td>
+        <td class="num"><strong>${hasUnitPrice ? escapeHtml(formatRupiahNormal(totalPrice)) : '-'}</strong></td>
       </tr>
     </tbody>
   </table>
   <div class="sign">
-    <div>Petugas Gudang<div class="line">${trx.nama_petugas || 'Petugas'}</div></div>
-    <div>${isKeluar ? 'Penerima Barang' : 'Supplier / Pengirim'}<div class="line">${
-      !isKeluar && trx.nama_supplier && trx.nama_supplier !== '-' ? trx.nama_supplier : '....................'
-    }</div></div>
+    <div>Petugas Gudang<div class="line">${escapeHtml(trx.nama_petugas || 'Petugas')}</div></div>
+    <div>${isKeluar ? 'Penerima Barang' : 'Supplier / Pengirim'}<div class="line">${safeSignRight}</div></div>
   </div>
   <script>window.onload = function() { window.print(); };</script>
 </body>
@@ -672,7 +716,8 @@ export function ProfileModal({
                 className="modal-input"
                 value={passwordBaru}
                 onChange={(e) => setPasswordBaru(e.target.value)}
-                placeholder="Minimal 4 karakter"
+                placeholder="Minimal 8 karakter"
+                minLength={passwordBaru ? 8 : undefined}
                 required={Boolean(passwordLama)}
               />
             </div>

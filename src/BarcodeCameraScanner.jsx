@@ -1852,7 +1852,8 @@ export default function BarcodeCameraScanner({
                   className="scan-btn"
                   onClick={() => {
                     const host = window.location.hostname;
-                    const target = `https://${host}:3443${window.location.pathname}${window.location.search}`;
+                    const httpsPort = phoneBridgeInfo?.httpsPort || 3443;
+                    const target = `https://${host}:${httpsPort}${window.location.pathname}${window.location.search}`;
                     window.location.href = target;
                   }}
                   title="Buka mode HTTPS agar kamera video live streaming autofokus HP menyala otomatis"

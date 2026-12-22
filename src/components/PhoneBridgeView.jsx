@@ -95,6 +95,12 @@ export default function PhoneBridgeView({
     }
   };
 
+  const isLanHost =
+    typeof window !== 'undefined' &&
+    /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)$/.test(
+      window.location.hostname
+    );
+
   return (
     <div className="phone-bridge-page">
       <div className="phone-bridge-card">
@@ -105,6 +111,12 @@ export default function PhoneBridgeView({
             <div className="login-brand-sub">Toko Sembako H. Mulyono</div>
           </div>
         </div>
+
+        {!isLanHost && (
+          <div className="alert" style={{ marginBottom: 12, fontSize: 12.5, background: '#fffbeb', border: '1px solid #fcd34d', color: '#92400e', padding: '8px 10px', borderRadius: 4 }}>
+            Jembatan Scanner HP &rarr; Laptop memerlukan server lokal dalam satu Wi-Fi (bukan hosting serverless Vercel). Di versi online, silakan buka menu <strong>Scan Barang</strong> langsung dari kamera HP ini.
+          </div>
+        )}
 
         <div
           style={{
@@ -170,9 +182,12 @@ export default function PhoneBridgeView({
             </div>
             {phoneBridgeStatus.product && (
               <div className="cell-sub" style={{ marginTop: 4 }}>
-                {phoneBridgeStatus.product.nama_barang} &middot; Modal{' '}
-                {formatRupiahNormal(phoneBridgeStatus.product.harga_beli)} &middot; Jual{' '}
-                {formatRupiahNormal(phoneBridgeStatus.product.harga_jual)}
+                {phoneBridgeStatus.product.nama_barang}
+                {phoneBridgeStatus.product.harga_beli !== null &&
+                  phoneBridgeStatus.product.harga_beli !== undefined && (
+                    <> &middot; Modal {formatRupiahNormal(phoneBridgeStatus.product.harga_beli)}</>
+                  )}{' '}
+                &middot; Jual {formatRupiahNormal(phoneBridgeStatus.product.harga_jual)}
               </div>
             )}
           </div>
