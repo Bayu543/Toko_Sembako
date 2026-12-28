@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Home,
   Package,
@@ -14,14 +14,16 @@ import {
 } from 'lucide-react';
 
 export default function PanduanView({ isAdmin = false, onNavigate }) {
+  const [activeTab, setActiveTab] = useState('semua');
+
   const menuRows = [
     {
       key: 'dashboard',
       icon: Home,
       label: 'Dashboard',
-      admin: 'Penuh (termasuk omzet & tren)',
+      admin: 'Penuh (omzet & tren)',
       staff: 'Terbatas (tanpa omzet)',
-      desc: 'Ringkasan jumlah barang, stok fisik, transaksi masuk/keluar, grafik kategori, dan daftar stok menipis.',
+      desc: 'Ringkasan barang, stok fisik, grafik kategori, dan daftar stok menipis.',
     },
     {
       key: 'barang',
@@ -29,7 +31,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
       label: 'Data Barang',
       admin: 'Tambah, Edit & Hapus',
       staff: 'Lihat & Cetak Barcode',
-      desc: 'Cari/filter barang, Export CSV, cetak label stiker barcode, ubah harga, foto kemasan, dan stok opname.',
+      desc: 'Cari/filter barang, Export CSV, cetak stiker barcode, harga, foto, & opname.',
     },
     {
       key: 'scan',
@@ -37,7 +39,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
       label: 'Scan Barang',
       admin: 'Penuh (modal & jual)',
       staff: 'Catat Masuk / Keluar',
-      desc: 'Scan barcode lewat kamera, scanner USB, atau pilih dari daftar untuk mencatat barang masuk/keluar cepat.',
+      desc: 'Scan via kamera, scanner USB, atau pilih daftar untuk mutasi stok cepat.',
     },
     {
       key: 'pegawai',
@@ -45,7 +47,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
       label: 'Akun Pegawai',
       admin: 'Kelola Penuh',
       staff: 'Khusus Admin',
-      desc: 'Buat akun staf baru, ubah jabatan, reset kata sandi, aktif/nonaktifkan, atau hapus akun pegawai.',
+      desc: 'Buat akun staf, ubah jabatan, reset sandi, aktif/nonaktifkan, atau hapus akun.',
       adminOnly: true,
     },
     {
@@ -54,7 +56,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
       label: 'Supplier',
       admin: 'Tambah, Edit & Hapus',
       staff: 'Tambah, Edit & Hapus',
-      desc: 'Kelola kontak pemasok, kota, tautan WhatsApp langsung, dan jumlah jenis barang yang dipasok.',
+      desc: 'Kontak pemasok, kota, tautan WhatsApp langsung, dan jumlah pasokan.',
     },
     {
       key: 'transaksi',
@@ -62,7 +64,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
       label: 'Riwayat Transaksi',
       admin: 'Lihat, Bukti & Batalkan',
       staff: 'Catat & Lihat Bukti',
-      desc: 'Catat transaksi banyak barang dalam 1 faktur, cetak bukti/faktur, serta pembatalan transaksi (khusus Admin).',
+      desc: 'Faktur multi-barang, cetak bukti transaksi, dan pembatalan (khusus Admin).',
     },
     {
       key: 'laporan',
@@ -70,305 +72,307 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
       label: 'Laporan',
       admin: 'Akses Penuh',
       staff: 'Khusus Admin',
-      desc: 'Laporan Penjualan, Laba Kotor, dan Sisa Stok dengan filter tanggal, Export CSV, dan Cetak Laporan.',
+      desc: 'Penjualan, Laba Kotor, dan Sisa Stok dengan filter tanggal, CSV, & cetak.',
       adminOnly: true,
     },
   ];
 
-  const workflows = [
+  const rawWorkflows = [
     {
-      title: '1. Menambah Barang Baru',
+      title: 'Menambah Barang Baru',
       role: 'Admin',
       target: 'barang',
       targetLabel: 'Buka Data Barang',
       show: isAdmin,
       steps: [
-        'Buka menu Data Barang, lalu klik tombol Tambah Barang.',
-        'Scan atau ketik barcode kemasan agar nama dan perkiraan harga terisi otomatis (tetap periksa kembali).',
-        'Pilih Kategori, Satuan, Lokasi gudang, foto kemasan (opsional), lalu isi Harga Beli, Harga Jual, Stok Awal, dan Batas Minimum.',
-        'Klik Simpan. Hindari memakai karakter /, \\, ?, #, atau % pada kode SKU manual.',
+        'Buka Data Barang, lalu klik Tambah Barang.',
+        'Scan/ketik barcode agar nama & perkiraan harga terisi otomatis (tetap cek ulang).',
+        'Pilih Kategori, Satuan, Lokasi, foto (opsional), lalu isi Harga Beli, Harga Jual, Stok Awal & Batas Minimum.',
+        'Klik Simpan. Hindari karakter /, \\, ?, #, atau % pada kode SKU manual.',
       ],
     },
     {
-      title: isAdmin ? '2. Mencatat Barang Masuk / Keluar Cepat' : '1. Mencatat Barang Masuk / Keluar Cepat',
+      title: 'Scan Barang Masuk / Keluar',
       role: 'Admin & Pegawai',
       target: 'scan',
       targetLabel: 'Buka Scan Barang',
       show: true,
       steps: [
-        'Buka menu Scan Barang, lalu arahkan barcode ke kamera, pakai scanner USB, atau klik barang dari daftar sebelah kiri.',
-        'Pilih tab Masuk (lalu pilih/ketik supplier) atau tab Keluar (pilih alasan: Terjual, Rusak, atau Pajangan).',
-        'Isi jumlah barang (mendukung angka desimal seperti 0.5 kg), lalu klik tombol simpan stok.',
-        'Di Wi-Fi lokal yang sama, gunakan QR Code pada fitur Scanner HP → Laptop bila ingin memindai pakai kamera HP.',
+        'Buka Scan Barang, arahkan barcode ke kamera, pakai scanner USB, atau pilih dari daftar kiri.',
+        'Pilih tab Masuk (isi supplier) atau tab Keluar (Terjual, Rusak, atau Pajangan).',
+        'Isi jumlah (mendukung desimal, mis. 0.5 kg), lalu klik simpan stok.',
+        'Di Wi-Fi lokal yang sama, gunakan QR Code Scanner HP → Laptop untuk memindai via HP.',
       ],
     },
     {
-      title: isAdmin ? '3. Transaksi Banyak Barang dalam 1 Faktur' : '2. Transaksi Banyak Barang dalam 1 Faktur',
+      title: 'Transaksi Banyak Barang (1 Faktur)',
       role: 'Admin & Pegawai',
       target: 'transaksi',
       targetLabel: 'Buka Riwayat Transaksi',
       show: true,
       steps: [
-        'Buka menu Riwayat Transaksi, lalu klik Catat Transaksi.',
-        'Pilih jenis (Barang keluar / Barang masuk), barang, dan jumlah, lalu klik Tambah ke daftar untuk setiap item.',
-        'Ulangi sampai seluruh barang masuk ke daftar faktur, kemudian klik Simpan.',
+        'Buka Riwayat Transaksi, lalu klik Catat Transaksi.',
+        'Pilih jenis (Masuk/Keluar), barang, dan jumlah, lalu klik Tambah ke daftar.',
+        'Ulangi untuk barang lainnya, kemudian klik Simpan satu kali.',
         'Klik tombol Bukti pada baris transaksi untuk melihat atau mencetak faktur.',
       ],
     },
     {
-      title: isAdmin ? '4. Peringatan Stok Menipis & Cetak Label Barcode' : '3. Peringatan Stok Menipis & Cetak Label Barcode',
+      title: 'Peringatan Stok & Label Barcode',
       role: 'Admin & Pegawai',
       target: 'barang',
       targetLabel: 'Lihat Data Barang',
       show: true,
       steps: [
-        'Bila stok ≤ batas minimum, angka merah muncul pada ikon lonceng di pojok kanan atas.',
-        'Klik ikon lonceng untuk menghubungi supplier aktif lewat tombol WA atau klik Isi stok agar langsung menuju halaman Scan Masuk.',
+        'Bila stok ≤ batas minimum, angka merah tampil pada ikon lonceng kanan atas.',
+        'Klik lonceng untuk menghubungi supplier aktif via WA atau klik Isi stok.',
         isAdmin
           ? 'Klik Selesai pada peringatan jika sudah ditindaklanjuti.'
           : 'Minta Admin menekan Selesai bila peringatan sudah ditangani.',
-        'Untuk mencetak stiker karung/rak, klik ikon barcode di menu Data Barang lalu pilih jumlah label (1, 4, 8, atau 12).',
+        'Di Data Barang, klik ikon barcode untuk mencetak 1, 4, 8, atau 12 label stiker.',
       ],
     },
     {
-      title: '5. Stok Opname, Batalkan Transaksi & Laporan',
+      title: 'Stok Opname, Batalkan Transaksi & Laporan',
       role: 'Admin',
       target: 'laporan',
       targetLabel: 'Buka Laporan',
       show: isAdmin,
+      wide: true,
       steps: [
-        'Stok Opname: di Data Barang klik ikon Edit, ubah angka Stok sekarang, lalu klik Simpan. Selisih otomatis tercatat di Riwayat Transaksi.',
-        'Batalkan Faktur Salah: di Riwayat Transaksi klik Batalkan agar stok barang dikembalikan otomatis.',
+        'Stok Opname: di Data Barang klik ikon Edit, ubah Stok sekarang, lalu Simpan (selisih otomatis masuk ke Riwayat Transaksi).',
+        'Batalkan Transaksi Salah: di Riwayat Transaksi klik Batalkan agar stok barang kembali otomatis.',
         'Laporan: buka menu Laporan, pilih tab Penjualan / Laba Kotor / Sisa Stok, atur periode tanggal, lalu klik Export CSV atau Cetak Laporan.',
       ],
     },
-  ].filter((w) => w.show);
+  ];
+
+  const workflows = rawWorkflows
+    .filter((w) => w.show)
+    .map((w, idx) => ({ ...w, num: idx + 1 }));
+
+  const tips = [
+    {
+      q: 'Gagal masuk karena salah tab',
+      a: 'Pilih tab Admin untuk pemilik toko dan tab Pegawai untuk staf gudang. Salah kata sandi 5x berturut-turut akan mengunci login 3 menit.',
+    },
+    {
+      q: 'Transaksi lama tidak muncul saat dicari',
+      a: 'Halaman awal memuat 500 transaksi terbaru agar tetap ringan. Klik tombol Muat lebih lama di bawah tabel untuk memuat riwayat sebelumnya.',
+    },
+    {
+      q: 'Barang atau pegawai tidak bisa dihapus',
+      a: 'Data yang memiliki riwayat transaksi dilindungi demi akurasi laporan. Untuk pegawai yang sudah berhenti, ubah statusnya ke Nonaktif.',
+    },
+    {
+      q: 'Data belum berubah atau komputer dipakai bersama',
+      a: 'Klik Segarkan di kanan atas untuk memuat data terbaru. Bila selesai bekerja di perangkat bersama, selalu klik Keluar di kiri bawah.',
+    },
+  ];
+
+  const showMenu = activeTab === 'semua' || activeTab === 'menu';
+  const showAlur = activeTab === 'semua' || activeTab === 'alur';
+  const showTips = activeTab === 'semua' || activeTab === 'tips';
 
   return (
     <div className="page-body">
-      <div className="table-panel-card" style={{ marginBottom: 16 }}>
-        <div className="panel-header">
-          <div>
-            <div className="panel-title">Panduan Penggunaan Sistem</div>
-            <div className="panel-sub">
-              Masuk sebagai <strong>{isAdmin ? 'Administrator (Akses Penuh)' : 'Pegawai Gudang (Akses Operasional)'}</strong> &middot; Toko Agen Sembako H. Mulyono
-            </div>
-          </div>
-          <span className={isAdmin ? 'pill-aktif' : 'pill-status-menipis'}>
-            {isAdmin ? 'Mode Admin' : 'Mode Pegawai'}
-          </span>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: 12,
-            padding: '14px 16px',
-          }}
-        >
-          <div
-            style={{
-              border: '1px solid var(--border-soft)',
-              borderRadius: 'var(--radius)',
-              padding: 12,
-              background: '#fafaf8',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 600, marginBottom: 4 }}>
-              <ShieldCheck size={15} color="var(--primary)" />
-              <span>Pemisahan Hak Akses</span>
-            </div>
-            <div style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.5 }}>
-              Akun Pegawai tidak dapat melihat <strong>harga beli (modal)</strong>, <strong>omzet</strong>, <strong>laba kotor</strong>, menu Akun Pegawai, maupun Laporan.
-            </div>
-          </div>
-
-          <div
-            style={{
-              border: '1px solid var(--border-soft)',
-              borderRadius: 'var(--radius)',
-              padding: 12,
-              background: '#fafaf8',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 600, marginBottom: 4 }}>
-              <Bell size={15} color="var(--primary)" />
-              <span>Notifikasi Stok Otomatis</span>
-            </div>
-            <div style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.5 }}>
-              Ikon lonceng kanan atas otomatis menampilkan peringatan saat stok barang mencapai atau turun di bawah batas minimum.
-            </div>
-          </div>
-
-          <div
-            style={{
-              border: '1px solid var(--border-soft)',
-              borderRadius: 'var(--radius)',
-              padding: 12,
-              background: '#fafaf8',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 600, marginBottom: 4 }}>
-              <User size={15} color="var(--primary)" />
-              <span>Profil &amp; Keamanan Sesi</span>
-            </div>
-            <div style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.5 }}>
-              Klik nama Anda / <strong>Profil</strong> di kiri bawah untuk ganti kata sandi. Sesi lama di perangkat lain otomatis dicabut saat sandi berubah.
-            </div>
+      <div className="panduan-intro-bar">
+        <div>
+          <div style={{ fontSize: 13.5, color: 'var(--text)' }}>
+            Anda masuk sebagai{' '}
+            <strong>{isAdmin ? 'Administrator (Akses Penuh)' : 'Pegawai Gudang (Akses Operasional)'}</strong>
+            <span style={{ color: 'var(--muted)' }}> &middot; Toko Agen Sembako H. Mulyono</span>
           </div>
         </div>
-      </div>
 
-      <div className="table-panel-card" style={{ marginBottom: 16 }}>
-        <div className="panel-header">
-          <div>
-            <div className="panel-title">Daftar Menu &amp; Hak Akses</div>
-            <div className="panel-sub">Klik tombol menu di kolom kanan untuk langsung berpindah halaman</div>
-          </div>
-        </div>
-        <div className="table-scroll-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Menu</th>
-                <th>Hak Akses Admin</th>
-                <th>Hak Akses Pegawai</th>
-                <th>Fungsi Utama</th>
-                <th style={{ textAlign: 'right' }}>Pintasan</th>
-              </tr>
-            </thead>
-            <tbody>
-              {menuRows.map((m) => {
-                const Icon = m.icon;
-                const canOpen = isAdmin || !m.adminOnly;
-                return (
-                  <tr key={m.key}>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontWeight: 600 }}>
-                        <Icon size={14} color="var(--primary)" />
-                        <span>{m.label}</span>
-                      </span>
-                    </td>
-                    <td>{m.admin}</td>
-                    <td style={{ color: m.adminOnly ? 'var(--muted)' : 'var(--text)' }}>{m.staff}</td>
-                    <td style={{ color: 'var(--muted)' }}>{m.desc}</td>
-                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                      {canOpen && onNavigate ? (
-                        <button
-                          type="button"
-                          className="link-btn"
-                          onClick={() => onNavigate(m.key)}
-                        >
-                          <span>Buka</span>
-                          <ArrowRight size={13} />
-                        </button>
-                      ) : (
-                        <span style={{ fontSize: 12, color: 'var(--muted)' }}>—</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="table-panel-card" style={{ marginBottom: 16 }}>
-        <div className="panel-header">
-          <div>
-            <div className="panel-title">Alur Kerja Harian</div>
-            <div className="panel-sub">Langkah praktis sesuai peran akun yang sedang digunakan</div>
-          </div>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: '14px 16px' }}>
-          {workflows.map((wf) => (
-            <div
-              key={wf.title}
-              style={{
-                border: '1px solid var(--border-soft)',
-                borderRadius: 'var(--radius)',
-                padding: '12px 14px',
-                background: '#fff',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                  marginBottom: 8,
-                }}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div className="portal-mode-tabs">
+            {[
+              { key: 'semua', label: 'Semua' },
+              { key: 'alur', label: 'Alur Kerja' },
+              { key: 'menu', label: 'Menu & Akses' },
+              { key: 'tips', label: 'Tips' },
+            ].map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                className={`portal-mode-tab ${activeTab === t.key ? 'active' : ''}`}
+                onClick={() => setActiveTab(t.key)}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontWeight: 600, fontSize: 13.5 }}>{wf.title}</span>
-                  <span className="pill-aktif" style={{ fontSize: 11 }}>{wf.role}</span>
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="panduan-highlight-grid">
+        <div className="panduan-highlight-card">
+          <div className="panduan-icon-chip">
+            <ShieldCheck size={16} />
+          </div>
+          <div>
+            <div className="panduan-highlight-title">Pemisahan Hak Akses</div>
+            <div className="panduan-highlight-text">
+              Akun Pegawai tidak dapat melihat <strong>harga beli</strong>, <strong>omzet</strong>, <strong>laba</strong>, Akun Pegawai, maupun Laporan.
+            </div>
+          </div>
+        </div>
+
+        <div className="panduan-highlight-card">
+          <div className="panduan-icon-chip">
+            <Bell size={16} />
+          </div>
+          <div>
+            <div className="panduan-highlight-title">Peringatan Stok Otomatis</div>
+            <div className="panduan-highlight-text">
+              Ikon lonceng kanan atas otomatis menyala saat stok menyentuh atau turun di bawah batas minimum.
+            </div>
+          </div>
+        </div>
+
+        <div className="panduan-highlight-card">
+          <div className="panduan-icon-chip">
+            <User size={16} />
+          </div>
+          <div>
+            <div className="panduan-highlight-title">Profil &amp; Keamanan Sesi</div>
+            <div className="panduan-highlight-text">
+              Klik <strong>Profil</strong> di kiri bawah untuk ganti kata sandi. Sesi lama di perangkat lain otomatis dicabut.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {showAlur && (
+        <div className="panduan-section-card">
+          <div className="panduan-section-head">
+            <div>
+              <div className="panel-title">Alur Kerja Harian</div>
+              <div className="panel-sub">Langkah praktis sesuai peran akun Anda</div>
+            </div>
+            <span className={isAdmin ? 'pill-aktif' : 'pill-status-menipis'}>
+              {isAdmin ? 'Mode Admin' : 'Mode Pegawai'}
+            </span>
+          </div>
+
+          <div className="panduan-workflow-grid">
+            {workflows.map((wf) => (
+              <div
+                key={wf.title}
+                className={`panduan-wf-card ${wf.wide ? 'span-2' : ''}`}
+              >
+                <div>
+                  <div className="panduan-wf-head">
+                    <div className="panduan-wf-title-row">
+                      <span className="panduan-step-num">{wf.num}</span>
+                      <span className="panduan-wf-title">{wf.title}</span>
+                    </div>
+                    <span className="pill-aktif" style={{ fontSize: 11, whiteSpace: 'nowrap' }}>
+                      {wf.role}
+                    </span>
+                  </div>
+                  <ul className="panduan-steps">
+                    {wf.steps.map((s, idx) => (
+                      <li key={idx}>{s}</li>
+                    ))}
+                  </ul>
                 </div>
+
                 {onNavigate && (
-                  <button
-                    type="button"
-                    className="btn-outline-action"
-                    style={{ padding: '4px 10px', fontSize: 12 }}
-                    onClick={() => onNavigate(wf.target)}
-                  >
-                    <span>{wf.targetLabel}</span>
-                    <ArrowRight size={12} />
-                  </button>
+                  <div className="panduan-wf-foot">
+                    <button
+                      type="button"
+                      className="btn-outline-action"
+                      style={{ padding: '4px 10px', fontSize: 12 }}
+                      onClick={() => onNavigate(wf.target)}
+                    >
+                      <span>{wf.targetLabel}</span>
+                      <ArrowRight size={12} />
+                    </button>
+                  </div>
                 )}
               </div>
-              <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.65, color: 'var(--text)' }}>
-                {wf.steps.map((s, idx) => (
-                  <li key={idx}>{s}</li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="table-panel-card">
-        <div className="panel-header">
-          <div>
-            <div className="panel-title">Tips &amp; Kendala Umum</div>
-            <div className="panel-sub">Solusi cepat bila mengalami masalah saat menggunakan aplikasi</div>
+            ))}
           </div>
         </div>
-        <div className="table-scroll-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th style={{ width: '30%' }}>Situasi</th>
-                <th>Penjelasan &amp; Solusi</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Gagal masuk (salah tab)</strong></td>
-                <td>Pastikan memilih tab <strong>Admin</strong> untuk akun pemilik toko dan tab <strong>Pegawai</strong> untuk staf gudang. Salah password 5x berturut-turut akan mengunci login selama 3 menit.</td>
-              </tr>
-              <tr>
-                <td><strong>Barang lama tidak ketemu di Riwayat</strong></td>
-                <td>Halaman awal memuat <strong>500 transaksi terbaru</strong> agar ringan. Klik tombol <strong>Muat lebih lama</strong> di bawah tabel untuk menampilkan &amp; mencari riwayat yang lebih lama.</td>
-              </tr>
-              <tr>
-                <td><strong>Barang / Pegawai tidak bisa dihapus</strong></td>
-                <td>Data yang sudah memiliki riwayat transaksi dilindungi agar laporan masa lalu tetap akurat. Untuk pegawai yang sudah tidak bekerja, cukup ubah statusnya menjadi <strong>Nonaktif</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>Data belum berubah setelah transaksi</strong></td>
-                <td>Klik tombol <strong>Segarkan</strong> di pojok kanan atas untuk menarik data terbaru dari server.</td>
-              </tr>
-              <tr>
-                <td><strong>Selalu keluar setelah selesai</strong></td>
-                <td>Pada perangkat bersama, selalu klik tombol <strong>Keluar</strong> di pojok kiri bawah agar sesi login langsung ditutup dan data layar dibersihkan.</td>
-              </tr>
-            </tbody>
-          </table>
+      )}
+
+      {showMenu && (
+        <div className="panduan-section-card">
+          <div className="panduan-section-head">
+            <div>
+              <div className="panel-title">Daftar Menu &amp; Hak Akses</div>
+              <div className="panel-sub">Klik Buka untuk langsung berpindah ke halaman terkait</div>
+            </div>
+          </div>
+          <div className="table-scroll-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Menu</th>
+                  <th>Hak Akses Admin</th>
+                  <th>Hak Akses Pegawai</th>
+                  <th>Fungsi Utama</th>
+                  <th style={{ textAlign: 'right' }}>Pintasan</th>
+                </tr>
+              </thead>
+              <tbody>
+                {menuRows.map((m) => {
+                  const Icon = m.icon;
+                  const canOpen = isAdmin || !m.adminOnly;
+                  return (
+                    <tr key={m.key}>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontWeight: 600 }}>
+                          <Icon size={14} color="var(--primary)" />
+                          <span>{m.label}</span>
+                        </span>
+                      </td>
+                      <td>{m.admin}</td>
+                      <td style={{ color: m.adminOnly ? 'var(--muted)' : 'var(--text)' }}>{m.staff}</td>
+                      <td style={{ color: 'var(--muted)' }}>{m.desc}</td>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        {canOpen && onNavigate ? (
+                          <button
+                            type="button"
+                            className="link-btn"
+                            onClick={() => onNavigate(m.key)}
+                          >
+                            <span>Buka</span>
+                            <ArrowRight size={13} />
+                          </button>
+                        ) : (
+                          <span style={{ fontSize: 12, color: 'var(--muted)' }}>—</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      )}
+
+      {showTips && (
+        <div className="panduan-section-card" style={{ marginBottom: 0 }}>
+          <div className="panduan-section-head">
+            <div>
+              <div className="panel-title">Tips &amp; Kendala Umum</div>
+              <div className="panel-sub">Solusi cepat saat mengoperasikan aplikasi</div>
+            </div>
+          </div>
+          <div className="panduan-tips-grid">
+            {tips.map((t) => (
+              <div key={t.q} className="panduan-tip-item">
+                <div className="panduan-tip-q">{t.q}</div>
+                <div className="panduan-tip-a">{t.a}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
