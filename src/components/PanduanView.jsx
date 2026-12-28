@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Home,
   Package,
@@ -11,10 +11,48 @@ import {
   ShieldCheck,
   Bell,
   User,
+  Play,
+  Download,
 } from 'lucide-react';
+
+const TUTORIAL_CHAPTERS = [
+  { id: 'intro', label: 'Pembuka', time: 0.0 },
+  { id: 'login', label: 'Login & Pemisahan Peran', time: 12.5 },
+  { id: 'dashboard', label: 'Dashboard & Notifikasi', time: 26.2 },
+  { id: 'barang', label: 'Data Barang', time: 41.6 },
+  { id: 'barang_modal', label: 'Tambah Barang Otomatis', time: 53.8 },
+  { id: 'scan', label: 'Scan Masuk & Keluar', time: 67.2 },
+  { id: 'supplier', label: 'Supplier & WhatsApp', time: 82.7 },
+  { id: 'transaksi', label: 'Transaksi Multi-Barang', time: 96.4 },
+  { id: 'laporan', label: 'Laporan & Export CSV', time: 109.7 },
+  { id: 'rbac', label: 'Keamanan Mode Pegawai', time: 122.4 },
+  { id: 'panduan', label: 'Halaman Panduan', time: 135.0 },
+];
+
+function formatChapterTime(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}
 
 export default function PanduanView({ isAdmin = false, onNavigate }) {
   const [activeTab, setActiveTab] = useState('semua');
+  const [currentTime, setCurrentTime] = useState(0);
+  const videoRef = useRef(null);
+
+  const jumpToChapter = (sec) => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.currentTime = sec;
+    setCurrentTime(sec);
+    el.play().catch(() => {});
+  };
+
+  let activeChapterId = TUTORIAL_CHAPTERS[0].id;
+  for (const ch of TUTORIAL_CHAPTERS) {
+    if (currentTime >= ch.time - 0.25) activeChapterId = ch.id;
+  }
 
   const menuRows = [
     {
@@ -170,6 +208,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
     },
   ];
 
+  const showVideo = activeTab === 'semua' || activeTab === 'video';
   const showMenu = activeTab === 'semua' || activeTab === 'menu';
   const showAlur = activeTab === 'semua' || activeTab === 'alur';
   const showTips = activeTab === 'semua' || activeTab === 'tips';
@@ -189,6 +228,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
           <div className="portal-mode-tabs">
             {[
               { key: 'semua', label: 'Semua' },
+              { key: 'video', label: 'Video Tutorial' },
               { key: 'alur', label: 'Alur Kerja' },
               { key: 'menu', label: 'Menu & Akses' },
               { key: 'tips', label: 'Tips' },
@@ -243,6 +283,70 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
           </div>
         </div>
       </div>
+
+      {showVideo && (
+        <div className="panduan-section-card">
+          <div className="panduan-section-head">
+            <div>
+              <div className="panel-title">Video Tutorial Penggunaan Sistem</div>
+              <div className="panel-sub">
+                Durasi 2 menit 36 detik &middot; HD 720p &middot; Narasi Bahasa Indonesia &amp; subtitle lengkap
+              </div>
+            </div>
+            <a
+              href="/tutorial/panduan-toko-sembako.mp4"
+              download="panduan-toko-sembako.mp4"
+              className="btn-outline-action"
+              style={{ textDecoration: 'none', padding: '5px 11px', fontSize: 12.5 }}
+            >
+              <Download size={13} />
+              <span>Unduh MP4</span>
+            </a>
+          </div>
+
+          <div className="panduan-video-layout">
+            <div className="panduan-video-frame">
+              <video
+                ref={videoRef}
+                className="panduan-video-el"
+                src="/tutorial/panduan-toko-sembako.mp4"
+                poster="/tutorial/thumbnail.jpg"
+                controls
+                preload="metadata"
+                playsInline
+                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
+              >
+                Browser Anda tidak mendukung pemutar video HTML5.
+              </video>
+            </div>
+
+            <div className="panduan-chapters-box">
+              <div className="panduan-chapters-head">
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Play size={13} color="var(--primary)" />
+                  <span>Daftar Bab Video</span>
+                </span>
+                <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>
+                  {TUTORIAL_CHAPTERS.length} bab
+                </span>
+              </div>
+              <div className="panduan-chapters-list">
+                {TUTORIAL_CHAPTERS.map((ch) => (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    className={`panduan-chapter-btn ${activeChapterId === ch.id ? 'active' : ''}`}
+                    onClick={() => jumpToChapter(ch.time)}
+                  >
+                    <span className="panduan-chapter-time">{formatChapterTime(ch.time)}</span>
+                    <span>{ch.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showAlur && (
         <div className="panduan-section-card">
