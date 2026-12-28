@@ -3580,9 +3580,21 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
       aktif = 1,
     } = req.body;
 
-    if (!nama_perusahaan || !kontak_pic) {
+    const cleanNamaSup = String(nama_perusahaan || '').trim();
+    const cleanKontakSup = String(kontak_pic || '').trim();
+    if (!cleanNamaSup || !cleanKontakSup) {
       return res.status(400).json({
         message: 'Nama perusahaan dan nama kontak wajib diisi.',
+      });
+    }
+
+    const [dupSup] = await pool.query(
+      `SELECT id_supplier, nama_perusahaan FROM supplier WHERE LOWER(TRIM(nama_perusahaan)) = LOWER(?) LIMIT 1`,
+      [cleanNamaSup]
+    );
+    if (dupSup.length > 0) {
+      return res.status(409).json({
+        message: `Supplier "${dupSup[0].nama_perusahaan}" (${dupSup[0].id_supplier}) sudah terdaftar.`,
       });
     }
 
@@ -3597,8 +3609,8 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         id_supplier,
-        nama_perusahaan.trim(),
-        kontak_pic.trim(),
+        cleanNamaSup,
+        cleanKontakSup,
         String(telepon ?? '').trim(),
         String(kota ?? '').trim(),
         Math.round(pasokanNum),
@@ -3617,54 +3629,93 @@ app.post('/api/supplier', requireAdmin, async (req, res) => {
 });
 
 app.put('/api/supplier/:id', requireAdmin, async (req, res) => {
+  const conn = await pool.getConnection();
   try {
+    await conn.beginTransaction();
     const id = decodeURIComponent(req.params.id);
-    const {
-      nama_perusahaan,
-      kontak_pic,
-      telepon = '',
-      kota = '',
-      pasokan = 0,
-      aktif = 1,
-    } = req.body;
+    const [existRows] = await conn.query(
+      `SELECT * FROM supplier WHERE id_supplier = ? LIMIT 1 FOR UPDATE`,
+      [id]
+    );
+    if (existRows.length === 0) {
+      await safeRollback(conn);
+      return res.status(404).json({ message: 'Supplier tidak ditemukan.' });
+    }
+    const oldSup = existRows[0];
 
-    if (!nama_perusahaan || !String(nama_perusahaan).trim() || !kontak_pic || !String(kontak_pic).trim()) {
+    const { nama_perusahaan, kontak_pic, telepon, kota, pasokan, aktif } = req.body;
+    const nextNama =
+      nama_perusahaan === undefined ? oldSup.nama_perusahaan : String(nama_perusahaan || '').trim();
+    const nextKontak =
+      kontak_pic === undefined ? oldSup.kontak_pic : String(kontak_pic || '').trim();
+    const nextTelepon =
+      telepon === undefined ? oldSup.telepon || '' : String(telepon ?? '').trim();
+    const nextKota =
+      kota === undefined ? oldSup.kota || '' : String(kota ?? '').trim();
+    const nextAktif =
+      aktif === undefined ? (oldSup.aktif ? 1 : 0) : aktif ? 1 : 0;
+
+    if (!nextNama || !nextKontak) {
+      await safeRollback(conn);
       return res.status(400).json({
         message: 'Nama perusahaan dan nama kontak wajib diisi.',
       });
     }
 
-    const [exist] = await pool.query(
-      `SELECT id_supplier FROM supplier WHERE id_supplier = ? LIMIT 1`,
-      [id]
-    );
-    if (exist.length === 0) {
-      return res.status(404).json({ message: 'Supplier tidak ditemukan.' });
+    if (nextNama.toLowerCase() !== String(oldSup.nama_perusahaan || '').trim().toLowerCase()) {
+      const [dupSup] = await conn.query(
+        `SELECT id_supplier, nama_perusahaan FROM supplier
+         WHERE LOWER(TRIM(nama_perusahaan)) = LOWER(?) AND id_supplier <> ?
+         LIMIT 1`,
+        [nextNama, id]
+      );
+      if (dupSup.length > 0) {
+        await safeRollback(conn);
+        return res.status(409).json({
+          message: `Nama supplier "${dupSup[0].nama_perusahaan}" sudah digunakan oleh ${dupSup[0].id_supplier}.`,
+        });
+      }
     }
 
-    const pasokanNumPut = parseStrictNonNegative(pasokan);
+    const pasokanNumPut =
+      pasokan === undefined ? Number(oldSup.pasokan || 0) : parseStrictNonNegative(pasokan);
     if (pasokanNumPut === null) {
+      await safeRollback(conn);
       return res.status(400).json({ message: 'Jumlah jenis barang (pasokan) harus berupa angka >= 0.' });
     }
 
-    await pool.query(
+    await conn.query(
       `UPDATE supplier
        SET nama_perusahaan = ?, kontak_pic = ?, telepon = ?, kota = ?, pasokan = ?, aktif = ?
        WHERE id_supplier = ?`,
       [
-        String(nama_perusahaan).trim(),
-        String(kontak_pic).trim(),
-        String(telepon ?? '').trim(),
-        String(kota ?? '').trim(),
+        nextNama,
+        nextKontak,
+        nextTelepon,
+        nextKota,
         Math.round(pasokanNumPut),
-        aktif ? 1 : 0,
+        nextAktif,
         id,
       ]
     );
+
+    if (nextNama !== oldSup.nama_perusahaan) {
+      await conn.query(
+        `UPDATE barang_masuk
+         SET nama_supplier = ?, id_supplier = ?
+         WHERE id_supplier = ? OR (id_supplier IS NULL AND LOWER(TRIM(nama_supplier)) = LOWER(TRIM(?)))`,
+        [nextNama, id, id, oldSup.nama_perusahaan]
+      );
+    }
+
+    await conn.commit();
     const [updated] = await pool.query(`SELECT * FROM supplier WHERE id_supplier = ?`, [id]);
     res.json({ message: 'Data supplier berhasil diperbarui.', supplier: updated[0] });
   } catch (err) {
+    await safeRollback(conn);
     sendServerError(res, err);
+  } finally {
+    conn.release();
   }
 });
 
@@ -3676,7 +3727,7 @@ app.delete('/api/supplier/:id', requireAdmin, async (req, res) => {
     const forceDelete = req.query.force === '1' || req.query.force === 'true';
 
     const [supRows] = await conn.query(
-      `SELECT id_supplier, nama_perusahaan FROM supplier WHERE id_supplier = ? LIMIT 1`,
+      `SELECT id_supplier, nama_perusahaan FROM supplier WHERE id_supplier = ? LIMIT 1 FOR UPDATE`,
       [id]
     );
     if (supRows.length === 0) {
@@ -3705,6 +3756,18 @@ app.delete('/api/supplier/:id', requireAdmin, async (req, res) => {
     }
 
     await conn.query(`DELETE FROM supplier WHERE id_supplier = ?`, [id]);
+    const logId = generateLogId();
+    await conn.query(
+      `INSERT IGNORE INTO log_aktivitas (id_log, id_pengguna, waktu, aktivitas, hasil)
+       VALUES (?, ?, NOW(), ?, 'BERHASIL')`,
+      [
+        logId,
+        req.user?.id_pengguna || null,
+        `Menghapus supplier "${sup.nama_perusahaan}" (${id})${
+          totalTrx > 0 ? ` (relasi pada ${totalTrx} riwayat barang masuk dilepas)` : ''
+        }`,
+      ]
+    );
     await conn.commit();
     res.json({ message: `Supplier "${sup.nama_perusahaan}" berhasil dihapus.` });
   } catch (err) {
@@ -3924,11 +3987,12 @@ app.post('/api/transaksi', requireAuth, async (req, res) => {
         [id_transaksi, jenisKeluarValid]
       );
     } else {
-      const resolvedSup = await resolveSupplierForBarangMasuk(conn, nama_supplier);
+      const cleanSupName = String(nama_supplier || '-').trim().slice(0, 150) || '-';
+      const resolvedSup = await resolveSupplierForBarangMasuk(conn, cleanSupName);
       resolvedSupplierId = resolvedSup.id_supplier;
       await conn.query(
         `INSERT INTO barang_masuk (id_transaksi, id_supplier, nama_supplier) VALUES (?, ?, ?)`,
-        [id_transaksi, resolvedSup.id_supplier, resolvedSup.nama_supplier]
+        [id_transaksi, resolvedSup.id_supplier, String(resolvedSup.nama_supplier || '-').slice(0, 150)]
       );
     }
 

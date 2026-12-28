@@ -271,7 +271,7 @@ export function ConfirmDialogModal({ dialog, onClose }) {
   );
 }
 
-export function BarcodeLabelModal({ item, onClose }) {
+export function BarcodeLabelModal({ item, onClose, onPopupBlocked }) {
   const [svg, setSvg] = useState('');
   const [copies, setCopies] = useState(4);
   const [loading, setLoading] = useState(false);
@@ -294,7 +294,10 @@ export function BarcodeLabelModal({ item, onClose }) {
 
   const handlePrintLabels = () => {
     const win = window.open('', '_blank', 'width=720,height=640');
-    if (!win) return;
+    if (!win) {
+      if (onPopupBlocked) onPopupBlocked();
+      return;
+    }
     const safeName = escapeHtml(item.nama_barang);
     const safeCode = escapeHtml(targetCode);
     const safeSku = escapeHtml(item.id_barang);
@@ -420,7 +423,7 @@ export function BarcodeLabelModal({ item, onClose }) {
   );
 }
 
-export function TransaksiReceiptModal({ trx, onClose }) {
+export function TransaksiReceiptModal({ trx, onClose, onPopupBlocked }) {
   if (!trx) return null;
 
   const isKeluar = trx.jenis_transaksi === 'Keluar';
@@ -439,7 +442,10 @@ export function TransaksiReceiptModal({ trx, onClose }) {
 
   const handlePrintReceipt = () => {
     const win = window.open('', '_blank', 'width=640,height=580');
-    if (!win) return;
+    if (!win) {
+      if (onPopupBlocked) onPopupBlocked();
+      return;
+    }
     const safeTrxId = escapeHtml(trx.id_transaksi);
     const safeJenis = escapeHtml(trx.jenis_transaksi);
     const safeCatatan = escapeHtml(trx.catatan || '-');

@@ -1590,14 +1590,23 @@ export default function App() {
           stok: `${Number(data.barang.stok)} ${data.barang.satuan}`,
         });
         showToastMsg(`Ditemukan: ${data.barang.nama_barang}`);
-      } else {
+      } else if (isAdmin) {
         showToastMsg(
           `Barcode ${cleanQuery} belum terdaftar. Membuka form Tambah Barang otomatis...`
         );
         openAddBarang(false, cleanQuery);
+      } else {
+        showUiAlert(
+          `Barcode ${cleanQuery} belum terdaftar di katalog barang. Hubungi Admin untuk menambahkan barang baru.`,
+          'Barcode Belum Terdaftar'
+        );
       }
     } catch (_) {
-      openAddBarang(false, cleanQuery);
+      if (isAdmin) {
+        openAddBarang(false, cleanQuery);
+      } else {
+        showUiAlert('Gagal memeriksa barcode. Cek koneksi ke server.', 'Kesalahan Koneksi');
+      }
     }
   };
 
@@ -2864,7 +2873,7 @@ export default function App() {
           {/* ================================================================
               AKUN PEGAWAI
               ================================================================ */}
-          {activeMenu === 'pegawai' && (
+          {isAdmin && activeMenu === 'pegawai' && (
             <div className="page-body">
               <div className="table-panel-card">
                 <div className="filter-toolbar">
@@ -3016,10 +3025,12 @@ export default function App() {
                       <option value="Aktif">Aktif</option>
                       <option value="Nonaktif">Nonaktif</option>
                     </select>
-                    <button type="button" className="btn" onClick={openAddSupplier}>
-                      <Plus size={15} />
-                      <span>Tambah Supplier</span>
-                    </button>
+                    {isAdmin && (
+                      <button type="button" className="btn" onClick={openAddSupplier}>
+                        <Plus size={15} />
+                        <span>Tambah Supplier</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -3033,15 +3044,17 @@ export default function App() {
                       <th>Kota</th>
                       <th className="num">Jenis Barang</th>
                       <th>Status</th>
-                      <th />
+                      {isAdmin && <th />}
                     </tr>
                   </thead>
                   <tbody>
                     {filteredSupplier.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="empty-cell">
+                        <td colSpan={isAdmin ? 7 : 6} className="empty-cell">
                           {supplierList.length === 0
-                            ? 'Belum ada supplier. Klik "Tambah Supplier" untuk menambahkan.'
+                            ? isAdmin
+                              ? 'Belum ada supplier. Klik "Tambah Supplier" untuk menambahkan.'
+                              : 'Belum ada supplier terdaftar.'
                             : 'Tidak ada supplier yang cocok.'}
                         </td>
                       </tr>
@@ -3082,24 +3095,26 @@ export default function App() {
                               {s.aktif ? 'Aktif' : 'Nonaktif'}
                             </span>
                           </td>
-                          <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
-                            <button
-                              type="button"
-                              className="icon-action-btn"
-                              title="Edit"
-                              onClick={() => openEditSupplier(s)}
-                            >
-                              <Edit3 size={15} />
-                            </button>
-                            <button
-                              type="button"
-                              className="icon-action-btn"
-                              title="Hapus"
-                              onClick={() => handleDeleteSupplier(s)}
-                            >
-                              <Trash2 size={15} />
-                            </button>
-                          </td>
+                          {isAdmin && (
+                            <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
+                              <button
+                                type="button"
+                                className="icon-action-btn"
+                                title="Edit"
+                                onClick={() => openEditSupplier(s)}
+                              >
+                                <Edit3 size={15} />
+                              </button>
+                              <button
+                                type="button"
+                                className="icon-action-btn"
+                                title="Hapus"
+                                onClick={() => handleDeleteSupplier(s)}
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            </td>
+                          )}
                         </tr>
                       ))
                     )}
@@ -3319,7 +3334,7 @@ export default function App() {
           {/* ================================================================
               LAPORAN
               ================================================================ */}
-          {activeMenu === 'laporan' && (
+          {isAdmin && activeMenu === 'laporan' && (
             <div className="page-body">
               <div
                 className="section-header-row no-print"
@@ -4767,11 +4782,17 @@ export default function App() {
       <BarcodeLabelModal
         item={barcodeLabelItem}
         onClose={() => setBarcodeLabelItem(null)}
+        onPopupBlocked={() =>
+          showUiAlert('Jendela cetak diblokir browser. Izinkan pop-up untuk situs ini lalu coba lagi.', 'Popup Diblokir')
+        }
       />
 
       <TransaksiReceiptModal
         trx={receiptTrxItem}
         onClose={() => setReceiptTrxItem(null)}
+        onPopupBlocked={() =>
+          showUiAlert('Jendela cetak diblokir browser. Izinkan pop-up untuk situs ini lalu coba lagi.', 'Popup Diblokir')
+        }
       />
 
       <ProfileModal

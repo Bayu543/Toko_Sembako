@@ -55,7 +55,7 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
       icon: Building2,
       label: 'Supplier',
       admin: 'Tambah, Edit & Hapus',
-      staff: 'Tambah, Edit & Hapus',
+      staff: 'Lihat & Kontak WA',
       desc: 'Kontak pemasok, kota, tautan WhatsApp langsung, dan jumlah pasokan.',
     },
     {
