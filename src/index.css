@@ -337,6 +337,20 @@ strong {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar > div:first-child {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .sidebar-brand {
@@ -390,6 +404,7 @@ strong {
 }
 
 .sidebar-bottom {
+  flex-shrink: 0;
   padding: 14px 16px 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1671,6 +1686,9 @@ strong {
   /* Header & navigasi 2 baris yang ringkas di HP/tablet */
   .sidebar {
     width: 100%;
+    height: auto;
+    position: static;
+    overflow: visible;
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas:
