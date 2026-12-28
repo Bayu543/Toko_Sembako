@@ -1,0 +1,53 @@
+{
+  "durationSec": 119.2,
+  "chapters": [
+    {
+      "id": "stf_intro",
+      "label": "Pembuka",
+      "title": "Pembuka Pegawai",
+      "time": 0.0
+    },
+    {
+      "id": "stf_login",
+      "label": "Login Pegawai",
+      "title": "Bab 1 · Login Tab Pegawai",
+      "time": 15.3
+    },
+    {
+      "id": "stf_scan",
+      "label": "Scan Barang",
+      "title": "Bab 2 · Scan Barang Masuk & Keluar",
+      "time": 27.7
+    },
+    {
+      "id": "stf_dashboard",
+      "label": "Dashboard",
+      "title": "Bab 3 · Dashboard Operasional Gudang",
+      "time": 44.8
+    },
+    {
+      "id": "stf_barang",
+      "label": "Data Barang",
+      "title": "Bab 4 · Cek Data Barang & Label Barcode",
+      "time": 59.1
+    },
+    {
+      "id": "stf_supplier",
+      "label": "Supplier & WA",
+      "title": "Bab 5 · Lihat Supplier & Kontak WhatsApp",
+      "time": 73.3
+    },
+    {
+      "id": "stf_transaksi",
+      "label": "Transaksi & Bukti",
+      "title": "Bab 6 · Catat Transaksi & Cetak Bukti",
+      "time": 85.2
+    },
+    {
+      "id": "stf_panduan",
+      "label": "Panduan & Keluar",
+      "title": "Bab 7 · Menu Panduan, Profil & Keluar",
+      "time": 98.7
+    }
+  ]
+}

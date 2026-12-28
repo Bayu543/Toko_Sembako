@@ -1,0 +1,65 @@
+{
+  "durationSec": 142.7,
+  "chapters": [
+    {
+      "id": "adm_intro",
+      "label": "Pembuka",
+      "title": "Pembuka Admin",
+      "time": 0.0
+    },
+    {
+      "id": "login",
+      "label": "Login Admin",
+      "title": "Bab 1 · Login Portal Admin",
+      "time": 14.0
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboard & Omzet",
+      "title": "Bab 2 · Dashboard, Omzet & Notifikasi",
+      "time": 27.7
+    },
+    {
+      "id": "barang",
+      "label": "Data Barang",
+      "title": "Bab 3 · Data Barang & Stok Opname",
+      "time": 43.0
+    },
+    {
+      "id": "barang_modal",
+      "label": "Tambah Barang",
+      "title": "Bab 3 · Form Tambah Barang Otomatis",
+      "time": 55.2
+    },
+    {
+      "id": "scan",
+      "label": "Scan Barang",
+      "title": "Bab 4 · Scan Barang Masuk & Keluar",
+      "time": 68.7
+    },
+    {
+      "id": "adm_pegawai",
+      "label": "Akun Pegawai",
+      "title": "Bab 5 · Kelola Akun Pegawai",
+      "time": 84.1
+    },
+    {
+      "id": "supplier",
+      "label": "Supplier",
+      "title": "Bab 6 · Kelola Supplier & WhatsApp",
+      "time": 95.5
+    },
+    {
+      "id": "transaksi",
+      "label": "Transaksi & Void",
+      "title": "Bab 7 · Transaksi & Pembatalan Faktur",
+      "time": 109.3
+    },
+    {
+      "id": "laporan",
+      "label": "Laporan & CSV",
+      "title": "Bab 8 · Laporan Penjualan, Laba & Stok",
+      "time": 122.6
+    }
+  ]
+}

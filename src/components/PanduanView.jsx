@@ -15,19 +15,45 @@ import {
   Download,
 } from 'lucide-react';
 
-const TUTORIAL_CHAPTERS = [
-  { id: 'intro', label: 'Pembuka', time: 0.0 },
-  { id: 'login', label: 'Login & Pemisahan Peran', time: 12.5 },
-  { id: 'dashboard', label: 'Dashboard & Notifikasi', time: 26.2 },
-  { id: 'barang', label: 'Data Barang', time: 41.6 },
-  { id: 'barang_modal', label: 'Tambah Barang Otomatis', time: 53.8 },
-  { id: 'scan', label: 'Scan Masuk & Keluar', time: 67.2 },
-  { id: 'supplier', label: 'Supplier & WhatsApp', time: 82.7 },
-  { id: 'transaksi', label: 'Transaksi Multi-Barang', time: 96.4 },
-  { id: 'laporan', label: 'Laporan & Export CSV', time: 109.7 },
-  { id: 'rbac', label: 'Keamanan Mode Pegawai', time: 122.4 },
-  { id: 'panduan', label: 'Halaman Panduan', time: 135.0 },
-];
+const ADMIN_VIDEO = {
+  src: '/tutorial/panduan-admin.mp4',
+  poster: '/tutorial/thumbnail-admin.jpg',
+  downloadName: 'panduan-admin-toko-sembako.mp4',
+  title: 'Video Tutorial Khusus Administrator',
+  subtitle: 'Durasi 2 menit 23 detik · HD 720p · Narasi Bahasa Indonesia & subtitle lengkap',
+  badge: 'Mode Admin',
+  chapters: [
+    { id: 'adm_intro', label: 'Pembuka', time: 0.0 },
+    { id: 'login', label: 'Login Admin', time: 14.0 },
+    { id: 'dashboard', label: 'Dashboard & Omzet', time: 27.7 },
+    { id: 'barang', label: 'Data Barang', time: 43.0 },
+    { id: 'barang_modal', label: 'Tambah Barang', time: 55.2 },
+    { id: 'scan', label: 'Scan Barang', time: 68.7 },
+    { id: 'adm_pegawai', label: 'Akun Pegawai', time: 84.1 },
+    { id: 'supplier', label: 'Supplier & WA', time: 95.5 },
+    { id: 'transaksi', label: 'Transaksi & Void', time: 109.3 },
+    { id: 'laporan', label: 'Laporan & CSV', time: 122.6 },
+  ],
+};
+
+const PEGAWAI_VIDEO = {
+  src: '/tutorial/panduan-pegawai.mp4',
+  poster: '/tutorial/thumbnail-pegawai.jpg',
+  downloadName: 'panduan-pegawai-toko-sembako.mp4',
+  title: 'Video Tutorial Khusus Pegawai Gudang',
+  subtitle: 'Durasi 1 menit 59 detik · HD 720p · Narasi Bahasa Indonesia & subtitle lengkap',
+  badge: 'Mode Pegawai',
+  chapters: [
+    { id: 'stf_intro', label: 'Pembuka', time: 0.0 },
+    { id: 'stf_login', label: 'Login Pegawai', time: 15.3 },
+    { id: 'stf_scan', label: 'Scan Barang', time: 27.7 },
+    { id: 'stf_dashboard', label: 'Dashboard Gudang', time: 44.8 },
+    { id: 'stf_barang', label: 'Data Barang & Barcode', time: 59.1 },
+    { id: 'stf_supplier', label: 'Supplier & WA', time: 73.3 },
+    { id: 'stf_transaksi', label: 'Transaksi & Bukti', time: 85.2 },
+    { id: 'stf_panduan', label: 'Panduan & Keluar', time: 98.7 },
+  ],
+};
 
 function formatChapterTime(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -41,6 +67,9 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
   const [currentTime, setCurrentTime] = useState(0);
   const videoRef = useRef(null);
 
+  const videoConfig = isAdmin ? ADMIN_VIDEO : PEGAWAI_VIDEO;
+  const chapters = videoConfig.chapters;
+
   const jumpToChapter = (sec) => {
     const el = videoRef.current;
     if (!el) return;
@@ -49,8 +78,8 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
     el.play().catch(() => {});
   };
 
-  let activeChapterId = TUTORIAL_CHAPTERS[0].id;
-  for (const ch of TUTORIAL_CHAPTERS) {
+  let activeChapterId = chapters[0].id;
+  for (const ch of chapters) {
     if (currentTime >= ch.time - 0.25) activeChapterId = ch.id;
   }
 
@@ -288,14 +317,17 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
         <div className="panduan-section-card">
           <div className="panduan-section-head">
             <div>
-              <div className="panel-title">Video Tutorial Penggunaan Sistem</div>
-              <div className="panel-sub">
-                Durasi 2 menit 36 detik &middot; HD 720p &middot; Narasi Bahasa Indonesia &amp; subtitle lengkap
+              <div className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span>{videoConfig.title}</span>
+                <span className={isAdmin ? 'pill-aktif' : 'pill-status-menipis'} style={{ fontSize: 11 }}>
+                  {videoConfig.badge}
+                </span>
               </div>
+              <div className="panel-sub">{videoConfig.subtitle}</div>
             </div>
             <a
-              href="/tutorial/panduan-toko-sembako.mp4"
-              download="panduan-toko-sembako.mp4"
+              href={videoConfig.src}
+              download={videoConfig.downloadName}
               className="btn-outline-action"
               style={{ textDecoration: 'none', padding: '5px 11px', fontSize: 12.5 }}
             >
@@ -307,10 +339,11 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
           <div className="panduan-video-layout">
             <div className="panduan-video-frame">
               <video
+                key={videoConfig.src}
                 ref={videoRef}
                 className="panduan-video-el"
-                src="/tutorial/panduan-toko-sembako.mp4"
-                poster="/tutorial/thumbnail.jpg"
+                src={videoConfig.src}
+                poster={videoConfig.poster}
                 controls
                 preload="metadata"
                 playsInline
@@ -324,14 +357,14 @@ export default function PanduanView({ isAdmin = false, onNavigate }) {
               <div className="panduan-chapters-head">
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <Play size={13} color="var(--primary)" />
-                  <span>Daftar Bab Video</span>
+                  <span>Daftar Bab ({videoConfig.badge})</span>
                 </span>
                 <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>
-                  {TUTORIAL_CHAPTERS.length} bab
+                  {chapters.length} bab
                 </span>
               </div>
               <div className="panduan-chapters-list">
-                {TUTORIAL_CHAPTERS.map((ch) => (
+                {chapters.map((ch) => (
                   <button
                     key={ch.id}
                     type="button"
