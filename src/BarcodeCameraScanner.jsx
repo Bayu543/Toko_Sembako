@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';
 import Quagga from '@ericblade/quagga2';
 import { getStoredAuthSession } from './utils/authSession.js';
+import { sanitizeSvgMarkup } from './utils/formatters.js';
 import {
   Camera,
   CameraOff,
@@ -1034,12 +1035,22 @@ export default function BarcodeCameraScanner({
   useEffect(() => {
     if (!enablePhoneBridge || paused || typeof EventSource === 'undefined') return;
     let es = null;
-    const t = setTimeout(() => {
+    let cancelled = false;
+    const t = setTimeout(async () => {
       try {
-        const token = getStoredAuthSession()?.token || '';
-        const streamUrl = token
-          ? `/api/scanner-bridge/stream?token=${encodeURIComponent(token)}`
-          : '/api/scanner-bridge/stream';
+        const session = getStoredAuthSession();
+        if (!session?.token || cancelled) return;
+        let ticket = '';
+        const ticketRes = await fetch('/api/scanner-bridge/ticket', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${session.token}` },
+        });
+        if (ticketRes.ok) {
+          const ticketData = await ticketRes.json();
+          ticket = ticketData?.ticket || '';
+        }
+        if (!ticket || cancelled) return;
+        const streamUrl = `/api/scanner-bridge/stream?ticket=${encodeURIComponent(ticket)}`;
         es = new EventSource(streamUrl);
         es.onmessage = (evt) => {
           try {
@@ -1052,6 +1063,7 @@ export default function BarcodeCameraScanner({
       } catch (_) {}
     }, 80);
     return () => {
+      cancelled = true;
       clearTimeout(t);
       if (es) es.close();
     };
@@ -2019,7 +2031,7 @@ export default function BarcodeCameraScanner({
           {phoneBridgeInfo?.qrSvg && (
             <div
               className="phone-bridge-qr"
-              dangerouslySetInnerHTML={{ __html: phoneBridgeInfo.qrSvg }}
+              dangerouslySetInnerHTML={{ __html: sanitizeSvgMarkup(phoneBridgeInfo.qrSvg) }}
             />
           )}
           <div className="phone-bridge-info">

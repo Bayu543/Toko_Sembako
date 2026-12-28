@@ -22,6 +22,7 @@ import {
   Printer,
   MessageCircle,
   User,
+  BookOpen,
 } from 'lucide-react';
 import BarcodeCameraScanner, {
   playScannerBeep,
@@ -30,6 +31,7 @@ import BarcodeCameraScanner, {
 import MulyonoSackLogo from './components/MulyonoSackLogo.jsx';
 import PhoneBridgeView from './components/PhoneBridgeView.jsx';
 import LoginView from './components/LoginView.jsx';
+import PanduanView from './components/PanduanView.jsx';
 import {
   NotifModal,
   AuditModal,
@@ -105,6 +107,9 @@ export default function App() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [isSyncingData, setIsSyncingData] = useState(false);
   const fetchSeqRef = useRef(0);
+  const barcodeLookupAbortRef = useRef(null);
+  const barcodeLookupSeqRef = useRef(0);
+  const barcodeDebounceRef = useRef(null);
 
   const [barangList, setBarangList] = useState([]);
   const [kategoriList, setKategoriList] = useState([]);
@@ -229,6 +234,75 @@ export default function App() {
   const [confirmDialog, setConfirmDialog] = useState(null);
   const [toast, setToast] = useState(null);
 
+  const resetSessionState = () => {
+    fetchSeqRef.current += 1;
+    barcodeLookupSeqRef.current += 1;
+    if (barcodeLookupAbortRef.current) {
+      barcodeLookupAbortRef.current.abort();
+      barcodeLookupAbortRef.current = null;
+    }
+    if (barcodeDebounceRef.current) {
+      clearTimeout(barcodeDebounceRef.current);
+      barcodeDebounceRef.current = null;
+    }
+    setBarangList([]);
+    setKategoriList([]);
+    setPegawaiList([]);
+    setSupplierList([]);
+    setTransaksiList([]);
+    setTransaksiTotal(0);
+    setDashboardData({
+      stokMenipis: [],
+      stats: {
+        totalProduk: 0,
+        totalStokFisik: 0,
+        totalNilaiPenjualan: 0,
+        totalTrxPenjualan: 0,
+        totalQtyMasuk: 0,
+        totalTrxMasuk: 0,
+        totalQtyKeluar: 0,
+        totalTrxKeluar: 0,
+      },
+      komposisiKategori: [],
+      trenPenjualan: [],
+      notifikasi: [],
+      logAktivitas: [],
+    });
+    setLaporanData({ stokSisa: [], penjualan: [] });
+    setScanPageInput('');
+    setSelectedScanBarangId('');
+    setScanSessionLogs([]);
+    setLastScanFeedback(null);
+    setScanPageSupplier('');
+    setTrxCartItems([]);
+    setEditingBarang(null);
+    setEditingPegawai(null);
+    setEditingSupplier(null);
+    setShowBarangModal(false);
+    setShowPegawaiModal(false);
+    setShowSupplierModal(false);
+    setShowTransaksiModal(false);
+    setShowNotifModal(false);
+    setShowAuditModal(false);
+    setShowProfileModal(false);
+    setBarcodeLabelItem(null);
+    setReceiptTrxItem(null);
+    setBarcodeLookupStatus(null);
+    setSearchBarang('');
+    setSearchPegawai('');
+    setSearchSupplier('');
+    setSearchTransaksi('');
+    setIsSyncingData(false);
+    setCurrentUser({
+      id_pengguna: '',
+      nama: 'Admin Gudang',
+      username: '',
+      peran: 'ADMIN',
+      jabatan_label: 'Pemilik Toko',
+      no_whatsapp: '',
+    });
+  };
+
   const showToastMsg = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(null), 4500);
@@ -300,6 +374,7 @@ export default function App() {
 
           if (bootRes.status === 401) {
             clearStoredAuthSession();
+            resetSessionState();
             setViewMode(role === 'STAF_GUDANG' ? 'login-staff' : 'login-admin');
             setLoginError('Sesi login Anda telah berakhir. Silakan masuk kembali.');
             return;
@@ -385,6 +460,7 @@ export default function App() {
         resTrx?.status === 401
       ) {
         clearStoredAuthSession();
+        resetSessionState();
         setViewMode(role === 'STAF_GUDANG' ? 'login-staff' : 'login-admin');
         setLoginError('Sesi login Anda telah berakhir. Silakan masuk kembali.');
         return;
@@ -540,6 +616,13 @@ export default function App() {
     unlockScannerAudio();
     playScannerBeep();
 
+    if (barcodeLookupAbortRef.current) {
+      barcodeLookupAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    barcodeLookupAbortRef.current = controller;
+    const reqSeq = ++barcodeLookupSeqRef.current;
+
     setBarcodeLookupStatus({
       loading: true,
       text: `Mencari data barcode ${code}...`,
@@ -549,15 +632,19 @@ export default function App() {
     setBarangForm((prev) => ({
       ...prev,
       kode_barcode: code,
-      id_barang: fallbackSku,
+      id_barang: prev.id_barang && !prev.id_barang.startsWith('SKU-') ? prev.id_barang : fallbackSku,
       lokasi_penyimpanan: prev.lokasi_penyimpanan || 'Palet A-01 (Gudang Utama)',
-      stok: prev.stok > 0 ? prev.stok : 1,
+      stok: Number(prev.stok) > 0 ? prev.stok : 1,
     }));
 
     try {
-      const res = await fetch(`/api/barcode-identify/${encodeURIComponent(code)}`);
+      const res = await fetch(`/api/barcode-identify/${encodeURIComponent(code)}`, {
+        signal: controller.signal,
+      });
+      if (reqSeq !== barcodeLookupSeqRef.current) return;
       if (res.ok) {
         const data = await res.json();
+        if (reqSeq !== barcodeLookupSeqRef.current) return;
         if (data && data.recognized && data.product) {
           const p = data.product;
           const hppVal = Number(p.harga_beli) || 0;
@@ -569,7 +656,7 @@ export default function App() {
             ...prev,
             kode_barcode: code,
             id_barang: p.id_barang || fallbackSku,
-            nama_barang: p.nama_barang || '',
+            nama_barang: p.nama_barang || prev.nama_barang || '',
             id_kategori: p.id_kategori || prev.id_kategori || 'KAT-01',
             satuan: p.satuan || prev.satuan || 'Dus/Karton',
             lokasi_penyimpanan:
@@ -599,13 +686,15 @@ export default function App() {
           return;
         }
       }
-    } catch (_) {}
+    } catch (err) {
+      if (err?.name === 'AbortError' || reqSeq !== barcodeLookupSeqRef.current) return;
+    }
 
+    if (reqSeq !== barcodeLookupSeqRef.current) return;
     setBarangForm((prev) => ({
       ...prev,
       kode_barcode: code,
-      id_barang: fallbackSku,
-      nama_barang: '',
+      id_barang: prev.id_barang || fallbackSku,
     }));
     setBarcodeLookupStatus({
       loading: false,
@@ -666,10 +755,17 @@ export default function App() {
 
   const handleFotoKemasanFileChange = (e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     const reader = new FileReader();
+    reader.onerror = () => {
+      showUiAlert('Gagal membaca file gambar. Coba pilih file JPG/PNG/WebP lain.');
+    };
     reader.onload = () => {
       const img = new Image();
+      img.onerror = () => {
+        showUiAlert('Format gambar tidak didukung atau file rusak. Gunakan JPG, PNG, atau WebP.');
+      };
       img.onload = () => {
         const maxDim = 220;
         const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
@@ -692,6 +788,10 @@ export default function App() {
 
   const handleSaveBarang = async (e, { allowBelowCost = false } = {}) => {
     if (e && e.preventDefault) e.preventDefault();
+    if (barangForm.harga_beli === '' || barangForm.harga_jual === '') {
+      showUiAlert('Harga beli (modal) dan harga jual wajib diisi.');
+      return;
+    }
     try {
       const url = editingBarang
         ? `/api/barang/${encodeURIComponent(editingBarang.id_barang)}`
@@ -700,6 +800,10 @@ export default function App() {
 
       const payload = {
         ...barangForm,
+        harga_beli: Number(barangForm.harga_beli),
+        harga_jual: Number(barangForm.harga_jual),
+        stok: barangForm.stok === '' ? 0 : Number(barangForm.stok),
+        stok_minimal: barangForm.stok_minimal === '' ? 1 : Number(barangForm.stok_minimal),
         id_pengguna: currentUser.id_pengguna,
         nama_petugas: currentUser.nama,
         allow_below_cost: allowBelowCost,
@@ -946,7 +1050,7 @@ export default function App() {
           ].join(',')
     );
     const csv = [...headers, ...rows].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1011,20 +1115,24 @@ export default function App() {
   };
 
   const handleTogglePegawaiStatus = async (p) => {
-    const res = await fetch(`/api/pegawai/${p.id_pengguna}/status`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ aktif: !p.aktif }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showUiAlert(data.message || 'Gagal mengubah status akun.');
-      return;
+    try {
+      const res = await fetch(`/api/pegawai/${encodeURIComponent(p.id_pengguna)}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ aktif: !p.aktif }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showUiAlert(data.message || 'Gagal mengubah status akun.');
+        return;
+      }
+      showToastMsg(
+        `@${p.username} sekarang ${!p.aktif ? 'aktif' : 'nonaktif'}.`
+      );
+      fetchAllData(undefined, ['pegawai']);
+    } catch (_) {
+      showUiAlert('Gagal mengubah status akun. Cek koneksi ke server.', 'Kesalahan Koneksi');
     }
-    showToastMsg(
-      `@${p.username} sekarang ${!p.aktif ? 'aktif' : 'nonaktif'}.`
-    );
-    fetchAllData(undefined, ['pegawai']);
   };
 
   const handleLoadMoreTransaksi = async () => {
@@ -1232,7 +1340,12 @@ export default function App() {
 
   const handleAddItemToTrxCart = (overrideIdBarang, overrideQty) => {
     const targetId = overrideIdBarang || transaksiForm.id_barang;
-    const qty = Math.max(1, Number(overrideQty !== undefined ? overrideQty : transaksiForm.jumlah) || 1);
+    const rawQty = Number(overrideQty !== undefined ? overrideQty : transaksiForm.jumlah);
+    if (!Number.isFinite(rawQty) || rawQty <= 0) {
+      showUiAlert('Jumlah barang harus lebih dari 0.');
+      return;
+    }
+    const qty = Math.round((rawQty + Number.EPSILON) * 100) / 100;
     if (!targetId) {
       showUiAlert('Pilih barang terlebih dahulu.');
       return;
@@ -1242,8 +1355,8 @@ export default function App() {
 
     setTrxCartItems((prev) => {
       const existingIdx = prev.findIndex((it) => it.id_barang === targetId);
-      const currentInCart = existingIdx >= 0 ? prev[existingIdx].jumlah : 0;
-      const nextQty = currentInCart + qty;
+      const currentInCart = existingIdx >= 0 ? Number(prev[existingIdx].jumlah) : 0;
+      const nextQty = Math.round((currentInCart + qty + Number.EPSILON) * 100) / 100;
       if (transaksiForm.jenis_transaksi === 'Keluar' && nextQty > Number(found.stok)) {
         showUiAlert(
           `Stok tidak cukup. ${found.nama_barang} tinggal ${Number(found.stok)} ${found.satuan}.`,
@@ -1275,20 +1388,24 @@ export default function App() {
   const handleBarcodeLookup = async () => {
     if (!barcodeInput.trim()) return;
     unlockScannerAudio();
-    const res = await fetch(`/api/barang/barcode/${encodeURIComponent(barcodeInput.trim())}`);
-    const data = await res.json();
-    if (!res.ok || !data.found) {
-      showUiAlert(data.message || 'Barcode belum terdaftar.');
-      return;
+    try {
+      const res = await fetch(`/api/barang/barcode/${encodeURIComponent(barcodeInput.trim())}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.found) {
+        showUiAlert(data.message || 'Barcode belum terdaftar.');
+        return;
+      }
+      playScannerBeep();
+      setTransaksiForm((prev) => ({
+        ...prev,
+        id_barang: data.barang.id_barang,
+      }));
+      showToastMsg(
+        `Ditemukan: ${data.barang.nama_barang} (stok ${Number(data.barang.stok)} ${data.barang.satuan})`
+      );
+    } catch (_) {
+      showUiAlert('Gagal mencari barcode. Cek koneksi ke server.', 'Kesalahan Koneksi');
     }
-    playScannerBeep();
-    setTransaksiForm((prev) => ({
-      ...prev,
-      id_barang: data.barang.id_barang,
-    }));
-    showToastMsg(
-      `Ditemukan: ${data.barang.nama_barang} (stok ${Number(data.barang.stok)} ${data.barang.satuan})`
-    );
   };
 
   const handleSaveTransaksi = async (e) => {
@@ -1304,6 +1421,18 @@ export default function App() {
       showUiAlert('Pilih minimal 1 barang terlebih dahulu.');
       return;
     }
+    if (transaksiForm.jenis_transaksi === 'Keluar') {
+      for (const it of itemsPayload) {
+        const found = barangList.find((b) => b.id_barang === it.id_barang);
+        if (found && Number(it.jumlah) > Number(found.stok)) {
+          showUiAlert(
+            `Stok tidak cukup. ${found.nama_barang} tinggal ${Number(found.stok)} ${found.satuan}, tidak bisa keluar ${it.jumlah}.`,
+            'Stok Tidak Cukup'
+          );
+          return;
+        }
+      }
+    }
     try {
       const res = await fetch('/api/transaksi', {
         method: 'POST',
@@ -1312,7 +1441,7 @@ export default function App() {
           ...transaksiForm,
           items: itemsPayload,
           id_pengguna: currentUser.id_pengguna,
-          nama_petugas: transaksiForm.nama_petugas || currentUser.nama,
+          nama_petugas: currentUser.nama,
         }),
       });
       const data = await res.json();
@@ -1322,7 +1451,9 @@ export default function App() {
       }
       setShowTransaksiModal(false);
       setTrxCartItems([]);
-      if (data.whatsappAlert) {
+      if (Array.isArray(data.whatsappAlerts) && data.whatsappAlerts.length > 1) {
+        showToastMsg(`${data.message} ${data.whatsappAlerts.length} peringatan stok menipis aktif.`);
+      } else if (data.whatsappAlert) {
         showToastMsg(`${data.message} ${data.whatsappAlert.pesan}`);
       } else {
         showToastMsg(data.message);
@@ -1368,8 +1499,10 @@ export default function App() {
 
   const activeScannedBarang = useMemo(() => {
     if (!barangList.length) return null;
+    if (selectedScanBarangId) {
+      return barangList.find((b) => b.id_barang === selectedScanBarangId) || null;
+    }
     return (
-      barangList.find((b) => b.id_barang === selectedScanBarangId) ||
       barangList.find((b) => b.kode_barcode && b.kode_barcode === scanPageInput.trim()) ||
       barangList[0]
     );
@@ -1398,15 +1531,25 @@ export default function App() {
     }
 
     const cleanQuery = /^0\d{12}$/.test(query) ? query.slice(1) : query;
-    const localMatch = barangList.find(
-      (b) =>
-        (b.kode_barcode &&
-          (b.kode_barcode.toLowerCase() === query.toLowerCase() ||
-            b.kode_barcode.toLowerCase() === cleanQuery.toLowerCase())) ||
-        b.id_barang.replace(/\s+/g, '').toLowerCase() ===
-          query.replace(/\s+/g, '').toLowerCase() ||
-        b.nama_barang.toLowerCase().includes(query.toLowerCase())
-    );
+    const qLower = query.toLowerCase();
+    const cleanLower = cleanQuery.toLowerCase();
+    const qNoSpace = query.replace(/\s+/g, '').toLowerCase();
+    const allowPartialName = /[a-zA-Z]/.test(query) && query.length >= 3;
+
+    const localMatch =
+      barangList.find(
+        (b) =>
+          b.kode_barcode &&
+          (b.kode_barcode.toLowerCase() === qLower ||
+            b.kode_barcode.toLowerCase() === cleanLower)
+      ) ||
+      barangList.find(
+        (b) => b.id_barang.replace(/\s+/g, '').toLowerCase() === qNoSpace
+      ) ||
+      barangList.find((b) => b.nama_barang.toLowerCase() === qLower) ||
+      (allowPartialName
+        ? barangList.find((b) => b.nama_barang.toLowerCase().includes(qLower))
+        : null);
 
     if (localMatch) {
       setSelectedScanBarangId(localMatch.id_barang);
@@ -1479,10 +1622,16 @@ export default function App() {
     e.preventDefault();
     if (!activeScannedBarang) return;
 
+    const qtyNum = Number(scanPageQty);
+    if (!Number.isFinite(qtyNum) || qtyNum <= 0) {
+      showUiAlert('Jumlah harus lebih dari 0.');
+      return;
+    }
+
     const payload = {
       jenis_transaksi: scanPageAction,
       id_barang: activeScannedBarang.id_barang,
-      jumlah: Number(scanPageQty),
+      jumlah: qtyNum,
       keterangan: scanPageAction === 'Keluar' ? scanPageJenisKeluar : 'Pembelian',
       nama_supplier: scanPageSupplier || supplierList[0]?.nama_perusahaan || '-',
       id_pengguna: currentUser.id_pengguna,
@@ -1510,7 +1659,7 @@ export default function App() {
           nama: activeScannedBarang.nama_barang,
           aksi: `${
             scanPageAction === 'Masuk' ? 'Masuk' : 'Keluar'
-          } ${scanPageQty} ${activeScannedBarang.satuan}, sisa ${
+          } ${qtyNum} ${activeScannedBarang.satuan}, sisa ${
             data.stok_terbaru
           } ${activeScannedBarang.satuan}`,
           status: scanPageAction === 'Masuk' ? 'MASUK' : 'KELUAR',
@@ -1722,6 +1871,7 @@ export default function App() {
     supplier: 'Supplier',
     transaksi: 'Riwayat Transaksi',
     laporan: 'Laporan',
+    panduan: 'Panduan',
   };
   const menuItems = [
     { key: 'dashboard', label: 'Dashboard', icon: Home },
@@ -1731,6 +1881,7 @@ export default function App() {
     { key: 'supplier', label: 'Supplier', icon: Building2 },
     { key: 'transaksi', label: 'Riwayat Transaksi', icon: Clock },
     { key: 'laporan', label: 'Laporan', icon: FileText, adminOnly: true },
+    { key: 'panduan', label: 'Panduan', icon: BookOpen },
   ].filter((m) => isAdmin || !m.adminOnly);
 
   const lowStockCount = (dashboardData?.stokMenipis || []).length;
@@ -1797,7 +1948,7 @@ export default function App() {
       csv = [...headers, ...rows].join('\n');
       filename = `laporan_${laporanTab}_mulyono.csv`;
     }
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1871,6 +2022,7 @@ export default function App() {
                     await fetch('/api/auth/logout', { method: 'POST' });
                   } catch (_) {}
                   clearStoredAuthSession();
+                  resetSessionState();
                   setLoginPassword('');
                   setViewMode('login-admin');
                 }}
@@ -2555,18 +2707,27 @@ export default function App() {
                                 type="button"
                                 className="stepper-btn"
                                 onClick={() =>
-                                  setScanPageQty((q) => Math.max(1, Number(q) - 1))
+                                  setScanPageQty((q) => {
+                                    const n = Number(q) || 1;
+                                    return n > 1 ? Math.round((n - 1) * 100) / 100 : n;
+                                  })
                                 }
                               >
                                 &minus;
                               </button>
                               <input
                                 type="number"
-                                min="1"
+                                min="0.01"
+                                step="any"
                                 value={scanPageQty}
-                                onChange={(e) =>
-                                  setScanPageQty(Math.max(1, Number(e.target.value)))
-                                }
+                                onChange={(e) => {
+                                  const v = e.target.value;
+                                  setScanPageQty(v === '' ? '' : v);
+                                }}
+                                onBlur={() => {
+                                  const n = Number(scanPageQty);
+                                  if (!Number.isFinite(n) || n <= 0) setScanPageQty(1);
+                                }}
                                 required
                               />
                               <button
@@ -3091,7 +3252,9 @@ export default function App() {
                   <span>
                     Menampilkan {paginatedTransaksi.length} dari {filteredTransaksi.length} transaksi
                     {transaksiTotal > transaksiList.length
-                      ? ` (${transaksiTotal} total di database)`
+                      ? searchTransaksi.trim()
+                        ? ` (pencarian pada ${transaksiList.length} dari ${transaksiTotal} total — klik "Muat lebih lama")`
+                        : ` (${transaksiTotal} total di database)`
                       : ''}
                   </span>
                   {transaksiTotal > transaksiList.length && (
@@ -3414,6 +3577,13 @@ export default function App() {
             </div>
           )}
 
+          {activeMenu === 'panduan' && (
+            <PanduanView
+              isAdmin={isAdmin}
+              onNavigate={(menuKey) => setActiveMenu(menuKey)}
+            />
+          )}
+
           <footer className="global-footer">
             <span>&copy; 2026 Toko Agen Sembako H. Mulyono</span>
             {isAdmin && (
@@ -3554,8 +3724,14 @@ export default function App() {
                         onChange={(e) => {
                           const val = e.target.value;
                           setBarangForm({ ...barangForm, kode_barcode: val });
+                          if (barcodeDebounceRef.current) {
+                            clearTimeout(barcodeDebounceRef.current);
+                          }
                           if (!editingBarang && val.trim().length >= 12) {
-                            applyScannedBarcodeToNewProduct(val.trim());
+                            const captured = val.trim();
+                            barcodeDebounceRef.current = setTimeout(() => {
+                              applyScannedBarcodeToNewProduct(captured);
+                            }, 350);
                           }
                         }}
                         onKeyDown={(e) => {
@@ -3906,10 +4082,18 @@ export default function App() {
                       </button>
                       <input
                         type="number"
+                        min="0"
+                        step="any"
                         value={barangForm.stok}
                         onChange={(e) =>
-                          setBarangForm({ ...barangForm, stok: Math.max(0, Number(e.target.value)) })
+                          setBarangForm({ ...barangForm, stok: e.target.value === '' ? '' : e.target.value })
                         }
+                        onBlur={() => {
+                          const n = Number(barangForm.stok);
+                          if (barangForm.stok === '' || !Number.isFinite(n) || n < 0) {
+                            setBarangForm((prev) => ({ ...prev, stok: 0 }));
+                          }
+                        }}
                         required
                       />
                       <button
@@ -3946,13 +4130,21 @@ export default function App() {
                       </button>
                       <input
                         type="number"
+                        min="1"
+                        step="any"
                         value={barangForm.stok_minimal}
                         onChange={(e) =>
                           setBarangForm({
                             ...barangForm,
-                            stok_minimal: Math.max(1, Number(e.target.value)),
+                            stok_minimal: e.target.value === '' ? '' : e.target.value,
                           })
                         }
+                        onBlur={() => {
+                          const n = Number(barangForm.stok_minimal);
+                          if (barangForm.stok_minimal === '' || !Number.isFinite(n) || n < 1) {
+                            setBarangForm((prev) => ({ ...prev, stok_minimal: 1 }));
+                          }
+                        }}
                         required
                       />
                       <button
@@ -4295,18 +4487,22 @@ export default function App() {
                         onDetected={async (code) => {
                           setBarcodeInput(code);
                           setShowTrxModalCamera(false);
-                          const res = await fetch(
-                            `/api/barang/barcode/${encodeURIComponent(code)}`
-                          );
-                          const data = await res.json();
-                          if (res.ok && data.found && data.barang) {
-                            setTransaksiForm((prev) => ({
-                              ...prev,
-                              id_barang: data.barang.id_barang,
-                            }));
-                            showToastMsg(`Ditemukan: ${data.barang.nama_barang}`);
-                          } else {
-                            showToastMsg(`Barcode ${code} belum terdaftar.`);
+                          try {
+                            const res = await fetch(
+                              `/api/barang/barcode/${encodeURIComponent(code)}`
+                            );
+                            const data = await res.json().catch(() => ({}));
+                            if (res.ok && data.found && data.barang) {
+                              setTransaksiForm((prev) => ({
+                                ...prev,
+                                id_barang: data.barang.id_barang,
+                              }));
+                              showToastMsg(`Ditemukan: ${data.barang.nama_barang}`);
+                            } else {
+                              showToastMsg(`Barcode ${code} belum terdaftar.`);
+                            }
+                          } catch (_) {
+                            showUiAlert('Gagal mencari barcode. Cek koneksi ke server.', 'Kesalahan Koneksi');
                           }
                         }}
                       />
@@ -4435,7 +4631,8 @@ export default function App() {
                     <div style={{ display: 'flex', gap: 6 }}>
                       <input
                         type="number"
-                        min="1"
+                        min="0.01"
+                        step="any"
                         className="modal-input"
                         value={transaksiForm.jumlah}
                         onChange={(e) =>
@@ -4456,17 +4653,12 @@ export default function App() {
                     </div>
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Petugas</label>
+                    <label className="form-label">Petugas (sesuai akun login)</label>
                     <input
                       className="modal-input"
-                      value={transaksiForm.nama_petugas}
-                      onChange={(e) =>
-                        setTransaksiForm({
-                          ...transaksiForm,
-                          nama_petugas: e.target.value,
-                        })
-                      }
-                      required
+                      value={currentUser.nama || transaksiForm.nama_petugas}
+                      readOnly
+                      style={{ background: '#f3f4f2', color: 'var(--muted)' }}
                     />
                   </div>
                 </div>
@@ -4586,12 +4778,13 @@ export default function App() {
         showProfileModal={showProfileModal}
         setShowProfileModal={setShowProfileModal}
         currentUser={currentUser}
-        onProfileUpdated={(updatedUser) => {
+        onProfileUpdated={(updatedUser, newToken) => {
           setCurrentUser(updatedUser);
           const stored = getStoredAuthSession();
-          if (stored?.token) {
+          const tokenToSave = newToken || stored?.token;
+          if (tokenToSave) {
             saveStoredAuthSession({
-              token: stored.token,
+              token: tokenToSave,
               user: updatedUser,
               remember: rememberSession,
             });

@@ -67,10 +67,11 @@ export function NotifModal({
             <table className="mini-table">
               <tbody>
                 {notifikasi.map((n) => {
+                  const waPhone = n.supplier_telepon || activeSupplierPhone;
                   const waMessage = `Halo Mitra Supplier, kami dari *Toko Agen Sembako H. Mulyono* ingin memesan (restock) barang:\n- *${
                     n.nama_barang || n.id_barang
                   }*\n- Catatan Gudang: ${n.pesan}\nMohon info ketersediaan dan pengiriman. Terima kasih.`;
-                  const waHref = buildWhatsAppUrl(activeSupplierPhone, waMessage);
+                  const waHref = buildWhatsAppUrl(waPhone, waMessage);
 
                   return (
                     <tr key={n.id_notif}>
@@ -377,7 +378,7 @@ export function BarcodeLabelModal({ item, onClose }) {
             ) : svg ? (
               <div
                 style={{ display: 'flex', justifyContent: 'center', maxHeight: 72 }}
-                dangerouslySetInnerHTML={{ __html: svg }}
+                dangerouslySetInnerHTML={{ __html: sanitizeSvgMarkup(svg) }}
               />
             ) : null}
             <div className="mono" style={{ fontSize: 13, fontWeight: 700, marginTop: 4 }}>
@@ -563,14 +564,14 @@ export function TransaksiReceiptModal({ trx, onClose }) {
               </tr>
               <tr>
                 <td>Harga Satuan</td>
-                <td>{formatRupiahNormal(unitPrice)}</td>
+                <td>{hasUnitPrice ? formatRupiahNormal(unitPrice) : '-'}</td>
               </tr>
               <tr>
                 <td>
                   <strong>Total Nilai</strong>
                 </td>
                 <td>
-                  <strong>{formatRupiahNormal(totalPrice)}</strong>
+                  <strong>{hasUnitPrice ? formatRupiahNormal(totalPrice) : '-'}</strong>
                 </td>
               </tr>
               <tr>
@@ -638,7 +639,7 @@ export function ProfileModal({
         showUiAlert(data.message || 'Gagal memperbarui profil.', 'Gagal Menyimpan Profil');
         return;
       }
-      onProfileUpdated(data.user);
+      onProfileUpdated(data.user, data.token);
       setShowProfileModal(false);
       showToastMsg(data.message || 'Profil berhasil diperbarui.');
     } catch (_) {

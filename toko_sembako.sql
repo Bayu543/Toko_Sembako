@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `barang` (
   `harga_jual` decimal(15,2) NOT NULL DEFAULT '0.00',
   `stok` decimal(15,2) NOT NULL DEFAULT '0.00',
   `stok_minimal` decimal(15,2) NOT NULL DEFAULT '10.00',
-  `foto_kemasan` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `foto_kemasan` mediumtext COLLATE utf8mb4_unicode_ci,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_barang`),
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS `detail_transaksi` (
   PRIMARY KEY (`id_detail`),
   KEY `fk_dt_transaksi` (`id_transaksi`),
   KEY `fk_dt_barang` (`id_barang`),
-  CONSTRAINT `fk_dt_barang` FOREIGN KEY (`id_barang`) REFERENCES `barang` (`id_barang`) ON DELETE RESTRICT,
+  CONSTRAINT `fk_dt_barang` FOREIGN KEY (`id_barang`) REFERENCES `barang` (`id_barang`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_dt_transaksi` FOREIGN KEY (`id_transaksi`) REFERENCES `transaksi` (`id_transaksi`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -169,7 +169,7 @@ CREATE TABLE IF NOT EXISTS `notifikasi` (
   KEY `fk_notif_barang` (`id_barang`),
   KEY `fk_notif_admin` (`id_admin`),
   CONSTRAINT `fk_notif_admin` FOREIGN KEY (`id_admin`) REFERENCES `pengguna` (`id_pengguna`) ON DELETE CASCADE,
-  CONSTRAINT `fk_notif_barang` FOREIGN KEY (`id_barang`) REFERENCES `barang` (`id_barang`) ON DELETE CASCADE
+  CONSTRAINT `fk_notif_barang` FOREIGN KEY (`id_barang`) REFERENCES `barang` (`id_barang`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Membuang data untuk tabel db_toko_sembako.notifikasi: ~0 rows (lebih kurang)
@@ -184,6 +184,7 @@ CREATE TABLE IF NOT EXISTS `pengguna` (
   `jabatan_label` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Pegawai Gudang',
   `no_whatsapp` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `aktif` tinyint(1) NOT NULL DEFAULT '1',
+  `token_version` int NOT NULL DEFAULT '1',
   `terakhir_aktif` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT 'Hari ini, 08.15',
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_pengguna`),
