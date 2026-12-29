@@ -1,0 +1,1744 @@
+%PDF-1.4
+%ту╧╙
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R] /Count 10 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 11385 >>
+stream
+q 0.078 0.325 0.176 rg 0.00 777.89 595.28 64.00 re f Q
+q 0.133 0.545 0.286 rg 0.00 773.89 595.28 4.00 re f Q
+BT /F2 7.40 Tf 0.730 0.960 0.810 rg 38.00 820.89 Td (PROYEK SISTEM INFORMASI \(TIF708\)  Х  PERTEMUAN 13 \(BAB 13\)) Tj ET
+BT /F2 15.80 Tf 1.000 1.000 1.000 rg 38.00 801.89 Td (KEAMANAN & KUALITAS PERANGKAT LUNAK) Tj ET
+BT /F1 7.90 Tf 0.850 0.960 0.890 rg 38.00 787.39 Td (Penjabaran Modul, Teknologi Keamanan, Metrik & Target, Audit Kode, Penutupan Temuan & Pemeliharaan) Tj ET
+q 0.110 0.430 0.240 rg 488.47 810.89 68.81 16.00 re f Q
+BT /F2 6.80 Tf 0.860 0.980 0.900 rg 495.47 816.39 Td (COMMIT 558b01d) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 682.89 519.28 79.00 re B Q
+q 0.086 0.396 0.204 rg 38.00 682.89 3.20 79.00 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 750.29 Td (Ringkasan Eksekutif & Status Kesiapan Rilis) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 738.79 Td (Laporan ini menyajikan evaluasi kualitas dan keamanan aplikasi live Toko Agen Sembako H. Mulyono \(WMS v1.0.3, commit 558b01d\) sesuai) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 727.89 Td (panduan BAB 13 TIF708. Dokumen menjabarkan 7 modul menu fungsional \(+ 1 lapisan infrastruktur API\), teknologi keamanan yang dipakai) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 716.99 Td (pada tiap area \(autentikasi, otorisasi, perlindungan data, SQLi, XSS, CSRF, salah konfigurasi, & operasional\), arti tiap metrik dan) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 706.09 Td (targetnya, penutupan 12 temuan prioritas P0/P1 \(18/18 PASS\), serta 2 tindak lanjut audit ringan non-blocker \(status: RILIS) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 695.19 Td (BERSYARAT\).) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 38.00 632.89 97.46 42.00 re B Q
+q 0.078 0.325 0.176 rg 38.00 671.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 44.00 661.09 Td (MODUL APLIKASI) Tj ET
+BT /F2 10.40 Tf 0.078 0.325 0.176 rg 44.00 647.39 Td (7 + 1 API) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 44.00 637.69 Td (11 berkas \(12.433 baris\)) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 143.46 632.89 97.46 42.00 re B Q
+q 0.082 0.502 0.239 rg 143.46 671.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 149.46 661.09 Td (REGRESI OTOMATIS) Tj ET
+BT /F2 10.40 Tf 0.082 0.502 0.239 rg 149.46 647.39 Td (18 / 18) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 149.46 637.69 Td (100% PASS \(49/49 assert\)) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 248.91 632.89 97.46 42.00 re B Q
+q 0.086 0.396 0.204 rg 248.91 671.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 254.91 661.09 Td (RESPON LIVE PROD.) Tj ET
+BT /F2 10.40 Tf 0.086 0.396 0.204 rg 254.91 647.39 Td (510 ms) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 254.91 637.69 Td (Warm 122 ms | DB 4-8 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 354.37 632.89 97.46 42.00 re B Q
+q 0.082 0.502 0.239 rg 354.37 671.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 360.37 661.09 Td (TEMUAN P0/P1 TUTUP) Tj ET
+BT /F2 10.40 Tf 0.082 0.502 0.239 rg 360.37 647.39 Td (12 / 12) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 360.37 637.69 Td (Closed + bukti commit) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 459.82 632.89 97.46 42.00 re B Q
+q 0.851 0.467 0.024 rg 459.82 671.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 465.82 661.09 Td (TEMUAN BARU AUDIT) Tj ET
+BT /F2 10.40 Tf 0.851 0.467 0.024 rg 465.82 647.39 Td (2 Item) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 465.82 637.69 Td (mysql2 dep. & LAN cert) Tj ET
+q 0.086 0.396 0.204 rg 38.00 609.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 611.69 Td (Identitas Proyek & Metadata Laporan) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 591.20 148.00 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 597.34 Td (Komponen) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 186.00 591.20 371.28 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 190.20 597.34 Td (Keterangan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 575.18 148.00 16.02 re B Q
+BT /F2 7.25 Tf 0.120 0.160 0.220 rg 42.20 581.52 Td (Mata Kuliah / Dosen) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 186.00 575.18 371.28 16.02 re B Q
+BT /F1 7.25 Tf 0.120 0.160 0.220 rg 190.20 581.52 Td (Proyek Sistem Informasi \(TIF708\) | Andri Firmansyah, S.Kom., M.Kom.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 549.73 148.00 25.45 re B Q
+BT /F2 7.25 Tf 0.120 0.160 0.220 rg 42.20 565.50 Td (Anggota Tim \(UPB 2026\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 186.00 549.73 371.28 25.45 re B Q
+BT /F1 7.25 Tf 0.120 0.160 0.220 rg 190.20 565.50 Td (1. Afrya Dhinar Restu Panggih \(312310467\) 2. Bayu Aji Yuwono \(312310492\)) Tj ET
+BT /F1 7.25 Tf 0.120 0.160 0.220 rg 190.20 556.07 Td (3. Carlos Louis Fernando \(312310458\) 4. Muhammad Arif Mulyanto \(312310359\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 533.70 148.00 16.02 re B Q
+BT /F2 7.25 Tf 0.120 0.160 0.220 rg 42.20 540.05 Td (Objek / Sistem \(SUT\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 186.00 533.70 371.28 16.02 re B Q
+BT /F1 7.25 Tf 0.120 0.160 0.220 rg 190.20 540.05 Td (Sistem Manajemen Barang Masuk & Keluar Gudang Toko Agen Sembako H. Mulyono \(WMS v1.0.3\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 517.68 148.00 16.02 re B Q
+BT /F2 7.25 Tf 0.120 0.160 0.220 rg 42.20 524.02 Td (URL Live & Repositori) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 186.00 517.68 371.28 16.02 re B Q
+BT /F1 7.25 Tf 0.120 0.160 0.220 rg 190.20 524.02 Td (https://toko-sembako-one.vercel.app | github.com/Bayu543/Toko_Sembako \(main, commit 558b01d\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 501.65 148.00 16.02 re B Q
+BT /F2 7.25 Tf 0.120 0.160 0.220 rg 42.20 508.00 Td (Lingkungan Produksi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 186.00 501.65 371.28 16.02 re B Q
+BT /F1 7.25 Tf 0.120 0.160 0.220 rg 190.20 508.00 Td (Vercel Serverless \(region sin1 - Singapura\) + TiDB Cloud Serverless \(ap-southeast-1, TLSv1.2\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 485.63 148.00 16.02 re B Q
+BT /F2 7.25 Tf 0.120 0.160 0.220 rg 42.20 491.97 Td (Tanggal Penyusunan) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 186.00 485.63 371.28 16.02 re B Q
+BT /F1 7.25 Tf 0.120 0.160 0.220 rg 190.20 491.97 Td (Rabu, 23 Desember 2026 \(pengukuran live & audit statis langsung terhadap commit 558b01d\)) Tj ET
+q 0.086 0.396 0.204 rg 38.00 463.63 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 465.43 Td (Daftar Isi Laporan \(10 Halaman\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 444.34 78.00 16.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 450.78 Td (Bagian) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 116.00 444.34 401.28 16.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 120.20 450.78 Td (Pokok Bahasan) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 517.28 444.34 40.00 16.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 521.48 450.78 Td (Hal) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 427.78 78.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 42.20 434.40 Td (Ringkasan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 116.00 427.78 401.28 16.56 re B Q
+BT /F1 7.20 Tf 0.120 0.160 0.220 rg 120.20 434.40 Td (Ringkasan eksekutif, KPI audit, identitas proyek & daftar isi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 517.28 427.78 40.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 521.48 434.40 Td (1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 411.22 78.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 42.20 417.84 Td (BAB 1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 116.00 411.22 401.28 16.56 re B Q
+BT /F1 7.20 Tf 0.120 0.160 0.220 rg 120.20 417.84 Td (Audit Kode & Modul - 7+1 modul aplikasi, standar kode, audit otomatis 11 file & tinjauan manual) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 517.28 411.22 40.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 521.48 417.84 Td (2-3) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 394.66 78.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 42.20 401.28 Td (BAB 2) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 116.00 394.66 401.28 16.56 re B Q
+BT /F1 7.20 Tf 0.120 0.160 0.220 rg 120.20 401.28 Td (Metrik & Target - 8 metrik beserta arti/alasan target, sampel live 5x & analisis selisih) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 517.28 394.66 40.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 521.48 401.28 Td (4) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 378.10 78.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 42.20 384.72 Td (BAB 3) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 116.00 378.10 401.28 16.56 re B Q
+BT /F1 7.20 Tf 0.120 0.160 0.220 rg 120.20 384.72 Td (Keamanan Sistem - teknologi 8 area, checklist 12 butir, bukti header & penjelasan skor) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 517.28 378.10 40.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 521.48 384.72 Td (5-7) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 361.54 78.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 42.20 368.16 Td (BAB 4) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 116.00 361.54 401.28 16.56 re B Q
+BT /F1 7.20 Tf 0.120 0.160 0.220 rg 120.20 368.16 Td (Penutupan Temuan - 12 temuan P0/P1 \(commit & retest 18/18\) serta 3 backlog audit baru) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 517.28 361.54 40.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 521.48 368.16 Td (8) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 344.98 78.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 42.20 351.60 Td (BAB 5) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 116.00 344.98 401.28 16.56 re B Q
+BT /F1 7.20 Tf 0.120 0.160 0.220 rg 120.20 351.60 Td (Rencana Pemeliharaan - 4 jenis, jadwal, PIC, SLA, prosedur bug & rollback) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 517.28 344.98 40.00 16.56 re B Q
+BT /F2 7.20 Tf 0.120 0.160 0.220 rg 521.48 351.60 Td (9-10) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 275.78 519.28 57.20 re B Q
+q 0.086 0.396 0.204 rg 38.00 275.78 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 321.38 Td (Pernyataan Etika & Kejujuran Pengujian) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 309.88 Td (Seluruh pemeriksaan keamanan dilakukan pada aplikasi milik tim sendiri \(first-party\) dengan izin pemilik proyek. Pengujian mutasi CRUD) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 298.98 Td (dijalankan di lokal terkontrol \(MySQL 8.4.3 Laragon\), sedangkan verifikasi produksi Vercel bersifat read-only. Tidak ada kata sandi,) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 288.08 Td (AUTH_SECRET, atau kredensial cloud yang dicantumkan dalam laporan ini.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 1 dari 10) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 15582 >>
+stream
+q 0.078 0.325 0.176 rg 38.00 757.89 519.28 46.00 re f Q
+q 0.133 0.545 0.286 rg 38.00 755.39 519.28 2.50 re f Q
+BT /F2 7.20 Tf 0.730 0.960 0.810 rg 49.00 790.39 Td (BAB 1) Tj ET
+BT /F2 12.20 Tf 1.000 1.000 1.000 rg 49.00 774.89 Td (MODUL APLIKASI & STANDAR KODE) Tj ET
+BT /F1 7.35 Tf 0.850 0.960 0.890 rg 49.00 763.39 Td (Penjabaran berapa modul yang digunakan, fungsi tiap modul, peran pengguna, & standar audit kode) Tj ET
+q 0.086 0.396 0.204 rg 38.00 732.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 734.69 Td (1.1 Berapa Modul yang Digunakan? \(7 Modul Menu + 1 Infrastruktur API\)) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 38.00 722.49 Td (Secara fungsional, website Toko Agen Sembako H. Mulyono terdiri atas 7 modul menu utama yang digunakan oleh Admin/Staf Gudang, ditambah 1 modul) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 38.00 712.13 Td (infrastruktur Backend API & Keamanan yang melayani seluruh menu tersebut. Dalam audit kode \(Halaman 3\), ke-11 berkas kode intinya dikelompokkan) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 38.00 701.77 Td (menjadi 6 kelompok teknis, sedangkan dalam pengujian SQA dipadatkan menjadi 4 modul uji prioritas.) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 679.97 24.00 14.84 re B Q
+BT /F2 6.75 Tf 1.000 1.000 1.000 rg 42.20 685.77 Td (No) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 62.00 679.97 108.00 14.84 re B Q
+BT /F2 6.75 Tf 1.000 1.000 1.000 rg 66.20 685.77 Td (Nama Modul) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 170.00 679.97 138.00 14.84 re B Q
+BT /F2 6.75 Tf 1.000 1.000 1.000 rg 174.20 685.77 Td (Berkas & Endpoint Utama) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 308.00 679.97 46.00 14.84 re B Q
+BT /F2 6.75 Tf 1.000 1.000 1.000 rg 312.20 685.77 Td (Akses) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 354.00 679.97 203.28 14.84 re B Q
+BT /F2 6.75 Tf 1.000 1.000 1.000 rg 358.20 685.77 Td (Penjelasan Fungsi Mudah Dipahami) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 657.26 24.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 671.28 Td (1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 62.00 657.26 108.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 671.28 Td (Autentikasi & Profil) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 657.26 138.00 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 671.28 Td (LoginView.jsx, SystemModals.jsx) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 663.03 Td (/api/auth/*) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 308.00 657.26 46.00 22.71 re B Q
+q 0.160 0.440 0.300 rg 317.11 663.12 27.78 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 321.61 666.22 Td (Semua) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 354.00 657.26 203.28 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 671.28 Td (Login 2 tab terpisah \(Admin / Pegawai\), ubah nama & kata sandi) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 663.03 Td (\(min. 8 kar.\), lupa sandi, serta logout aman.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 634.55 24.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 648.57 Td (2) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 62.00 634.55 108.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 648.57 Td (Dashboard & Notifikasi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 170.00 634.55 138.00 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 648.57 Td (App.jsx) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 640.32 Td (/api/bootstrap, /api/notifikasi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 308.00 634.55 46.00 22.71 re B Q
+q 0.160 0.440 0.300 rg 319.00 640.40 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 324.04 643.50 Td (Auth) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 354.00 634.55 203.28 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 648.57 Td (Menampilkan ringkasan stok, peringatan barang menipis & tautan) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 640.32 Td (WhatsApp. Omzet, tren WIB & log hanya untuk Admin.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 603.58 24.00 30.96 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 625.86 Td (3) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 62.00 603.58 108.00 30.96 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 625.86 Td (Data Barang & Kategori) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 603.58 138.00 30.96 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 625.86 Td (App.jsx, SystemModals.jsx) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 617.61 Td (/api/barang, /api/kategori) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 308.00 603.58 46.00 30.96 re B Q
+q 0.160 0.440 0.300 rg 319.00 613.57 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 324.04 616.67 Td (Auth) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 354.00 603.58 203.28 30.96 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 625.86 Td (Katalog produk, foto kemasan, 8 satuan, harga beli/jual, stok) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 617.61 Td (opname & cetak label SVG. Tambah/ubah/hapus & harga beli) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 609.35 Td (khusus Admin.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 572.62 24.00 30.96 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 594.90 Td (4) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 62.00 572.62 108.00 30.96 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 594.90 Td (Scan Barang & Bridge) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 170.00 572.62 138.00 30.96 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 594.90 Td (BarcodeCameraScanner.jsx,) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 586.64 Td (PhoneBridgeView.jsx, /api/barcode*) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 308.00 572.62 46.00 30.96 re B Q
+q 0.160 0.440 0.300 rg 319.00 582.60 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 324.04 585.70 Td (Auth) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 354.00 572.62 203.28 30.96 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 594.90 Td (Pemindaian barcode kamera HP/laptop \(ZXing WASM & Quagga2\),) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 586.64 Td (jembatan kamera HP LAN \(:3443 SSE\), & input manual barang) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 578.39 Td (curah.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 549.91 24.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 563.93 Td (5) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 62.00 549.91 108.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 563.93 Td (Transaksi & Riwayat) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 549.91 138.00 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 563.93 Td (App.jsx) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 555.68 Td (/api/transaksi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 308.00 549.91 46.00 22.71 re B Q
+q 0.160 0.440 0.300 rg 319.00 555.76 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 324.04 558.87 Td (Auth) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 354.00 549.91 203.28 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 563.93 Td (Catat barang masuk/keluar secara atomik, tolak stok minus,) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 555.68 Td (cetak bukti, tombol Muat lebih lama. Batal/void khusus Admin.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 527.20 24.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 541.22 Td (6) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 62.00 527.20 108.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 541.22 Td (Supplier \(Pemasok\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 170.00 527.20 138.00 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 541.22 Td (App.jsx) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 532.97 Td (/api/supplier) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 308.00 527.20 46.00 22.71 re B Q
+q 0.078 0.325 0.176 rg 317.89 533.06 26.22 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 322.39 536.15 Td (Admin) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 354.00 527.20 203.28 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 541.22 Td (Kelola daftar pemasok restock, kontak PIC & proteksi hapus) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 532.97 Td (pemasok yang sudah punya riwayat barang masuk \(409\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 504.49 24.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 518.51 Td (7) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 62.00 504.49 108.00 22.71 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 518.51 Td (Akun Pegawai & Laporan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 504.49 138.00 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 518.51 Td (App.jsx) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 510.26 Td (/api/pegawai, /laporan, /backup) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 308.00 504.49 46.00 22.71 re B Q
+q 0.078 0.325 0.176 rg 317.89 510.35 26.22 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 322.39 513.45 Td (Admin) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 354.00 504.49 203.28 22.71 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 518.51 Td (Kelola akun staf \(soft-delete Nonaktif\), laporan stok sisa,) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 510.26 Td (penjualan harian/bulanan, laba rugi estimasi, CSV & backup JSON.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 473.53 24.00 30.96 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 42.20 495.80 Td (8) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 62.00 473.53 108.00 30.96 re B Q
+BT /F2 6.35 Tf 0.120 0.160 0.220 rg 66.20 495.80 Td (Infrastruktur API & Guard) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 170.00 473.53 138.00 30.96 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 495.80 Td (api/index.js, server/index.js,) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 174.20 487.55 Td (authSession.js, formatters.js) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 308.00 473.53 46.00 30.96 re B Q
+q 0.078 0.325 0.176 rg 317.89 483.51 26.22 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 322.39 486.61 Td (Admin) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 354.00 473.53 203.28 30.96 re B Q
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 495.80 Td (Lapisan inti server: koneksi MySQL/TiDB, hash scrypt, token) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 487.55 Td (HMAC, RBAC, CORS, rate limit, sanitasi XSS/CSV & error) Tj ET
+BT /F1 6.35 Tf 0.120 0.160 0.220 rg 358.20 479.29 Td (handler.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 453.53 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 455.33 Td (1.2 Hubungan Jumlah Modul antara Aplikasi, Audit Kode & Pengujian SQA) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 435.44 118.00 15.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 441.28 Td (Sudut Pandang) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 156.00 435.44 62.00 15.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 160.20 441.28 Td (Jumlah) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 218.00 435.44 339.28 15.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 222.20 441.28 Td (Penjelasan Singkat Supaya Tidak Bingung) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 412.02 118.00 23.42 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 426.54 Td (Modul Fungsional Web) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 156.00 412.02 62.00 23.42 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 160.20 426.54 Td (7 + 1 API) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 218.00 412.02 339.28 23.42 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 222.20 426.54 Td (7 menu yang terlihat/dipakai pengguna di website + 1 lapisan backend keamanan & koneksi DB \(tabel 1.1 di) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 222.20 417.83 Td (atas\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 388.60 118.00 23.42 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 403.12 Td (Kelompok Berkas Audit) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 156.00 388.60 62.00 23.42 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 160.20 403.12 Td (6 Kelompok) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 218.00 388.60 339.28 23.42 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 222.20 403.12 Td (11 file kode sumber inti \(12.433 baris\) dikelompokkan berdasarkan jenis file untuk audit statis \(tabel 1.4) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 222.20 394.41 Td (Hal. 3\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 365.18 118.00 23.42 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 379.70 Td (Modul Uji SQA \(18 TC\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 156.00 365.18 62.00 23.42 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 160.20 379.70 Td (4 Modul Uji) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 218.00 365.18 339.28 23.42 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 222.20 379.70 Td (M1 Auth/RBAC \(TC-01..06\), M2 Barang/Barcode \(TC-07..12\), M3 Transaksi/Opname \(TC-13..16\), M4) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 222.20 370.99 Td (Dashboard/Laporan/Supplier \(TC-17..18\).) Tj ET
+q 0.086 0.396 0.204 rg 38.00 344.18 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 345.98 Td (1.3 Standar Kode & Alat Pemeriksaan Otomatis) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 333.83 Td (Standar kode proyek mengacu pada konvensi ES Modules modern \(React 18 JSX + Express.js\): indentasi 2 spasi \(tanpa tab\), penamaan) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 323.54 Td (camelCase/PascalCase konsisten, penanganan error terpusat \(sendServerError & safeRollback\), tanpa eval\(\)/innerHTML tidak tersanitasi, serta) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 313.25 Td (lolos sintaks Node.js dan build Vite. Secara jujur dicatat bahwa ESLint/Prettier belum terpasang di package.json, sehingga pemeriksaan otomatis) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 302.96 Td (dijalankan memakai kombinasi alat nyata di bawah ini:) Tj ET
+BT /F2 7.30 Tf 0.086 0.396 0.204 rg 38.00 289.02 Td (Perintah Audit Otomatis yang Dijalankan \(Commit 558b01d\)) Tj ET
+q 0.067 0.165 0.114 rg 0.133 0.340 0.220 RG 0.60 w 38.00 240.07 519.28 45.95 re B Q
+BT /F3 6.15 Tf 0.910 0.970 0.930 rg 47.00 274.61 Td (node --check api/index.js server/index.js   # Verifikasi sintaks ESM backend -> OK \(exit 0\)) Tj ET
+BT /F3 6.15 Tf 0.910 0.970 0.930 rg 47.00 266.12 Td (node audit_bab13.mjs                        # Audit gaya, catch kosong, XSS/SQL sink & ukuran file) Tj ET
+BT /F3 6.15 Tf 0.910 0.970 0.930 rg 47.00 257.63 Td (npm run build                               # vite build -> dist/ terbangun 2.54s \(0 error\)) Tj ET
+BT /F3 6.15 Tf 0.910 0.970 0.930 rg 47.00 249.14 Td (npm audit --omit=dev                        # 1 high \(mysql2 <=3.24.6, GHSA-f763-mv98-7rv9\)) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 2 dari 10) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 19423 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (1.4 Hasil Pemeriksaan Otomatis per Kelompok Berkas \(11 File, 12.433 Baris\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 772.71 132.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 42.20 778.23 Td (Kelompok Berkas Audit) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 170.00 772.71 26.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 174.20 778.23 Td (File) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 196.00 772.71 38.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 200.20 778.23 Td (Baris) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 234.00 772.71 26.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 238.20 778.23 Td (Tab) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 260.00 772.71 42.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 264.20 778.23 Td (Trail WS) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 302.00 772.71 44.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 306.20 778.23 Td (>140 kar) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 346.00 772.71 32.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 350.20 778.23 Td (TODO) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 378.00 772.71 52.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 382.20 778.23 Td (Empty Catch) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 430.00 772.71 44.00 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 434.20 778.23 Td (Raw 500) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 474.00 772.71 83.28 14.18 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 478.20 778.23 Td (JSX Sink*) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 750.14 132.00 22.57 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 764.13 Td (Backend API & Auth) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 755.75 Td (\(api/index.js, server/index.js\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 750.14 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 174.20 764.13 Td (2) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 750.14 38.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 200.20 764.13 Td (4.283) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 234.00 750.14 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 238.20 764.13 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 260.00 750.14 42.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 264.20 764.13 Td (7) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 302.00 750.14 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 306.20 764.13 Td (30) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 346.00 750.14 32.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 350.20 764.13 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 378.00 750.14 52.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 382.20 764.13 Td (23) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 430.00 750.14 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 434.20 764.13 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 474.00 750.14 83.28 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 478.20 764.13 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 727.57 132.00 22.57 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 741.56 Td (Frontend Core & UI) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 733.17 Td (\(main.jsx, App.jsx\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 170.00 727.57 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 174.20 741.56 Td (2) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 727.57 38.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 200.20 741.56 Td (4.697) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 234.00 727.57 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 238.20 741.56 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 260.00 727.57 42.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 264.20 741.56 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 302.00 727.57 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 306.20 741.56 Td (4) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 346.00 727.57 32.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 350.20 741.56 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 378.00 727.57 52.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 382.20 741.56 Td (3) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 430.00 727.57 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 434.20 741.56 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 474.00 727.57 83.28 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 478.20 741.56 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 705.00 132.00 22.57 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 718.99 Td (Barcode & Camera) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 710.61 Td (\(BarcodeCameraScanner.jsx\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 705.00 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 174.20 718.99 Td (1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 705.00 38.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 200.20 718.99 Td (2.156) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 234.00 705.00 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 238.20 718.99 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 260.00 705.00 42.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 264.20 718.99 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 302.00 705.00 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 306.20 718.99 Td (2) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 346.00 705.00 32.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 350.20 718.99 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 378.00 705.00 52.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 382.20 718.99 Td (20) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 430.00 705.00 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 434.20 718.99 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 474.00 705.00 83.28 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 478.20 718.99 Td (1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 682.43 132.00 22.57 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 696.42 Td (Autentikasi & Bridge) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 688.04 Td (\(LoginView, PhoneBridgeView\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 170.00 682.43 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 174.20 696.42 Td (2) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 682.43 38.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 200.20 696.42 Td (331) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 234.00 682.43 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 238.20 696.42 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 260.00 682.43 42.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 264.20 696.42 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 302.00 682.43 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 306.20 696.42 Td (2) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 346.00 682.43 32.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 350.20 696.42 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 378.00 682.43 52.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 382.20 696.42 Td (1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 430.00 682.43 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 434.20 696.42 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 474.00 682.43 83.28 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 478.20 696.42 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 659.86 132.00 22.57 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 673.85 Td (Modal & Cetak Aman) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 665.47 Td (\(SystemModals, MulyonoSackLogo\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 659.86 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 174.20 673.85 Td (2) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 659.86 38.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 200.20 673.85 Td (794) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 234.00 659.86 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 238.20 673.85 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 260.00 659.86 42.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 264.20 673.85 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 302.00 659.86 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 306.20 673.85 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 346.00 659.86 32.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 350.20 673.85 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 378.00 659.86 52.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 382.20 673.85 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 430.00 659.86 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 434.20 673.85 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 474.00 659.86 83.28 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 478.20 673.85 Td (1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 637.29 132.00 22.57 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 651.28 Td (Utils & Keamanan) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 642.89 Td (\(authSession.js, formatters.js\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 170.00 637.29 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 174.20 651.28 Td (2) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 637.29 38.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 200.20 651.28 Td (172) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 234.00 637.29 26.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 238.20 651.28 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 260.00 637.29 42.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 264.20 651.28 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 302.00 637.29 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 306.20 651.28 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 346.00 637.29 32.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 350.20 651.28 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 378.00 637.29 52.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 382.20 651.28 Td (3) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 430.00 637.29 44.00 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 434.20 651.28 Td (0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 474.00 637.29 83.28 22.57 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 478.20 651.28 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 623.10 132.00 14.18 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 628.71 Td (TOTAL) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 170.00 623.10 26.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 174.20 628.71 Td (11) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 623.10 38.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 200.20 628.71 Td (12.433) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 234.00 623.10 26.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 238.20 628.71 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 260.00 623.10 42.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 264.20 628.71 Td (7) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 302.00 623.10 44.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 306.20 628.71 Td (38) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 346.00 623.10 32.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 350.20 628.71 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 378.00 623.10 52.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 382.20 628.71 Td (50) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 430.00 623.10 44.00 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 434.20 628.71 Td (0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 474.00 623.10 83.28 14.18 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 478.20 628.71 Td (2) Tj ET
+BT /F4 6.65 Tf 0.350 0.400 0.460 rg 38.00 613.45 Td (*Keterangan kolom: "Trail WS" = spasi sisa di akhir baris; "Empty Catch" = blok catch kosong \(best-effort cleanup\); "Raw 500" = kebocoran err.message mentah di) Tj ET
+BT /F4 6.65 Tf 0.350 0.400 0.460 rg 38.00 604.14 Td (respons HTTP 500 \(turun dari 32 sebelum commit 558b01d menjadi 0\); "JSX Sink" = 2 pemanggilan dangerouslySetInnerHTML untuk SVG barcode/QR internal) Tj ET
+BT /F4 6.65 Tf 0.350 0.400 0.460 rg 38.00 594.83 Td (\(BarcodeCameraScanner.jsx:2022 & SystemModals.jsx:380\). Ditemukan 0 eval\(\) dan 0 new Function\(\).) Tj ET
+q 0.086 0.396 0.204 rg 38.00 571.17 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 572.97 Td (1.5 Hasil Tinjauan Kode Manual \(Aspek yang Tidak Terotomatisasi\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 552.48 158.00 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 558.62 Td (Item Daftar Periksa Audit Manual) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 196.00 552.48 66.00 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 200.20 558.62 Td (Status) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 262.00 552.48 295.28 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 266.20 558.62 Td (Temuan & Tindak Lanjut yang Direkomendasikan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 528.33 158.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 543.24 Td (Penamaan variabel, fungsi & file konsisten) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 528.33 66.00 24.15 re B Q
+q 0.082 0.502 0.239 rg 215.02 534.91 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 219.52 538.01 Td (Sesuai) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 262.00 528.33 295.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 543.24 Td (camelCase di util/API & PascalCase di komponen React sudah rapi \(mis.) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 534.47 Td (sanitizeBarangForRole, safeRollback, sendServerError\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 504.18 158.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 519.09 Td (Format, indentasi & sintaks backend) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 504.18 66.00 24.15 re B Q
+q 0.082 0.502 0.239 rg 215.02 510.76 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 219.52 513.86 Td (Sesuai) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 262.00 504.18 295.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 519.09 Td (0 karakter tab; 7 baris trailing whitespace minor di server/index.js; sintaks backend &) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 510.32 Td (build Vite 0 error.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 480.03 158.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 494.94 Td (Komentar bermakna \(alasan, bukan isi\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 480.03 66.00 24.15 re B Q
+q 0.082 0.502 0.239 rg 215.02 486.61 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 219.52 489.71 Td (Sesuai) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 262.00 480.03 295.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 494.94 Td (Bagian kritis keamanan & logika \(DEF-SQA-01, WIB Asia/Jakarta, stale stock,) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 486.17 Td (safeRollback\) sudah memuat komentar alasan teknis.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 455.88 158.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 470.79 Td (Modularitas & ukuran file \(duplikasi\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 455.88 66.00 24.15 re B Q
+q 0.851 0.467 0.024 rg 216.67 462.46 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 221.17 465.56 Td (Perlu) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 262.00 455.88 295.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 470.79 Td (server/index.js \(4.279 baris\) dan src/App.jsx \(4.618 baris\) masih monolitik; pecah) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 462.02 Td (menjadi routes/, services/ & pages/ + React.lazy pada v2.0.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 431.73 158.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 446.64 Td (Penanganan blok catch kosong \(50 titik\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 431.73 66.00 24.15 re B Q
+q 0.851 0.467 0.024 rg 216.67 438.31 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 221.17 441.41 Td (Perlu) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 262.00 431.73 295.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 446.64 Td (Sebagian besar sengaja untuk cleanup best-effort \(kamera/localStorage/close\). Pada) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 437.87 Td (v2.0 beri komentar alasan atau logging debug terkontrol.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 407.58 158.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 422.49 Td (Struktur folder & konfigurasi linter) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 407.58 66.00 24.15 re B Q
+q 0.851 0.467 0.024 rg 216.67 414.16 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 221.17 417.26 Td (Perlu) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 262.00 407.58 295.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 422.49 Td (Struktur api/, server/, src/components/, src/utils/ sudah baik; tambahkan ESLint +) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 266.20 413.72 Td (Prettier di devDependencies agar audit gaya otomatis di CI.) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 342.38 519.28 57.20 re B Q
+q 0.086 0.396 0.204 rg 38.00 342.38 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 387.98 Td (Dampak Refactor Error Handling \(Commit 558b01d\)) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 376.48 Td (Sebelum commit 558b01d, terdapat 32 titik res.status\(500\) yang mengembalikan err.message mentah \(berisiko membocorkan nama) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 365.58 Td (tabel/host/port DB\) ditambah 1 error handler JSON default HTML. Setelah refactor terpusat sendServerError\(\) + global JSON error) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 354.68 Td (handler, seluruh 34 titik tersebut kini aman \(Raw 500 = 0\).) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 3 dari 10) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 18590 >>
+stream
+q 0.078 0.325 0.176 rg 38.00 757.89 519.28 46.00 re f Q
+q 0.133 0.545 0.286 rg 38.00 755.39 519.28 2.50 re f Q
+BT /F2 7.20 Tf 0.730 0.960 0.810 rg 49.00 790.39 Td (BAB 2) Tj ET
+BT /F2 12.20 Tf 1.000 1.000 1.000 rg 49.00 774.89 Td (METRIK KUALITAS TERHADAP TARGET) Tj ET
+BT /F1 7.35 Tf 0.850 0.960 0.890 rg 49.00 763.39 Td (Penjelasan arti tiap metrik, alasan target, hasil aktual, cara ukur, & analisis selisih) Tj ET
+q 0.086 0.396 0.204 rg 38.00 732.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 734.69 Td (2.1 Tabel Metrik Kualitas, Target, Penjelasan & Hasil Aktual) Tj ET
+BT /F1 7.25 Tf 0.140 0.180 0.220 rg 38.00 722.64 Td (Target di bawah ditetapkan lebih dulu mengacu pada SRS \(NFR-01 s/d NFR-05\), rencana uji SQA, dan standar dasar OWASP - sebelum pengukuran akhir) Tj ET
+BT /F1 7.25 Tf 0.140 0.180 0.220 rg 38.00 712.49 Td (pada commit 558b01d. Kolom "Arti & Alasan Target" menjelaskan makna praktis tiap metrik agar mudah dipahami seluruh tim.) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 691.51 84.00 14.08 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 42.20 696.98 Td (Metrik) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 122.00 691.51 52.00 14.08 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 126.20 696.98 Td (Target) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 174.00 691.51 78.00 14.08 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 178.20 696.98 Td (Hasil Aktual) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 252.00 691.51 54.00 14.08 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 256.20 696.98 Td (Status) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 306.00 691.51 251.28 14.08 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 310.20 696.98 Td (Arti Metrik & Alasan Target \(Bahasa Sederhana\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 669.82 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 683.24 Td (Waktu respons API) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 675.25 Td (\(NFR-01\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 122.00 669.82 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 683.24 Td (<= 2.000 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 174.00 669.82 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 683.24 Td (Avg 510 ms | Warm) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 675.25 Td (122 ms \(DB 4-8 ms\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 252.00 669.82 54.00 21.69 re B Q
+q 0.082 0.502 0.239 rg 261.71 675.16 34.58 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 266.21 678.26 Td (Tercapai) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 306.00 669.82 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 683.24 Td (Lama server menjawab permintaan. Batas 2 detik dipilih agar staf gudang tidak) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 675.25 Td (menunggu saat scan barcode / buka katalog. Diukur 5x fetch live + 18 TC lokal.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 648.13 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 661.55 Td (Ketersediaan /) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 653.56 Td (Health \(NFR-04\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 122.00 648.13 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 661.55 Td (>= 99% & OK) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 174.00 648.13 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 661.55 Td (5/5 HTTP 200) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 653.56 Td (db: connected) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 252.00 648.13 54.00 21.69 re B Q
+q 0.082 0.502 0.239 rg 261.71 653.47 34.58 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 266.21 656.57 Td (Tercapai) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 306.00 648.13 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 661.55 Td (Seberapa sering website dapat diakses normal tanpa down. Target >=99% menjaga) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 653.56 Td (operasional toko harian tetap lancar. Diukur lewat /api/health Vercel sin1.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 626.44 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 639.86 Td (Tingkat galat uji) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 631.87 Td (otomatis) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 122.00 626.44 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 639.86 Td (< 1% FAIL) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 174.00 626.44 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 639.86 Td (0,00% \(0 / 18) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 631.87 Td (TC gagal\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 252.00 626.44 54.00 21.69 re B Q
+q 0.082 0.502 0.239 rg 261.71 631.78 34.58 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 266.21 634.88 Td (Tercapai) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 306.00 626.44 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 639.86 Td (Persentase skenario pengujian yang gagal. Target <1% memastikan tidak ada fitur) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 631.87 Td (utama yang rusak saat digunakan. Dihitung dari rasio FAIL/Total TC.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 604.75 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 618.17 Td (Cakupan uji) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 610.18 Td (requirement) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 122.00 604.75 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 618.17 Td (100%) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 610.18 Td (\(10 Req\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 174.00 604.75 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 618.17 Td (100% \(10/10 Req,) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 610.18 Td (49 assertions\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 252.00 604.75 54.00 21.69 re B Q
+q 0.082 0.502 0.239 rg 261.71 610.09 34.58 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 266.21 613.19 Td (Tercapai) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 306.00 604.75 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 618.17 Td (Persentase kebutuhan penting \(REQ-01..10\) yang sudah diuji. Target 100% agar) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 610.18 Td (tidak ada fitur inti yang terlewat dari pengujian. Dicek via Traceability Matrix.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 583.06 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 596.48 Td (Kebergunaan) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 588.49 Td (\(UAT & SUS\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 122.00 583.06 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 596.48 Td (UAT 6/6 &) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 588.49 Td (SUS >= 68) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 174.00 583.06 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 596.48 Td (UAT 6/6 diterima;) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 588.49 Td (SUS belum diukur) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 252.00 583.06 54.00 21.69 re B Q
+q 0.851 0.467 0.024 rg 264.14 588.40 29.72 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 268.64 591.50 Td (Parsial) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 306.00 583.06 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 596.48 Td (Kemudahan aplikasi dipakai pengguna non-teknis. UAT menguji tugas nyata; skor SUS) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 588.49 Td (>=68 adalah ambang standar "cukup baik" \(kuesioner 10 butir belum disebar\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 561.37 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 574.79 Td (Bug kritis terbuka) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 122.00 561.37 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 574.79 Td (0 terbuka) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 174.00 561.37 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 574.79 Td (0 Crit / 0 High) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 566.80 Td (aplikasi \(Closed\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 252.00 561.37 54.00 21.69 re B Q
+q 0.082 0.502 0.239 rg 261.71 566.71 34.58 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 266.21 569.81 Td (Tercapai) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 306.00 561.37 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 574.79 Td (Jumlah kerusakan fatal/kebocoran data yang belum diperbaiki. Wajib 0 sebelum) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 566.80 Td (aplikasi aman dipakai operasional. Dicek di bug tracker & retest 558b01d.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 539.68 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 553.10 Td (Kerentanan) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 545.11 Td (dependensi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 122.00 539.68 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 553.10 Td (0 High /) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 545.11 Td (Critical) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 174.00 539.68 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 553.10 Td (1 High \(mysql2) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 545.11 Td (<=3.24.6\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 252.00 539.68 54.00 21.69 re B Q
+q 0.851 0.467 0.024 rg 265.89 545.02 26.22 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 270.39 548.12 Td (Belum) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 306.00 539.68 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 553.10 Td (Celah keamanan publik pada paket pihak ketiga \(npm\). Target 0 agar pustaka tidak) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 545.11 Td (bisa dieksploitasi. Dicek lewat perintah npm audit --omit=dev.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 517.99 84.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 531.41 Td (Integritas build) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 523.42 Td (produksi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 122.00 517.99 52.00 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 126.20 531.41 Td (0 error) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 174.00 517.99 78.00 21.69 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 531.41 Td (0 error \(2,54 s;) Tj ET
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 178.20 523.42 Td (497 KiB JS\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 252.00 517.99 54.00 21.69 re B Q
+q 0.082 0.502 0.239 rg 261.71 523.33 34.58 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 266.21 526.43 Td (Tercapai) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 306.00 517.99 251.28 21.69 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 531.41 Td (Apakah seluruh kode frontend dapat dikompilasi menjadi berkas siap hosting tanpa) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 310.20 523.42 Td (gagal. Target 0 error agar deploy Vercel selalu berhasil \(npm run build\).) Tj ET
+BT /F2 7.20 Tf 0.140 0.180 0.220 rg 38.00 505.79 Td (Ringkasan: 6 dari 8 metrik Tercapai penuh, 1 Parsial \(UAT 6/6 lulus, skor SUS numerik belum diukur\), dan 1 Belum \(1 dependensi high mysql2 <=) Tj ET
+BT /F2 7.20 Tf 0.140 0.180 0.220 rg 38.00 495.71 Td (3.24.6\).) Tj ET
+q 0.086 0.396 0.204 rg 38.00 472.83 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 474.63 Td (2.2 Sampel Pengukuran Langsung Produksi Live \(5x GET /api/health\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 455.54 52.00 14.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 460.98 Td (Sampel) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 90.00 455.54 44.00 14.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 94.20 460.98 Td (HTTP) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 134.00 455.54 118.00 14.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 138.20 460.98 Td (Total Round-Trip \(ms\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 252.00 455.54 118.00 14.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 256.20 460.98 Td (Latensi Query DB \(ms\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 370.00 455.54 187.28 14.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 374.20 460.98 Td (Keterangan Perilaku Serverless) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 441.54 52.00 14.00 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 447.09 Td (Sampel 1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 90.00 441.54 44.00 14.00 re B Q
+q 0.082 0.502 0.239 rg 100.00 443.04 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 108.01 446.14 Td (OK) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 134.00 441.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 138.20 447.09 Td (2.064 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 252.00 441.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 256.20 447.09 Td (8 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 370.00 441.54 187.28 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 374.20 447.09 Td (Cold-start function Vercel + inisialisasi awal TLS TiDB.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 427.54 52.00 14.00 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 433.09 Td (Sampel 2) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 90.00 427.54 44.00 14.00 re B Q
+q 0.082 0.502 0.239 rg 100.00 429.04 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 108.01 432.14 Td (OK) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 134.00 427.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 138.20 433.09 Td (243 ms) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 252.00 427.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 256.20 433.09 Td (5 ms) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 370.00 427.54 187.28 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 374.20 433.09 Td (Warm container; masih di bawah 0,3 detik.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 413.54 52.00 14.00 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 419.09 Td (Sampel 3) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 90.00 413.54 44.00 14.00 re B Q
+q 0.082 0.502 0.239 rg 100.00 415.04 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 108.01 418.14 Td (OK) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 134.00 413.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 138.20 419.09 Td (123 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 252.00 413.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 256.20 419.09 Td (4 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 370.00 413.54 187.28 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 374.20 419.09 Td (Warm container stabil \(region sin1 -> ap-southeast-1\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 399.54 52.00 14.00 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 405.09 Td (Sampel 4) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 90.00 399.54 44.00 14.00 re B Q
+q 0.082 0.502 0.239 rg 100.00 401.04 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 108.01 404.14 Td (OK) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 134.00 399.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 138.20 405.09 Td (57 ms) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 252.00 399.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 256.20 405.09 Td (4 ms) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 370.00 399.54 187.28 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 374.20 405.09 Td (Respons tercepat; koneksi DB pool aktif.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 385.54 52.00 14.00 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 391.09 Td (Sampel 5) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 90.00 385.54 44.00 14.00 re B Q
+q 0.082 0.502 0.239 rg 100.00 387.04 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 108.01 390.14 Td (OK) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 134.00 385.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 138.20 391.09 Td (65 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 252.00 385.54 118.00 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 256.20 391.09 Td (4 ms) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 370.00 385.54 187.28 14.00 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 374.20 391.09 Td (Konsisten cepat \(< 0,07 detik\).) Tj ET
+q 0.086 0.396 0.204 rg 38.00 366.54 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 368.34 Td (2.3 Analisis Selisih & Tindak Lanjut Metrik) Tj ET
+BT /F2 7.65 Tf 0.086 0.396 0.204 rg 40.00 356.39 Td (Х) Tj ET
+BT /F1 7.15 Tf 0.140 0.180 0.220 rg 50.00 356.39 Td (Dependensi mysql2 \(Belum - 1 High\): GHSA-f763-mv98-7rv9 hanya terpicu bila mode SQL NO_BACKSLASH_ESCAPES aktif \(bukan mode default) Tj ET
+BT /F1 7.15 Tf 0.140 0.180 0.220 rg 50.00 346.52 Td (MySQL/TiDB kami\). Tindak lanjut: jalankan npm audit fix lalu uji ulang 18 TC regresi.) Tj ET
+BT /F2 7.65 Tf 0.086 0.396 0.204 rg 40.00 334.65 Td (Х) Tj ET
+BT /F1 7.15 Tf 0.140 0.180 0.220 rg 50.00 334.65 Td (Cold-start Vercel \(Sampel 1 = 2.064 ms\): Rata-rata \(510 ms\) & kondisi hangat \(122 ms\) jauh di bawah target 2.000 ms; code splitting React.lazy di) Tj ET
+BT /F1 7.15 Tf 0.140 0.180 0.220 rg 50.00 324.79 Td (v2.0 akan mempercepat pemuatan awal.) Tj ET
+BT /F2 7.65 Tf 0.086 0.396 0.204 rg 40.00 312.92 Td (Х) Tj ET
+BT /F1 7.15 Tf 0.140 0.180 0.220 rg 50.00 312.92 Td (Skor SUS \(Parsial\): Pengujian tugas sudah lulus 6/6 UAT; kuesioner SUS \(10 butir skala 1-5\) disarankan diisi Admin & Staf pada evaluasi 30 hari) Tj ET
+BT /F1 7.15 Tf 0.140 0.180 0.220 rg 50.00 303.05 Td (pasca-serah terima.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 4 dari 10) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 13968 >>
+stream
+q 0.078 0.325 0.176 rg 38.00 757.89 519.28 46.00 re f Q
+q 0.133 0.545 0.286 rg 38.00 755.39 519.28 2.50 re f Q
+BT /F2 7.20 Tf 0.730 0.960 0.810 rg 49.00 790.39 Td (BAB 3) Tj ET
+BT /F2 12.20 Tf 1.000 1.000 1.000 rg 49.00 774.89 Td (TEKNOLOGI & MEKANISME KEAMANAN) Tj ET
+BT /F1 7.35 Tf 0.850 0.960 0.890 rg 49.00 763.39 Td (Jawaban lengkap "menggunakan keamanan apa?" untuk seluruh area wajib panduan BAB 13) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 739.44 Td (Tabel di bawah ini menjelaskan secara gamblang teknologi dan teknik keamanan apa saja yang dipasang pada website Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 729.01 Td (\(WMS v1.0.3\), di mana letaknya, dan bagaimana cara kerjanya melindungi toko dari serangan umum.) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 697.81 88.00 23.22 re B Q
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 42.20 712.08 Td (Area Pemeriksaan) Tj ET
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 42.20 703.57 Td (\(BAB 13\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 126.00 697.81 170.00 23.22 re B Q
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 130.20 712.08 Td (Keamanan yang Digunakan) Tj ET
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 130.20 703.57 Td (\(Alat / Teknik Konkret\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 296.00 697.81 261.28 23.22 re B Q
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 300.20 712.08 Td (Cara Kerja & Mengapa Ini Aman) Tj ET
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 300.20 703.57 Td (\(Penjelasan Mudah Dipahami\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 643.25 88.00 54.56 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 689.25 Td (1. Autentikasi) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 681.19 Td (\(Bukti Identitas Login\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 643.25 170.00 54.56 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 689.25 Td (Х Hash sandi scrypt + salt acak 16-byte) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 681.19 Td (Х Perbandingan timingSafeEqual) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 673.13 Td (Х Token sesi HMAC-SHA256 ber-TTL) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 665.07 Td (Х Revokasi logout \(revokedTokenHashes\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 657.01 Td (Х Rate limiter 5x gagal/5m -> kunci 3m) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 648.95 Td (Х Kebijakan sandi baru min. 8 karakter) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 296.00 643.25 261.28 54.56 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 689.25 Td (Kata sandi asli tidak pernah disimpan - diubah jadi kode acak \(hash\) sehingga tetap) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 681.19 Td (aman meski database bocor. Saat login berhasil, server memberi token bertanda) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 673.13 Td (tangan digital \(HMAC\). Jika salah sandi 5x berturut-turut, akun dikunci 3 menit untuk) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 665.07 Td (mencegah penebakan sandi \(brute-force\), dan saat Logout token langsung dimatikan.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 596.75 88.00 46.50 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 634.69 Td (2. Otorisasi /) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 626.63 Td (Akses Tidak Sah) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 618.57 Td (\(RBAC\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 596.75 170.00 46.50 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 634.69 Td (Х Middleware requireAuth & requireAdmin) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 626.63 Td (Х Isolasi tab login \(Admin vs Pegawai\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 618.57 Td (Х sanitizeBarangForRole\(\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 610.51 Td (Х Masking Dashboard/Laporan Staf) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 602.45 Td (Х Pairing key 6-hex khusus LAN bridge) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 296.00 596.75 261.28 46.50 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 634.69 Td (Setiap pengguna hanya boleh membuka fitur sesuai perannya \(NFR-03\). Tanpa token) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 626.63 Td (ditolak \(HTTP 401\). Staf Gudang yang mencoba membuka Laporan Keuangan, menghapus) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 618.57 Td (transaksi, atau mengintip harga_beli modal lewat API langsung diblokir \(HTTP 403\)) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 610.51 Td (atau nilainya diubah menjadi null.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 550.25 88.00 46.50 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 588.19 Td (3. Perlindungan Data) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 580.13 Td (\(Saat Dikirim & Disimpan\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 550.25 170.00 46.50 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 588.19 Td (Х HTTPS/TLS Vercel + header HSTS) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 580.13 Td (Х SSL TLSv1.2 ke TiDB Cloud \(:4000\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 572.07 Td (Х Variabel rahasia di .env / Vercel Env) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 564.01 Td (Х Validasi foto isValidFotoKemasan\(\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 555.95 Td (\(JPG/PNG/WebP maks. 500 KB\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 296.00 550.25 261.28 46.50 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 588.19 Td (Seluruh data yang lewat antara browser, Vercel, dan TiDB Cloud dienkripsi sehingga) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 580.13 Td (tidak bisa disadap di jaringan Wi-Fi. Kunci rahasia \(DB_PASSWORD, AUTH_SECRET\)) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 572.07 Td (tidak ditulis di kode Git. Upload foto kemasan membatasi format & ukuran dan menolak) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 564.01 Td (file berbahaya seperti SVG/HTML/JS.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 511.81 88.00 38.44 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 541.69 Td (4. Kerentanan:) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 533.63 Td (SQL Injection) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 511.81 170.00 38.44 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 541.69 Td (Х 100% Parameterized Query \(?\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 533.63 Td (melalui driver mysql2) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 525.57 Td (Х Transaksi atomik FOR UPDATE) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 517.51 Td (Х Validasi tipe angka & FK id_kategori) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 296.00 511.81 261.28 38.44 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 541.69 Td (Input pengguna tidak pernah ditempel langsung ke dalam teks perintah SQL, melainkan) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 533.63 Td (dikirim terpisah sebagai parameter \(?\). Akibatnya, kode SQL berbahaya seperti ' OR) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 525.57 Td (1=1 -- selalu diperlakukan sebagai teks biasa, bukan perintah database.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 473.37 88.00 38.44 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 503.25 Td (5. Kerentanan:) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 495.19 Td (XSS & CSV Injection) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 473.37 170.00 38.44 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 503.25 Td (Х React auto-escaping \(JSX\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 495.19 Td (Х escapeHtml\(\) pada cetak struk/label) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 487.13 Td (Х sanitizeSvgMarkup\(\) pada cetak SVG) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 479.07 Td (Х csvCell\(\) pada ekspor CSV) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 296.00 473.37 261.28 38.44 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 503.25 Td (Mencegah skrip jahat \(JavaScript\) ikut berjalan saat menampilkan nama barang,) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 495.19 Td (mencetak struk, atau merender label SVG. Saat diekspor ke Excel/CSV, teks yang) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 487.13 Td (diawali karakter rumus \(=, +, -, @\) otomatis dinetralkan agar tidak menjalankan) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 479.07 Td (perintah berbahaya di komputer admin.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 434.93 88.00 38.44 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 464.81 Td (6. Kerentanan:) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 456.75 Td (CSRF) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 434.93 170.00 38.44 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 464.81 Td (Х Token dikirim via HTTP Header) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 456.75 Td (Authorization: Bearer <token>) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 448.69 Td (\(BUKAN cookie sesi otomatis\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 440.63 Td (Х CORS allowlist domain terdaftar) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 296.00 434.93 261.28 38.44 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 464.81 Td (Serangan CSRF biasanya menumpang cookie yang otomatis dikirim browser saat) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 456.75 Td (membuka situs jebakan. Karena aplikasi kita memakai Bearer token di header \(bukan) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 448.69 Td (cookie\), situs luar tidak bisa memalsukan request atas nama pengguna. Ditambah CORS) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 440.63 Td (allowlist memblokir permintaan lintas domain asing.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 380.37 88.00 54.56 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 426.37 Td (7. Kerentanan:) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 418.31 Td (Salah Konfigurasi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 380.37 170.00 54.56 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 426.37 Td (Х app.disable\("x-powered-by"\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 418.31 Td (Х Header nosniff, SAMEORIGIN, HSTS,) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 410.25 Td (Referrer-Policy, Permissions-Policy) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 402.19 Td (Х trust proxy ketat \(1 di Vercel\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 394.13 Td (Х AUTH_SECRET wajib dari env produksi) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 386.07 Td (Х sendServerError\(\) + JSON error handler) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 296.00 380.37 261.28 54.56 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 426.37 Td (Identitas versi server \(Express\) disembunyikan. Browser dilarang menebak tipe file) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 418.31 Td (sembarangan \(nosniff\) atau menempel web di iframe situs lain \(SAMEORIGIN /) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 410.25 Td (anti-clickjacking\). Bila terjadi error, server hanya mengirim pesan ramah tanpa) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 402.19 Td (membocorkan host DB, nama tabel, constraint FK, atau stack trace HTML.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 333.87 88.00 46.50 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 371.81 Td (8. Pengaturan) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 42.20 363.75 Td (Operasional) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 333.87 170.00 46.50 re B Q
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 371.81 Td (Х Pemisahan lokal \(Laragon\) vs produksi) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 363.75 Td (Х Endpoint liveness GET /api/health) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 355.69 Td (Х Tabel audit log_aktivitas) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 347.63 Td (Х Backup /api/backup \(khusus Admin\)) Tj ET
+BT /F2 6.20 Tf 0.120 0.160 0.220 rg 130.20 339.57 Td (Х Instant Rollback Vercel & .gitignore) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 296.00 333.87 261.28 46.50 re B Q
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 371.81 Td (Uji coba mutasi data tidak pernah menyentuh database toko asli. Setiap kejadian) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 363.75 Td (penting \(login gagal/sukses, hapus, void\) dicatat di log_aktivitas. Jika server) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 355.69 Td (bermasalah setelah update, tim dapat memantau /api/health, memulihkan backup) Tj ET
+BT /F1 6.20 Tf 0.120 0.160 0.220 rg 300.20 347.63 Td (mingguan, atau rollback ke versi stabil \(558b01d\) dalam hitungan detik.) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 270.67 519.28 57.20 re B Q
+q 0.086 0.396 0.204 rg 38.00 270.67 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 316.27 Td (Catatan Penting Keamanan Tambahan \(Jujur & Transparan\)) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 304.77 Td (Meskipun 8 area utama di atas sudah terpasang aktif, audit terbaru mencatat 3 hal untuk ditingkatkan: \(1\) pembaruan paket mysql2 <=) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 293.87 Td (3.24.6 \(npm audit fix\); \(2\) menghapus pelacakan 2 file sertifikat self-signed LAN lokal di Git \(server/certs/*\); dan \(3\) membungkus 2) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 282.97 Td (render SVG langsung di JSX dengan sanitizeSvgMarkup\(\) sebagai lapisan pertahanan ekstra \(defense-in-depth\).) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 5 dari 10) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 14212 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (3.2 Daftar Periksa Keamanan Lengkap dengan Bukti \(12 Butir\)) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 779.44 Td (Setiap butir di bawah diperiksa langsung terhadap kode sumber \(server/index.js, src/\), riwayat Git, hasil regresi otomatis 18 TC, npm audit, dan) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 769.01 Td (response header produksi live. Penjelasan lengkap mengenai skor akhir dan 2 butir berstatus Belum disajikan terpisah agar mudah dibaca pada) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 758.58 Td (Halaman 7.) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 733.04 72.00 16.56 re B Q
+BT /F2 7.00 Tf 1.000 1.000 1.000 rg 42.20 739.64 Td (Area) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 110.00 733.04 170.00 16.56 re B Q
+BT /F2 7.00 Tf 1.000 1.000 1.000 rg 114.20 739.64 Td (Butir Pemeriksaan Keamanan) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 280.00 733.04 58.00 16.56 re B Q
+BT /F2 7.00 Tf 1.000 1.000 1.000 rg 284.20 739.64 Td (Status) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 338.00 733.04 219.28 16.56 re B Q
+BT /F2 7.00 Tf 1.000 1.000 1.000 rg 342.20 739.64 Td (Bukti Konkret Hasil Verifikasi \(Commit 558b01d\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 707.89 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 723.30 Td (Identitas &) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 714.52 Td (Akses) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 110.00 707.89 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 723.30 Td (Kata sandi di-hash kuat; tidak ada password) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 714.52 Td (plaintext di kode/dokumen.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 707.89 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 714.96 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 718.06 Td (Lulus) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 338.00 707.89 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 723.30 Td (scrypt \(salt acak + timingSafeEqual\) di server/index.js;) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 714.52 Td (README.md & PDF bebas sandi.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 682.74 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 698.15 Td (Identitas &) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 689.38 Td (Akses) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 110.00 682.74 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 698.15 Td (Autentikasi token & pencabutan sesi saat logout.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 682.74 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 689.81 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 692.91 Td (Lulus) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 338.00 682.74 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 698.15 Td (HMAC-SHA256 + AUTH_SECRET wajib dari env \(tanpa fallback) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 689.38 Td (prod\); revokedTokenHashes saat logout.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 657.59 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 673.00 Td (Identitas &) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 664.22 Td (Akses) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 110.00 657.59 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 673.00 Td (Otorisasi RBAC per peran & isolasi portal login) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 664.22 Td (\(NFR-03\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 657.59 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 664.66 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 667.76 Td (Lulus) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 338.00 657.59 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 673.00 Td (TC-04 \(403 salah tab\), TC-05 \(401 anonim\), TC-06 \(403 /laporan &) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 664.22 Td (harga_beli=null\), Dashboard Staf bersih.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 632.44 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 647.85 Td (Identitas &) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 639.07 Td (Akses) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 110.00 632.44 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 647.85 Td (Batas percobaan login & pairing \(anti) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 639.07 Td (brute-force\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 632.44 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 639.51 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 642.62 Td (Lulus) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 338.00 632.44 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 647.85 Td (TC-03 \(remainingAttempts=4\); login 5x/5m -> kunci 3m; identify) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 639.07 Td (30/m, bridge 40/m -> HTTP 429.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 607.29 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 622.70 Td (Perlindungan) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 613.92 Td (Data) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 110.00 607.29 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 622.70 Td (HTTPS/TLS aktif di produksi & koneksi database) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 613.92 Td (terenkripsi.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 607.29 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 614.37 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 617.46 Td (Lulus) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 338.00 607.29 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 622.70 Td (Vercel HTTPS + HSTS max-age=31536000; TiDB Cloud SSL TLSv1.2) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 613.92 Td (\(DB_SSL=true, port 4000\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 582.14 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 597.55 Td (Perlindungan) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 588.77 Td (Data) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 110.00 582.14 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 597.55 Td (.env & berkas kunci tidak tersimpan di repositori) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 588.77 Td (Git.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 582.14 58.00 25.15 re B Q
+q 0.851 0.467 0.024 rg 295.89 589.21 26.22 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 300.39 592.31 Td (Belum) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 338.00 582.14 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 597.55 Td (.env aman \(diabaikan .gitignore\), NAMUN git ls-files menemukan) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 588.77 Td (server/certs/lan-cert.pem & lan-key.pem \(self-signed LAN\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 556.99 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 572.40 Td (Keamanan) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 563.63 Td (Aplikasi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 110.00 556.99 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 572.40 Td (Pencegahan SQL Injection \(parameterized) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 563.63 Td (queries\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 556.99 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 564.06 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 567.16 Td (Lulus) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 338.00 556.99 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 572.40 Td (Audit server/index.js: seluruh query memakai placeholder \(?\);) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 563.63 Td (transaksi stok FOR UPDATE.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 531.84 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 547.25 Td (Keamanan) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 538.47 Td (Aplikasi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 110.00 531.84 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 547.25 Td (Pencegahan XSS cetak/SVG & CSV Formula) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 538.47 Td (Injection.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 531.84 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 538.91 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 542.01 Td (Lulus) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 338.00 531.84 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 547.25 Td (escapeHtml\(\), sanitizeSvgMarkup\(\) di cetak & csvCell\(\) di ekspor) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 538.47 Td (CSV; MIME foto <=500 KB \(tolak SVG/HTML\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 506.69 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 522.10 Td (Keamanan) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 513.33 Td (Aplikasi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 110.00 506.69 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 522.10 Td (Proteksi lintas-origin \(CORS\) & anti CSRF header.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 506.69 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 513.76 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 516.87 Td (Lulus) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 338.00 506.69 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 522.10 Td (CORS allowlist \(evil.example.com -> ACAO: null\); autentikasi) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 513.33 Td (Bearer header \(bukan cookie rentan CSRF\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 481.54 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 496.95 Td (Keamanan) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 488.18 Td (Aplikasi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 110.00 481.54 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 496.95 Td (Error handling aman tanpa bocor skema/stack) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 488.18 Td (trace.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 481.54 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 488.62 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 491.72 Td (Lulus) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 338.00 481.54 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 496.95 Td (TC-11 KAT-999 -> HTTP 400; 34 titik catch disanitasi) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 488.18 Td (sendServerError\(\); JSON rusak -> HTTP 400 JSON.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 456.39 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 471.80 Td (Dependensi) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 463.03 Td (\(Supply Chain\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 110.00 456.39 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 471.80 Td (Tidak ada kerentanan dependensi produksi) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 463.03 Td (High/Critical.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 456.39 58.00 25.15 re B Q
+q 0.851 0.467 0.024 rg 295.89 463.47 26.22 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 300.39 466.57 Td (Belum) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 338.00 456.39 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 471.80 Td (npm audit --omit=dev mendeteksi 1 High: mysql2 <=3.24.6) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 463.03 Td (\(GHSA-f763-mv98-7rv9; fix tersedia\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 431.24 72.00 25.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 446.65 Td (Operasional) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 110.00 431.24 170.00 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 446.65 Td (Header keamanan aktif, X-Powered-By mati &) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 114.20 437.88 Td (backup tersedia.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 431.24 58.00 25.15 re B Q
+q 0.082 0.502 0.239 rg 296.67 438.32 24.66 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 301.17 441.42 Td (Lulus) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 338.00 431.24 219.28 25.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 446.65 Td (Verifikasi live: nosniff, SAMEORIGIN, Referrer-Policy,) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 342.20 437.88 Td (Permissions-Policy, HSTS, xpb=null; /api/backup Admin.) Tj ET
+q 1.000 0.985 0.940 rg 0.960 0.840 0.560 RG 0.55 w 38.00 364.04 519.28 57.20 re B Q
+q 0.851 0.467 0.024 rg 38.00 364.04 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.851 0.467 0.024 rg 48.00 409.64 Td (Keputusan Kesiapan Rilis \(Berdasarkan Aturan BAB 13\)) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 398.14 Td (STATUS: RILIS BERSYARAT \(LAYAK OPERASIONAL DENGAN 2 TINDAK LANJUT RINGAN NON-BLOCKER\).) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 387.24 Td (10 dari 12 butir keamanan berstatus LULUS dengan bukti nyata \(0 celah kritis pada kode aplikasi sendiri\). Rincian lengkap arti tiap angka,) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 376.34 Td (alasan belum Rilis Penuh, dan langkah penutupan dijelaskan dengan poin sederhana di Halaman 7.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 6 dari 10) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 7927 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (3.3 Bukti Header HTTP Keamanan Produksi Live \(23 Desember 2026\)) Tj ET
+BT /F2 7.30 Tf 0.086 0.396 0.204 rg 38.00 779.89 Td (Response Headers GET https://toko-sembako-one.vercel.app/api/health \(HTTP 200\)) Tj ET
+q 0.067 0.165 0.114 rg 0.133 0.340 0.220 RG 0.60 w 38.00 703.07 519.28 73.82 re B Q
+BT /F3 6.40 Tf 0.910 0.970 0.930 rg 47.00 765.26 Td (X-Content-Type-Options   : nosniff) Tj ET
+BT /F3 6.40 Tf 0.910 0.970 0.930 rg 47.00 756.43 Td (X-Frame-Options          : SAMEORIGIN) Tj ET
+BT /F3 6.40 Tf 0.910 0.970 0.930 rg 47.00 747.59 Td (Referrer-Policy          : strict-origin-when-cross-origin) Tj ET
+BT /F3 6.40 Tf 0.910 0.970 0.930 rg 47.00 738.76 Td (Permissions-Policy       : camera=\(self\), microphone=\(\), geolocation=\(\)) Tj ET
+BT /F3 6.40 Tf 0.910 0.970 0.930 rg 47.00 729.93 Td (Strict-Transport-Security: max-age=31536000; includeSubDomains) Tj ET
+BT /F3 6.40 Tf 0.910 0.970 0.930 rg 47.00 721.10 Td (X-Powered-By             : \(dihapus / null\)) Tj ET
+BT /F3 6.40 Tf 0.910 0.970 0.930 rg 47.00 712.27 Td (CORS evil.example.com    : Access-Control-Allow-Origin = null \(DIBLOKIR\)) Tj ET
+q 0.086 0.396 0.204 rg 38.00 678.07 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 679.87 Td (3.4 Ringkasan Skor Daftar Periksa Keamanan & Penjelasan Sederhana) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 38.00 633.07 123.82 42.00 re B Q
+q 0.082 0.502 0.239 rg 38.00 671.87 123.82 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 44.00 661.27 Td (BUTIR LULUS) Tj ET
+BT /F2 10.40 Tf 0.082 0.502 0.239 rg 44.00 647.57 Td (10 / 12) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 44.00 637.87 Td (83,3% bukti lengkap) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 169.82 633.07 123.82 42.00 re B Q
+q 0.851 0.467 0.024 rg 169.82 671.87 123.82 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 175.82 661.27 Td (BUTIR BELUM) Tj ET
+BT /F2 10.40 Tf 0.851 0.467 0.024 rg 175.82 647.57 Td (2 / 12) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 175.82 637.87 Td (LAN cert & mysql2 dep.) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 301.64 633.07 123.82 42.00 re B Q
+q 0.082 0.502 0.239 rg 301.64 671.87 123.82 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 307.64 661.27 Td (CELAH APLIKASI) Tj ET
+BT /F2 10.40 Tf 0.082 0.502 0.239 rg 307.64 647.57 Td (0 Crit/High) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 307.64 637.87 Td (DEF-SQA-01 & Raw 500 tutup) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 433.46 633.07 123.82 42.00 re B Q
+q 0.086 0.396 0.204 rg 433.46 671.87 123.82 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 439.46 661.27 Td (KEPUTUSAN RILIS) Tj ET
+BT /F2 10.40 Tf 0.086 0.396 0.204 rg 439.46 647.57 Td (Bersyarat) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 439.46 637.87 Td (Layak + jadwal perbaikan) Tj ET
+q 0.945 0.992 0.960 rg 0.720 0.920 0.780 RG 0.65 w 38.00 534.47 519.28 85.60 re B Q
+q 0.082 0.502 0.239 rg 38.00 534.47 4.00 85.60 re f Q
+BT /F2 8.60 Tf 0.082 0.502 0.239 rg 51.00 604.07 Td (1. Butir Lulus  -  10 / 12 \(83,3%\)) Tj ET
+BT /F2 8.15 Tf 0.082 0.502 0.239 rg 51.00 590.07 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 590.07 Td (Cara hitung: 10 dibagi 12 dikali 100% = 83,3% \(dari Tabel 3.2 halaman 6\).) Tj ET
+BT /F2 8.15 Tf 0.082 0.502 0.239 rg 51.00 575.17 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 575.17 Td (Artinya: 10 kontrol keamanan utama sudah berjalan dan terbukti lewat kode & tes nyata.) Tj ET
+BT /F2 8.15 Tf 0.082 0.502 0.239 rg 51.00 560.27 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 560.27 Td (Cakupan yang lulus: hash scrypt, token HMAC & logout, RBAC NFR-03, rate limit, HTTPS/SSL TLSv1.2, anti-SQLi, anti-XSS/CSV,) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 548.87 Td (anti-CSRF \(Bearer\), error aman, serta header HTTP & backup.) Tj ET
+q 1.000 0.985 0.940 rg 0.950 0.820 0.520 RG 0.65 w 38.00 413.57 519.28 111.90 re B Q
+q 0.851 0.467 0.024 rg 38.00 413.57 4.00 111.90 re f Q
+BT /F2 8.60 Tf 0.851 0.467 0.024 rg 51.00 509.47 Td (2. Butir Belum  -  2 / 12 \(16,7%\)) Tj ET
+BT /F2 8.15 Tf 0.851 0.467 0.024 rg 51.00 495.47 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 495.47 Td (SEC-GIT-01 \(file sertifikat LAN di Git\): server/certs/lan-cert.pem & lan-key.pem masih terlacak di Git. Ini hanya sertifikat) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 484.07 Td (self-signed untuk kamera HP Wi-Fi lokal - BUKAN kunci website produksi Vercel/TiDB.) Tj ET
+BT /F2 8.15 Tf 0.851 0.467 0.024 rg 51.00 469.17 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 469.17 Td (Cara memperbaiki SEC-GIT-01: jalankan git rm --cached server/certs/* lalu push ke GitHub.) Tj ET
+BT /F2 8.15 Tf 0.851 0.467 0.024 rg 51.00 454.27 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 454.27 Td (SEC-DEP-01 \(pustaka mysql2\): npm audit mendeteksi celah pada mysql2 <= 3.24.6 \(GHSA-f763-mv98-7rv9\). Celah ini hanya aktif jika) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 442.87 Td (mode SQL NO_BACKSLASH_ESCAPES dinyalakan \(bukan pengaturan default kami\).) Tj ET
+BT /F2 8.15 Tf 0.851 0.467 0.024 rg 51.00 427.97 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 427.97 Td (Cara memperbaiki SEC-DEP-01: jalankan npm audit fix lalu tes ulang 18 TC regresi.) Tj ET
+q 0.945 0.992 0.960 rg 0.720 0.920 0.780 RG 0.65 w 38.00 307.57 519.28 97.00 re B Q
+q 0.082 0.502 0.239 rg 38.00 307.57 4.00 97.00 re f Q
+BT /F2 8.60 Tf 0.082 0.502 0.239 rg 51.00 388.57 Td (3. Celah Aplikasi  -  0 Crit / High) Tj ET
+BT /F2 8.15 Tf 0.082 0.502 0.239 rg 51.00 374.57 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 374.57 Td (Artinya: pada kode yang kami tulis sendiri \(server/index.js & src/\), sudah TIDAK ada bug keamanan kritis atau tinggi yang terbuka.) Tj ET
+BT /F2 8.15 Tf 0.082 0.502 0.239 rg 51.00 359.67 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 359.67 Td (Seluruh masalah kode sebelumnya \(DEF-SQA-01 / KAT-999, 34 kebocoran error 500 & JSON, XSS cetak, serta RBAC Staf\) sudah) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 348.27 Td (ditutup di commit 558b01d.) Tj ET
+BT /F2 8.15 Tf 0.082 0.502 0.239 rg 51.00 333.37 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 333.37 Td (Bedanya dengan temuan mysql2: mysql2 adalah paket buatan pihak ketiga \(di-install lewat npm\), bukan kesalahan logika kode aplikasi) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 321.97 Td (kami.) Tj ET
+q 0.941 0.984 0.957 rg 0.680 0.860 0.750 RG 0.65 w 38.00 201.57 519.28 97.00 re B Q
+q 0.078 0.325 0.176 rg 38.00 201.57 4.00 97.00 re f Q
+BT /F2 8.60 Tf 0.078 0.325 0.176 rg 51.00 282.57 Td (4. Keputusan Rilis  -  Bersyarat \(Layak dengan Jadwal Perbaikan\)) Tj ET
+BT /F2 8.15 Tf 0.078 0.325 0.176 rg 51.00 268.57 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 268.57 Td (Kenapa tidak Ditolak? Karena 0 celah kritis di kode aplikasi dan seluruh 18/18 pengujian otomatis lulus \(100%\).) Tj ET
+BT /F2 8.15 Tf 0.078 0.325 0.176 rg 51.00 253.67 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 253.67 Td (Kenapa belum Rilis Penuh? Karena masih ada 2 butir checklist terbuka \(SEC-GIT-01 & SEC-DEP-01\) ditambah kata sandi bawaan Admin) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 242.27 Td (mulyono wajib diganti.) Tj ET
+BT /F2 8.15 Tf 0.078 0.325 0.176 rg 51.00 227.37 Td (Х) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 227.37 Td (Syarat naik menjadi Rilis Penuh: tutup SEC-GIT-01, jalankan npm audit fix \(SEC-DEP-01\), dan ganti kata sandi Admin melalui menu) Tj ET
+BT /F1 7.65 Tf 0.130 0.170 0.220 rg 60.00 215.97 Td (Profil.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 7 dari 10) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 21415 >>
+stream
+q 0.078 0.325 0.176 rg 38.00 757.89 519.28 46.00 re f Q
+q 0.133 0.545 0.286 rg 38.00 755.39 519.28 2.50 re f Q
+BT /F2 7.20 Tf 0.730 0.960 0.810 rg 49.00 790.39 Td (BAB 4) Tj ET
+BT /F2 12.20 Tf 1.000 1.000 1.000 rg 49.00 774.89 Td (PENUTUPAN TEMUAN PRIORITAS & BUKTI UJI ULANG) Tj ET
+BT /F1 7.35 Tf 0.850 0.960 0.890 rg 49.00 763.39 Td (Riwayat commit perbaikan nyata \(ae1aeca -> 558b01d\), hasil retest 18/18 PASS, & backlog audit baru) Tj ET
+q 0.086 0.396 0.204 rg 38.00 732.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 734.69 Td (4.1 Rekapitulasi Penutupan 12 Temuan Prioritas P0/P1 \(100% Closed\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 716.47 58.00 13.42 re B Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 42.20 721.62 Td (ID) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 96.00 716.47 28.00 13.42 re B Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 100.20 721.62 Td (Prio) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 124.00 716.47 150.00 13.42 re B Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 128.20 721.62 Td (Temuan Prioritas) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 274.00 716.47 175.00 13.42 re B Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 278.20 721.62 Td (Tindakan Penutupan) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 449.00 716.47 62.00 13.42 re B Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 453.20 721.62 Td (Commit / Bukti) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 511.00 716.47 46.28 13.42 re B Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 515.20 721.62 Td (Status) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 695.38 58.00 21.09 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 708.51 Td (BUG-001/002) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 695.38 28.00 21.09 re B Q
+q 0.863 0.149 0.149 rg 98.00 700.42 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 703.52 Td (P0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 124.00 695.38 150.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 708.51 Td (Build Vercel exit 126 & API gagal jalan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 274.00 695.38 175.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 708.51 Td (Hapus node_modules Git, api/index.js, vercel.json & SSL) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 700.51 Td (1.2.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 449.00 695.38 62.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 708.51 Td (ae1aeca, d884641) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 511.00 695.38 46.28 21.09 re B Q
+q 0.082 0.502 0.239 rg 520.16 700.42 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 703.52 Td (Closed) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 681.38 58.00 14.00 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 687.42 Td (BUG-005) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 96.00 681.38 28.00 14.00 re B Q
+q 0.863 0.149 0.149 rg 98.00 682.88 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 685.98 Td (P0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 124.00 681.38 150.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 687.42 Td (FK TiDB gagal \(collation mismatch\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 274.00 681.38 175.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 687.42 Td (Seragamkan utf8mb4_unicode_ci di DDL & SQL.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 449.00 681.38 62.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 687.42 Td (ae426a9) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 511.00 681.38 46.28 14.00 re B Q
+q 0.082 0.502 0.239 rg 520.16 682.88 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 685.98 Td (Closed) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 660.29 58.00 21.09 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 673.42 Td (BUG-007) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 660.29 28.00 21.09 re B Q
+q 0.863 0.149 0.149 rg 98.00 665.34 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 668.43 Td (P0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 124.00 660.29 150.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 673.42 Td (Layar putih setelah login \(Rules of Hooks\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 274.00 660.29 175.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 673.42 Td (Pindahkan useMemo ke atas early return +) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 665.42 Td (ErrorBoundary.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 449.00 660.29 62.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 673.42 Td (0e51d07) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 511.00 660.29 46.28 21.09 re B Q
+q 0.082 0.502 0.239 rg 520.16 665.34 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 668.43 Td (Closed) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 646.29 58.00 14.00 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 652.33 Td (BUG-008) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 96.00 646.29 28.00 14.00 re B Q
+q 0.863 0.149 0.149 rg 98.00 647.79 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 650.89 Td (P0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 124.00 646.29 150.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 652.33 Td (Loading login -> dashboard lama / stuck) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 274.00 646.29 175.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 652.33 Td (/api/bootstrap 1-request, region sin1, timeout+retry.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 449.00 646.29 62.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 652.33 Td (b6289af) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 511.00 646.29 46.28 14.00 re B Q
+q 0.082 0.502 0.239 rg 520.16 647.79 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 650.89 Td (Closed) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 632.29 58.00 14.00 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 638.33 Td (SRS-001) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 632.29 28.00 14.00 re B Q
+q 0.863 0.149 0.149 rg 98.00 633.79 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 636.89 Td (P0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 124.00 632.29 150.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 638.33 Td (harga_beli & omzet terbuka bagi Staf \(NFR-03\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 274.00 632.29 175.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 638.33 Td (Sanitasi RBAC API, Dashboard, /barcode-identify & UI.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 449.00 632.29 62.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 638.33 Td (f659db2, 871a8e9) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 511.00 632.29 46.28 14.00 re B Q
+q 0.082 0.502 0.239 rg 520.16 633.79 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 636.89 Td (Closed) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 618.29 58.00 14.00 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 624.33 Td (SEC-001/002) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 96.00 618.29 28.00 14.00 re B Q
+q 0.863 0.149 0.149 rg 98.00 619.79 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 622.89 Td (P0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 124.00 618.29 150.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 624.33 Td (Risiko XSS cetak/SVG & CSV injection) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 274.00 618.29 175.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 624.33 Td (escapeHtml\(\), sanitizeSvgMarkup\(\), & csvCell\(\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 449.00 618.29 62.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 624.33 Td (f659db2) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 511.00 618.29 46.28 14.00 re B Q
+q 0.082 0.502 0.239 rg 520.16 619.79 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 622.89 Td (Closed) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 597.20 58.00 21.09 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 610.33 Td (SEC-P1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 597.20 28.00 21.09 re B Q
+q 0.863 0.149 0.149 rg 98.00 602.25 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 605.35 Td (P0) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 124.00 597.20 150.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 610.33 Td (Void/notif tanpa Admin, fallback secret & CORS) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 274.00 597.20 175.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 610.33 Td (requireAdmin, wajib AUTH_SECRET prod & CORS) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 602.33 Td (allowlist.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 449.00 597.20 62.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 610.33 Td (871a8e9) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 511.00 597.20 46.28 21.09 re B Q
+q 0.082 0.502 0.239 rg 520.16 602.25 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 605.35 Td (Closed) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 583.20 58.00 14.00 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 589.24 Td (SEC-DEEP) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 96.00 583.20 28.00 14.00 re B Q
+q 0.863 0.149 0.149 rg 98.00 584.70 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 587.80 Td (P0) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 124.00 583.20 150.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 589.24 Td (?token= luas, spoof XFF & pairing tanpa limit) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 274.00 583.20 175.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 589.24 Td (?token= khusus /stream, trust proxy\(1\), rate limit 429.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 449.00 583.20 62.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 589.24 Td (871a8e9) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 511.00 583.20 46.28 14.00 re B Q
+q 0.082 0.502 0.239 rg 520.16 584.70 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 587.80 Td (Closed) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 569.20 58.00 14.00 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 575.24 Td (BUG-003/004) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 569.20 28.00 14.00 re B Q
+q 0.851 0.467 0.024 rg 98.00 570.70 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 573.80 Td (P1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 124.00 569.20 150.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 575.24 Td (Nilai barang negatif & supplier null error) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 274.00 569.20 175.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 575.24 Td (Tolak angka <0 \(400\) & default "" telepon/kota.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 449.00 569.20 62.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 575.24 Td (f659db2) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 511.00 569.20 46.28 14.00 re B Q
+q 0.082 0.502 0.239 rg 520.16 570.70 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 573.80 Td (Closed) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 548.11 58.00 21.09 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 561.24 Td (DEF-SQA-01) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 96.00 548.11 28.00 21.09 re B Q
+q 0.851 0.467 0.024 rg 98.00 553.15 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 556.25 Td (P1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 124.00 548.11 150.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 561.24 Td (KAT-999 -> HTTP 500 bocor fk_barang_kategori) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 274.00 548.11 175.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 561.24 Td (Validasi id_kategori sebelum INSERT/UPDATE +) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 553.24 Td (cleanKatId.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 449.00 548.11 62.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 561.24 Td (871a8e9, 558b01d) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 511.00 548.11 46.28 21.09 re B Q
+q 0.082 0.502 0.239 rg 520.16 553.15 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 556.25 Td (Closed) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 527.02 58.00 21.09 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 540.15 Td (SEC-ERR) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 527.02 28.00 21.09 re B Q
+q 0.851 0.467 0.024 rg 98.00 532.07 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 535.16 Td (P1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 124.00 527.02 150.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 540.15 Td (32 titik res.status\(500\) bocor err.message & DB) Tj ET
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 532.15 Td (host) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 274.00 527.02 175.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 540.15 Td (Helper sendServerError\(\) + global JSON error handler.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 449.00 527.02 62.00 21.09 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 540.15 Td (558b01d) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 511.00 527.02 46.28 21.09 re B Q
+q 0.082 0.502 0.239 rg 520.16 532.07 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 535.16 Td (Closed) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 513.02 58.00 14.00 re B Q
+BT /F2 6.15 Tf 0.120 0.160 0.220 rg 42.20 519.06 Td (OPS/P2/P3) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 96.00 513.02 28.00 14.00 re B Q
+q 0.851 0.467 0.024 rg 98.00 514.52 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 106.35 517.62 Td (P1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 124.00 513.02 150.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 128.20 519.06 Td (Stale stock, sandi 4, logout, rollback & MIME) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 274.00 513.02 175.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 278.20 519.06 Td (expected_stok, min 8, revokeToken, safeRollback, MIME.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 449.00 513.02 62.00 14.00 re B Q
+BT /F1 6.15 Tf 0.120 0.160 0.220 rg 453.20 519.06 Td (871a8e9) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 511.00 513.02 46.28 14.00 re B Q
+q 0.082 0.502 0.239 rg 520.16 514.52 27.97 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 524.66 517.62 Td (Closed) Tj ET
+q 0.086 0.396 0.204 rg 38.00 493.02 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 494.82 Td (4.2 Bukti Hasil Uji Ulang Otomatis & Smoke-Check Produksi Live) Tj ET
+BT /F2 7.30 Tf 0.086 0.396 0.204 rg 38.00 483.02 Td (Ringkasan Regresi Lokal \(sqa-tools/run_sqa_suite.mjs\) & Smoke-Check Vercel \(558b01d\)) Tj ET
+q 0.067 0.165 0.114 rg 0.133 0.340 0.220 RG 0.60 w 38.00 385.22 519.28 94.80 re B Q
+BT /F3 6.00 Tf 0.530 0.940 0.670 rg 47.00 468.74 Td (# 1. Regresi Lokal \(22 Des 2026, MySQL 8.4.3 Laragon, http://127.0.0.1:3001\)) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 460.46 Td (SUMMARY    : 18/18 PASS \(100.00%\) | 0 FAIL | Assertions: 49/49) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 452.18 Td (LATENCY    : Avg 12 ms | Max 66 ms \(Target NFR-01 <= 2000 ms\)) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 443.90 Td (TC-11      : [PASS] POST /api/barang KAT-999 -> HTTP 400 \("Kategori yang dipilih tidak ditemukan."\)) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 435.62 Td (CLEANUP    : DELETE SQA-BRG-001?force=1 \(200\) | SUP-001 \(200\) | STF-2212 \(200\)) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 427.34 Td () Tj ET
+BT /F3 6.00 Tf 0.530 0.940 0.670 rg 47.00 419.06 Td (# 2. Verifikasi Produksi Live \(https://toko-sembako-one.vercel.app - read-only\)) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 410.78 Td (GET /api/health                 -> HTTP 200 | database: connected | latencyMs: 4-8 ms) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 402.50 Td (POST /api/auth/login \({broken\)  -> HTTP 400 | {"success":false,"message":"Format data JSON tidak valid."}) Tj ET
+BT /F3 6.00 Tf 0.910 0.970 0.930 rg 47.00 394.22 Td (GET /api/barang \(tanpa token\)   -> HTTP 401 | CORS evil.example.com -> null \(DIBLOKIR\)) Tj ET
+q 0.086 0.396 0.204 rg 38.00 364.22 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 366.02 Td (4.3 Backlog Tindak Lanjut Baru Hasil Audit BAB 13 \(Transparan\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 346.53 64.00 14.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 352.17 Td (ID) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 102.00 346.53 32.00 14.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 106.20 352.17 Td (Prio) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 134.00 346.53 206.00 14.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 138.20 352.17 Td (Temuan / Item Tindak Lanjut) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 340.00 346.53 158.00 14.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 344.20 352.17 Td (Rencana Perbaikan & Target) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 498.00 346.53 59.28 14.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 502.20 352.17 Td (Status) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 323.90 64.00 22.63 re B Q
+BT /F2 6.55 Tf 0.120 0.160 0.220 rg 42.20 337.97 Td (SEC-DEP-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 102.00 323.90 32.00 22.63 re B Q
+q 0.851 0.467 0.024 rg 106.00 329.72 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 114.35 332.82 Td (P1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 134.00 323.90 206.00 22.63 re B Q
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 138.20 337.97 Td (npm audit: mysql2 <=3.24.6 \(GHSA-f763-mv98-7rv9\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 340.00 323.90 158.00 22.63 re B Q
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 344.20 337.97 Td (Jalankan npm audit fix + uji ulang 18 TC \(target:) Tj ET
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 344.20 329.45 Td (1 minggu\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 498.00 323.90 59.28 22.63 re B Q
+q 0.863 0.149 0.149 rg 515.64 329.72 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 520.68 332.82 Td (Open) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 301.27 64.00 22.63 re B Q
+BT /F2 6.55 Tf 0.120 0.160 0.220 rg 42.20 315.34 Td (SEC-GIT-01) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 102.00 301.27 32.00 22.63 re B Q
+q 0.851 0.467 0.024 rg 106.00 307.09 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 114.35 310.19 Td (P1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 134.00 301.27 206.00 22.63 re B Q
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 138.20 315.34 Td (server/certs/lan-cert.pem & lan-key.pem masih terlacak di Git.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 340.00 301.27 158.00 22.63 re B Q
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 344.20 315.34 Td (git rm --cached server/certs/* + buat ulang) Tj ET
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 344.20 306.82 Td (cert lokal \(1 minggu\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 498.00 301.27 59.28 22.63 re B Q
+q 0.863 0.149 0.149 rg 515.64 307.09 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 520.68 310.19 Td (Open) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 278.64 64.00 22.63 re B Q
+BT /F2 6.55 Tf 0.120 0.160 0.220 rg 42.20 292.71 Td (SEC-OPS-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 102.00 278.64 32.00 22.63 re B Q
+q 0.851 0.467 0.024 rg 106.00 284.46 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 114.35 287.56 Td (P1) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 134.00 278.64 206.00 22.63 re B Q
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 138.20 292.71 Td (Rotasi sandi bawaan Admin mulyono & sanitizeSvgMarkup\(\) di 2) Tj ET
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 138.20 284.19 Td (JSX.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 340.00 278.64 158.00 22.63 re B Q
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 344.20 292.71 Td (Ganti sandi via menu Profil saat Go-Live &) Tj ET
+BT /F1 6.55 Tf 0.120 0.160 0.220 rg 344.20 284.19 Td (bungkus SVG JSX \(1 mgg\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 498.00 278.64 59.28 22.63 re B Q
+q 0.863 0.149 0.149 rg 515.64 284.46 24.00 11.00 re f Q
+BT /F2 6.00 Tf 1.000 1.000 1.000 rg 520.68 287.56 Td (Open) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 8 dari 10) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 14395 >>
+stream
+q 0.078 0.325 0.176 rg 38.00 757.89 519.28 46.00 re f Q
+q 0.133 0.545 0.286 rg 38.00 755.39 519.28 2.50 re f Q
+BT /F2 7.20 Tf 0.730 0.960 0.810 rg 49.00 790.39 Td (BAB 5) Tj ET
+BT /F2 12.20 Tf 1.000 1.000 1.000 rg 49.00 774.89 Td (RENCANA PEMELIHARAAN SISTEM) Tj ET
+BT /F1 7.35 Tf 0.850 0.960 0.890 rg 49.00 763.39 Td (Empat jenis pemeliharaan \(Korektif, Adaptif, Perfektif, Preventif\), jadwal berkala, & penanggung jawab) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 689.69 519.28 57.20 re B Q
+q 0.086 0.396 0.204 rg 38.00 689.69 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 735.29 Td (Cakupan Dukungan Pasca-Serah Terima) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 723.79 Td (Rencana pemeliharaan ini dirancang untuk menjamin aplikasi WMS v1.0.3 tetap aman, stabil, cepat, dan mudah dikembangkan setelah) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 712.89 Td (diserahkan kepada Toko Agen Sembako H. Mulyono. Tim pengembang memberikan pendampingan & perbaikan bug selama 30 hari kalender sejak) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 701.99 Td (BAST ditandatangani \(tanpa biaya tambahan\).) Tj ET
+q 0.086 0.396 0.204 rg 38.00 668.69 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 670.49 Td (5.1 Matriks Pemeliharaan Empat Jenis \(Sesuai Panduan BAB 13\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 649.40 82.00 16.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 655.84 Td (Jenis Pemeliharaan) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 120.00 649.40 222.00 16.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 124.20 655.84 Td (Kegiatan Utama & Lingkup Teknis) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 342.00 649.40 72.00 16.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 346.20 655.84 Td (Jadwal) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 414.00 649.40 143.28 16.29 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 418.20 655.84 Td (Penanggung Jawab) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 598.33 82.00 51.08 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 639.86 Td (Korektif) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 631.09 Td (\(Corrective\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 120.00 598.33 222.00 51.08 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 639.86 Td (Menangani bug/galat dari laporan pengguna \(mutasi stok, scan) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 631.09 Td (kamera, gagal login, atau error 500\) beserta regresi 18 TC) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 622.31 Td (otomatis.) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 613.54 Td (Target tanggapan: Kritis <= 30 mnt \(MTTR <= 2 jam\), Tinggi <= 2) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 604.76 Td (jam \(MTTR <= 1 hari\), Normal <= 1 hari.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 342.00 598.33 72.00 51.08 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 639.86 Td (Sesuai laporan) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 631.09 Td (\(on-demand\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 414.00 598.33 143.28 51.08 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 639.86 Td (Muhammad Arif M.) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 631.09 Td (\(Backend / Release\)) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 622.31 Td (& Bayu Aji Y.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 556.03 82.00 42.30 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 588.79 Td (Adaptif) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 580.01 Td (\(Adaptive\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 120.00 556.03 222.00 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 588.79 Td (Memperbarui dependensi \(prioritas: npm audit fix mysql2\),) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 580.01 Td (menyesuaikan versi Node.js LTS, Express, Vite, & sertifikat) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 571.24 Td (TLS/kebijakan Vercel serta TiDB Cloud; uji ulang 18 TC sebelum) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 562.46 Td (merge.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 342.00 556.03 72.00 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 588.79 Td (Bulanan &) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 580.01 Td (saat ada CVE) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 414.00 556.03 143.28 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 588.79 Td (Muhammad Arif M.) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 580.01 Td (& Carlos Louis F.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 513.73 82.00 42.30 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 546.49 Td (Perfektif) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 537.71 Td (\(Perfective\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 120.00 513.73 222.00 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 546.49 Td (Menjalankan peta jalan v2.0: memecah server/index.js & App.jsx,) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 537.71 Td (code splitting React.lazy, migrasi rate-limit & revoke token ke) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 528.94 Td (Redis/DB persisten, ESLint/Prettier di CI, kuesioner SUS, serta) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 520.16 Td (fitur FEFO/laporan kerugian.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 342.00 513.73 72.00 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 546.49 Td (Per semester /) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 537.71 Td (siklus rilis) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 414.00 513.73 143.28 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 546.49 Td (Bayu Aji Y.) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 537.71 Td (\(Ketua Tim\) &) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 528.94 Td (Afrya Dhinar R.P.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 471.43 82.00 42.30 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 504.19 Td (Preventif) Tj ET
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 495.41 Td (\(Preventive\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 120.00 471.43 222.00 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 504.19 Td (Cadangan database \(/api/backup JSON / SQL dump offline\), uji) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 495.41 Td (pemulihan \(restore drill\), pantau /api/health, audit log_aktivitas,) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 486.64 Td (rotasi sandi/AUTH_SECRET, hapus pelacakan cert LAN di Git &) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 124.20 477.86 Td (audit statis.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 342.00 471.43 72.00 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 504.19 Td (Harian, mingguan) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 346.20 495.41 Td (& triwulanan) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 414.00 471.43 143.28 42.30 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 504.19 Td (H. Mulyono \(Admin\)) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 418.20 495.41 Td (& Afrya Dhinar R.P.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 449.43 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 451.23 Td (5.2 Jadwal Pemeliharaan Berkala & Indikator Keberhasilan) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 430.94 68.00 15.49 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 436.98 Td (Periode) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 106.00 430.94 62.00 15.49 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 110.20 436.98 Td (Kategori) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 168.00 430.94 222.00 15.49 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 172.20 436.98 Td (Aktivitas Operasional / Teknis) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 390.00 430.94 92.00 15.49 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 394.20 436.98 Td (Indikator Berhasil) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 482.00 430.94 75.28 15.49 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 486.20 436.98 Td (PIC) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 415.89 68.00 15.05 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 421.89 Td (Harian) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 106.00 415.89 62.00 15.05 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 110.20 421.89 Td (Preventif) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 168.00 415.89 222.00 15.05 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 421.89 Td (Cek liveness /api/health, pantau panel Stok Menipis & log login gagal.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 390.00 415.89 92.00 15.05 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 394.20 421.89 Td (HTTP 200; stok aman) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 482.00 415.89 75.28 15.05 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 486.20 421.89 Td (H. Mulyono) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 392.20 68.00 23.69 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 406.84 Td (Mingguan) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 106.00 392.20 62.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 110.20 406.84 Td (Preventif) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 168.00 392.20 222.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 406.84 Td (Ekspor cadangan data \(/api/backup atau CSV Laporan\) ke media) Tj ET
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 398.20 Td (offline aman.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 390.00 392.20 92.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 394.20 406.84 Td (Arsip backup tersimpan) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 482.00 392.20 75.28 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 486.20 406.84 Td (Admin / IT) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 368.51 68.00 23.69 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 383.15 Td (Bulanan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 106.00 368.51 62.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 110.20 383.15 Td (Adaptif) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 168.00 368.51 222.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 383.15 Td (Jalankan npm audit --omit=dev, cek kuota Vercel/TiDB &) Tj ET
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 374.51 Td (nonaktifkan akun staf keluar.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 390.00 368.51 92.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 394.20 383.15 Td (0 High/Crit. dep.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 482.00 368.51 75.28 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 486.20 383.15 Td (Arif & Carlos) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 344.82 68.00 23.69 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 359.46 Td (Triwulanan) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 106.00 344.82 62.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 110.20 359.46 Td (Preventif) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 168.00 344.82 222.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 359.46 Td (Rotasi kata sandi Admin utama via Profil & evaluasi pembaruan) Tj ET
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 350.82 Td (AUTH_SECRET di Vercel.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 390.00 344.82 92.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 394.20 359.46 Td (Sandi >=8 kar. baru) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 482.00 344.82 75.28 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 486.20 359.46 Td (H. Mulyono) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 321.13 68.00 23.69 re B Q
+BT /F2 6.65 Tf 0.120 0.160 0.220 rg 42.20 335.77 Td (Semesteran) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 106.00 321.13 62.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 110.20 335.77 Td (Perfektif /) Tj ET
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 110.20 327.13 Td (Preventif) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 168.00 321.13 222.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 335.77 Td (Uji pemulihan backup \(restore drill\), review arsitektur v2.0, audit) Tj ET
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 172.20 327.13 Td (statis & SUS.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 390.00 321.13 92.00 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 394.20 335.77 Td (Restore OK; SUS >=68) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 482.00 321.13 75.28 23.69 re B Q
+BT /F1 6.65 Tf 0.120 0.160 0.220 rg 486.20 335.77 Td (Tim UPB) Tj ET
+q 0.086 0.396 0.204 rg 38.00 300.13 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 301.93 Td (5.3 Target Prioritas 30 Hari Pertama Pasca-Serah Terima) Tj ET
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 40.00 289.78 Td (Х) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 50.00 289.78 Td (Hari 1-3: Pemilik Toko mengganti kata sandi bawaan akun Admin mulyono di situs produksi melalui menu Profil \(minimal 8 karakter unik\).) Tj ET
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 40.00 277.64 Td (Х) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 50.00 277.64 Td (Minggu 1: Tutup SEC-GIT-01 \(git rm --cached server/certs/*\) dan SEC-DEP-01 \(npm audit fix mysql2\), lalu jalankan ulang 18 TC regresi dan push) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 50.00 267.50 Td (ke GitHub.) Tj ET
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 40.00 255.35 Td (Х) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 50.00 255.35 Td (Minggu 2: Bungkus 2 pemanggilan dangerouslySetInnerHTML SVG langsung dengan sanitizeSvgMarkup\(\) sebagai lapisan defense-in-depth.) Tj ET
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 40.00 243.21 Td (Х) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 50.00 243.21 Td (Minggu 3-4: Evaluasi pemakaian nyata Admin & Staf Gudang serta kumpulkan kuesioner SUS \(10 butir\) untuk melengkapi metrik kebergunaan) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 50.00 233.07 Td (numerik.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 500.44 19.00 Td (Halaman 9 dari 10) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 5869 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (5.4 Tingkat Layanan \(SLA\) Penanganan Insiden & Bug) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 771.20 58.00 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 777.34 Td (Level) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 96.00 771.20 175.00 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 100.20 777.34 Td (Contoh Insiden / Laporan Bug) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 271.00 771.20 88.00 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 275.20 777.34 Td (Respon / MTTR) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 359.00 771.20 198.28 15.69 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 363.20 777.34 Td (Tindakan Pemulihan Utama) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 747.05 58.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 761.96 Td (P0 - Kritis) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 747.05 175.00 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 100.20 761.96 Td (Situs down, gagal login massal, DB TiDB putus, atau) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 100.20 753.19 Td (kebocoran data.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 271.00 747.05 88.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 275.20 761.96 Td (<= 30m / <= 2 jam) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 359.00 747.05 198.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 363.20 761.96 Td (Cek /api/health & log Vercel; rollback ke deployment stabil) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 363.20 753.19 Td (sebelumnya bila dipicu rilis baru.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 722.90 58.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 737.81 Td (P1 - Tinggi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 96.00 722.90 175.00 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 100.20 737.81 Td (Selisih mutasi stok, gagal simpan transaksi, atau) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 100.20 729.04 Td (temuan keamanan baru.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 271.00 722.90 88.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 275.20 737.81 Td (<= 2 jam / <= 1 hari) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 359.00 722.90 198.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 363.20 737.81 Td (Reproduksi di MySQL lokal, periksa log_aktivitas, buat) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 363.20 729.04 Td (hotfix + lulus 18 TC, lalu deploy.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 698.75 58.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 42.20 713.66 Td (P2 - Normal) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 96.00 698.75 175.00 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 100.20 713.66 Td (Perapian tampilan, tambahan satuan/filter, atau) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 100.20 704.89 Td (optimasi minor.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 271.00 698.75 88.00 24.15 re B Q
+BT /F2 6.75 Tf 0.120 0.160 0.220 rg 275.20 713.66 Td (<= 1 hari / rilis) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 359.00 698.75 198.28 24.15 re B Q
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 363.20 713.66 Td (Catat ke backlog GitHub Issues & jadwalkan pada siklus rilis) Tj ET
+BT /F1 6.75 Tf 0.120 0.160 0.220 rg 363.20 704.89 Td (v1.x / v2.0.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 676.75 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 678.55 Td (5.5 Prosedur Pelaporan Bug, Perbaikan & Rollback \(5 Langkah\)) Tj ET
+BT /F2 7.40 Tf 0.078 0.325 0.176 rg 39.00 666.35 Td (1.) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 666.35 Td (Pelaporan: Pengguna \(H. Mulyono / Staf Gudang\) melaporkan kendala melalui WhatsApp dukungan atau GitHub Issues disertai: tanggal/jam WIB,) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 656.14 Td (menu terkait, langkah kejadian, tangkapan layar, & nomor faktur \(#IN/#OUT\) jika terkait transaksi.) Tj ET
+BT /F2 7.40 Tf 0.078 0.325 0.176 rg 39.00 643.73 Td (2.) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 643.73 Td (Triase & Klasifikasi: PIC \(Arif / Bayu\) menetapkan prioritas \(P0/P1/P2\) dan mengonfirmasi apakah isu dapat direproduksi pada lingkungan uji) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 633.52 Td (lokal \(MySQL 8.4.3\).) Tj ET
+BT /F2 7.40 Tf 0.078 0.325 0.176 rg 39.00 621.10 Td (3.) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 621.10 Td (Perbaikan Terkendali: Pengembang menyiapkan branch perbaikan \(tanpa mengubah data produksi langsung\), lalu memastikan tidak ada) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 610.89 Td (rahasia/.env yang ikut ter-stage.) Tj ET
+BT /F2 7.40 Tf 0.078 0.325 0.176 rg 39.00 598.48 Td (4.) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 598.48 Td (Uji Regresi Wajib: Jalankan node --check, npm run build, dan node sqa-tools/run_sqa_suite.mjs \(wajib 18/18 PASS, 0 FAIL, cleanup 3/3 HTTP) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 588.27 Td (200\) sebelum merge ke main.) Tj ET
+BT /F2 7.40 Tf 0.078 0.325 0.176 rg 39.00 575.86 Td (5.) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 575.86 Td (Rilis / Rollback: Push ke branch main agar Vercel sin1 men-deploy otomatis, lalu cek /api/health \(HTTP 200\). Apabila rilis baru memicu galat P0,) Tj ET
+BT /F1 7.40 Tf 0.140 0.180 0.220 rg 54.00 565.64 Td (segera gunakan tombol Instant Rollback di dashboard Vercel ke commit stabil sebelumnya \(mis. 558b01d\).) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (BAB 13 Kualitas, Keamanan & Pemeliharaan \(TIF708\)  |  Toko Agen Sembako H. Mulyono - WMS v1.0.3 \(558b01d\)) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 496.73 19.00 Td (Halaman 10 dari 10) Tj ET
+endstream
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000184 00000 n 
+0000000281 00000 n 
+0000000383 00000 n 
+0000000478 00000 n 
+0000000583 00000 n 
+0000000745 00000 n 
+0000012183 00000 n 
+0000012346 00000 n 
+0000027982 00000 n 
+0000028146 00000 n 
+0000047623 00000 n 
+0000047787 00000 n 
+0000066431 00000 n 
+0000066595 00000 n 
+0000080617 00000 n 
+0000080781 00000 n 
+0000095047 00000 n 
+0000095211 00000 n 
+0000103191 00000 n 
+0000103355 00000 n 
+0000124824 00000 n 
+0000124988 00000 n 
+0000139437 00000 n 
+0000139601 00000 n 
+trailer
+<< /Size 27 /Root 1 0 R >>
+startxref
+145523
+%%EOF

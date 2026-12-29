@@ -1,0 +1,470 @@
+%PDF-1.4
+%ту╧╙
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 9536 >>
+stream
+q 0.078 0.325 0.176 rg 0.00 777.89 595.28 64.00 re f Q
+q 0.133 0.545 0.286 rg 0.00 773.89 595.28 4.00 re f Q
+BT /F2 7.40 Tf 0.730 0.960 0.810 rg 38.00 820.89 Td (PROYEK SISTEM INFORMASI \(TIF708\)  Х  UNIVERSITAS PELITA BANGSA) Tj ET
+BT /F2 15.80 Tf 1.000 1.000 1.000 rg 38.00 801.89 Td (DOKUMEN ERD & SKEMA TABEL \(3NF\)) Tj ET
+BT /F1 7.90 Tf 0.850 0.960 0.890 rg 38.00 787.39 Td (Perancangan Basis Data Relasional, Tahapan Normalisasi 1NF-3NF & Kamus Data \(12 Tabel\)) Tj ET
+q 0.110 0.430 0.240 rg 457.85 810.89 99.43 16.00 re f Q
+BT /F2 6.80 Tf 0.860 0.980 0.900 rg 464.85 816.39 Td (TAHAP PERANCANGAN DB) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 693.79 519.28 68.10 re B Q
+q 0.086 0.396 0.204 rg 38.00 693.79 3.20 68.10 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 750.29 Td (Identitas Proyek & Basis Data) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 738.79 Td (Nama Proyek: Sistem Informasi Manajemen Barang Masuk & Keluar Gudang Toko Agen Sembako H. Mulyono \(WMS v1.0.3\).) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 727.89 Td (DBMS: MySQL 8.4.3 \(Lokal\) / TiDB Cloud Serverless \(Produksi\) | Engine: InnoDB | Charset: utf8mb4_unicode_ci.) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 716.99 Td (Tim Pengembang: Afrya Dhinar Restu Panggih \(312310467\), Bayu Aji Yuwono \(312310492\), Carlos Louis Fernando \(312310458\), Muhammad) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 706.09 Td (Arif Mulyanto \(312310359\).) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 38.00 644.79 97.46 42.00 re B Q
+q 0.078 0.325 0.176 rg 38.00 683.59 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 44.00 672.99 Td (TOTAL ENTITAS) Tj ET
+BT /F2 10.40 Tf 0.078 0.325 0.176 rg 44.00 659.29 Td (12 Tabel) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 44.00 649.59 Td (10 Domain + 2 Keamanan) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 143.46 644.79 97.46 42.00 re B Q
+q 0.082 0.502 0.239 rg 143.46 683.59 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 149.46 672.99 Td (BENTUK NORMAL) Tj ET
+BT /F2 10.40 Tf 0.082 0.502 0.239 rg 149.46 659.29 Td (3NF) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 149.46 649.59 Td (Bebas Transitive Dep.) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 248.91 644.79 97.46 42.00 re B Q
+q 0.050 0.450 0.480 rg 248.91 683.59 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 254.91 672.99 Td (SUBTYPE TRANSAKSI) Tj ET
+BT /F2 10.40 Tf 0.050 0.450 0.480 rg 254.91 659.29 Td (2 Tabel) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 254.91 649.59 Td (barang_masuk & keluar) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 354.37 644.79 97.46 42.00 re B Q
+q 0.086 0.396 0.204 rg 354.37 683.59 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 360.37 672.99 Td (INTEGRITAS DATA) Tj ET
+BT /F2 10.40 Tf 0.086 0.396 0.204 rg 360.37 659.29 Td (FK + Lock) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 360.37 649.59 Td (InnoDB & FOR UPDATE) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 459.82 644.79 97.46 42.00 re B Q
+q 0.851 0.467 0.024 rg 459.82 683.59 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 465.82 672.99 Td (COLLATE & CHARSET) Tj ET
+BT /F2 10.40 Tf 0.851 0.467 0.024 rg 465.82 659.29 Td (utf8mb4) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 465.82 649.59 Td (utf8mb4_unicode_ci) Tj ET
+q 0.086 0.396 0.204 rg 38.00 621.79 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 623.59 Td (BAB 1  Х  Proses Normalisasi Basis Data \(UNF -> 1NF -> 2NF -> 3NF\)) Tj ET
+q 0.086 0.396 0.204 rg 38.00 604.79 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 606.59 Td (1.1 Bentuk Tidak Ternormalisasi \(UNF - Unnormalized Form\)) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 594.44 Td (Pada kondisi awal \(manual di buku faktur gudang\), satu catatan transaksi memuat banyak barang sekaligus dalam satu baris/kelompok yang berulang) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 584.15 Td (\(repeating group\), mencampur data barang, kategori, supplier, petugas, serta rincian item ke dalam satu tabel datar:) Tj ET
+q 0.985 0.965 0.940 rg 0.851 0.467 0.024 RG 0.55 w 38.00 521.01 519.28 57.20 re B Q
+q 0.851 0.467 0.024 rg 38.00 521.01 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.851 0.467 0.024 rg 48.00 566.61 Td (Contoh Struktur UNF \(Catatan Faktur Manual Toko\)) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 555.11 Td (Faktur_Gudang\(id_transaksi, tanggal, jenis_transaksi, id_pengguna, nama_petugas, username, id_supplier, nama_perusahaan,) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 544.21 Td (telepon_supplier, [ {id_barang, kode_barcode, nama_barang, id_kategori, nama_kategori, satuan, jumlah, harga_beli, harga_jual} ],) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 533.31 Td (jenis_keluar, catatan\)) Tj ET
+q 0.086 0.396 0.204 rg 38.00 502.01 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 503.81 Td (1.2 Bentuk Normal Pertama \(1NF - First Normal Form\)) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 491.66 Td (Aturan 1NF: setiap kolom harus bernilai atomik \(tunggal\) dan tidak boleh ada kelompok data berulang \(repeating group\). Kelompok barang dalam satu) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 481.37 Td (faktur dipecah menjadi baris-baris terpisah dengan kunci gabungan \(id_transaksi, id_barang\), serta entitas pengguna, notifikasi, log_aktivitas,) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 471.08 Td (revoked_tokens, dan auth_rate_limit dipisahkan sesuai domainnya.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 450.14 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 451.94 Td (1.3 Bentuk Normal Kedua \(2NF - Second Normal Form\)) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 439.79 Td (Aturan 2NF: sudah memenuhi 1NF dan tidak ada ketergantungan parsial \(partial dependency\) terhadap sebagian kunci komposit. Pada relasi transaksi) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 429.50 Td (multi-barang \(kunci komposit id_transaksi + id_barang\):) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 416.46 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 416.46 Td (Atribut header faktur \(tanggal, jenis_transaksi, catatan, id_pengguna\) hanya bergantung pada id_transaksi -> dipisah menjadi tabel transaksi.) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 404.66 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 404.66 Td (Atribut khusus barang masuk \(id_supplier\) dan barang keluar \(jenis_keluar\) hanya bergantung pada id_transaksi -> dipisah menjadi tabel subtype) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 394.86 Td (barang_masuk dan barang_keluar \(relasi 1:1 ke transaksi\).) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 383.07 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 383.07 Td (Atribut master produk \(kode_barcode, nama_barang, id_kategori, satuan, lokasi_penyimpanan, harga_beli, harga_jual, stok, stok_minimal,) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 373.27 Td (foto_kemasan\) hanya bergantung pada id_barang -> dipisah menjadi tabel barang.) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 361.47 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 361.47 Td (Atribut jumlah item transaksi \(id_detail, id_transaksi, id_barang, jumlah, harga_beli_satuan, harga_jual_satuan\) ditempatkan pada tabel) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 351.67 Td (detail_transaksi.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 328.97 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 330.77 Td (1.4 Bentuk Normal Ketiga \(3NF - Third Normal Form\)) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 318.62 Td (Aturan 3NF: sudah memenuhi 2NF dan tidak ada ketergantungan transitif \(transitive dependency\) antar-atribut non-kunci:) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 305.58 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 305.58 Td (Pada tabel barang, nama_kategori bergantung pada id_kategori \(bukan langsung ke id_barang\) -> dipisah menjadi tabel kategori \(PK: id_kategori,) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 295.79 Td (nama_kategori\) dengan FK di barang.id_kategori.) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 283.99 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 283.99 Td (Pada tabel barang_masuk, kontak_pic, telepon, dan kota supplier bergantung pada id_supplier -> dipisah menjadi tabel supplier \(PK: id_supplier\).) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 272.19 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 272.19 Td (Pada tabel transaksi, peran, jabatan_label, dan username petugas bergantung pada id_pengguna -> dipisah ke tabel pengguna \(PK: id_pengguna\).) Tj ET
+BT /F2 7.60 Tf 0.086 0.396 0.204 rg 40.00 260.39 Td (Х) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 260.39 Td (Catatan Desain Historis \(Intentional Snapshot\): kolom harga_beli_satuan & harga_jual_satuan pada detail_transaksi serta nama_petugas pada) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 250.59 Td (transaksi / nama_supplier pada barang_masuk sengaja disimpan sebagai snapshot saat transaksi terjadi agar laporan laba rugi dan bukti faktur masa) Tj ET
+BT /F1 7.10 Tf 0.140 0.180 0.220 rg 50.00 240.80 Td (lalu tidak ikut berubah apabila harga master barang naik atau akun pegawai/supplier dihapus.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  ERD & Skema Tabel Ternormalisasi \(3NF\)  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 1 dari 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 9470 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (BAB 2  Х  Entity Relationship Diagram \(ERD - 12 Tabel Relasional\)) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 779.54 Td (Diagram berikut memvisualisasikan seluruh entitas, Primary Key \(PK\), Unique Key \(UQ\), Foreign Key \(FK\), serta kardinalitas hubungan antar-tabel) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 769.25 Td (sesuai implementasi DDL pada server/index.js.) Tj ET
+q 0.978 0.988 0.980 rg 0.800 0.860 0.820 RG 0.70 w 38.00 426.31 519.28 335.00 re B Q
+BT /F2 8.20 Tf 0.078 0.325 0.176 rg 48.00 749.31 Td (Diagram 2.1 - Entity Relationship Diagram \(ERD\) Sistem Manajemen Gudang Toko Agen Sembako H. Mulyono) Tj ET
+q 1.000 1.000 1.000 rg 0.078 0.325 0.176 RG 0.90 w 50.00 691.31 98.00 44.00 re B Q
+q 0.078 0.325 0.176 rg 50.00 721.31 98.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 54.00 725.81 Td (kategori) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 712.31 Td (PK id_kategori) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 702.81 Td (    nama_kategori) Tj ET
+q 1.000 1.000 1.000 rg 0.078 0.325 0.176 RG 0.90 w 173.00 643.31 120.00 92.00 re B Q
+q 0.078 0.325 0.176 rg 173.00 721.31 120.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 177.00 725.81 Td (barang) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 177.00 712.31 Td (PK id_barang) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 177.00 702.81 Td (UQ kode_barcode) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 177.00 693.31 Td (FK id_kategori -> kategori) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 177.00 683.81 Td (    nama_barang, satuan) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 177.00 674.31 Td (    harga_beli, harga_jual) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 177.00 664.81 Td (    stok, stok_minimal) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 177.00 655.31 Td (    lokasi, foto_kemasan) Tj ET
+q 1.000 1.000 1.000 rg 0.050 0.450 0.480 RG 0.90 w 318.00 663.31 112.00 72.00 re B Q
+q 0.050 0.450 0.480 rg 318.00 721.31 112.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 322.00 725.81 Td (detail_transaksi) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 712.31 Td (PK id_detail \(AI\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 702.81 Td (FK id_transaksi -> transaksi) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 693.31 Td (FK id_barang -> barang) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 683.81 Td (    jumlah \(DECIMAL\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 674.31 Td (    harga_beli_satuan) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 664.81 Td (    harga_jual_satuan) Tj ET
+q 1.000 1.000 1.000 rg 0.050 0.450 0.480 RG 0.90 w 450.00 663.31 96.00 72.00 re B Q
+q 0.050 0.450 0.480 rg 450.00 721.31 96.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 454.00 725.81 Td (transaksi) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 712.31 Td (PK id_transaksi) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 702.81 Td (    tanggal \(DATETIME\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 693.31 Td (    jenis_transaksi \(ENUM\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 683.81 Td (FK id_pengguna -> pengguna) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 674.31 Td (    nama_petugas) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 664.81 Td (    catatan) Tj ET
+q 1.000 1.000 1.000 rg 0.851 0.467 0.024 RG 0.90 w 50.00 563.31 112.00 64.00 re B Q
+q 0.851 0.467 0.024 rg 50.00 613.31 112.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 54.00 617.81 Td (notifikasi) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 604.31 Td (PK id_notif) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 594.81 Td (FK id_barang -> barang) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 585.31 Td (FK id_admin -> pengguna) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 575.81 Td (    jenis, pesan) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 566.31 Td (    waktu_kirim, status_kirim) Tj ET
+q 1.000 1.000 1.000 rg 0.086 0.396 0.204 RG 0.90 w 183.00 573.31 112.00 54.00 re B Q
+q 0.086 0.396 0.204 rg 183.00 613.31 112.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 187.00 617.81 Td (supplier) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 187.00 604.31 Td (PK id_supplier) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 187.00 594.81 Td (    nama_perusahaan) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 187.00 585.31 Td (    kontak_pic, telepon) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 187.00 575.81 Td (    kota, pasokan, aktif) Tj ET
+q 1.000 1.000 1.000 rg 0.086 0.396 0.204 RG 0.90 w 318.00 589.31 112.00 52.00 re B Q
+q 0.086 0.396 0.204 rg 318.00 627.31 112.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 322.00 631.81 Td (barang_masuk \(1:1\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 618.31 Td (PK/FK id_transaksi) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 608.81 Td (FK id_supplier -> supplier) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 599.31 Td (    nama_supplier) Tj ET
+q 1.000 1.000 1.000 rg 0.086 0.396 0.204 RG 0.90 w 450.00 595.31 96.00 46.00 re B Q
+q 0.086 0.396 0.204 rg 450.00 627.31 96.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 454.00 631.81 Td (barang_keluar \(1:1\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 618.31 Td (PK/FK id_transaksi) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 608.81 Td (    jenis_keluar \(ENUM:) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 599.31 Td (    Terjual/Rusak/Pajangan/Adj\)) Tj ET
+q 1.000 1.000 1.000 rg 0.078 0.325 0.176 RG 0.90 w 318.00 493.31 112.00 74.00 re B Q
+q 0.078 0.325 0.176 rg 318.00 553.31 112.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 322.00 557.81 Td (pengguna) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 544.31 Td (PK id_pengguna) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 534.81 Td (UQ username) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 525.31 Td (    nama, kata_sandi_hash) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 515.81 Td (    peran \(ADMIN / STAF\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 506.31 Td (    jabatan_label, aktif) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 322.00 496.81 Td (    token_version) Tj ET
+q 1.000 1.000 1.000 rg 0.851 0.467 0.024 RG 0.90 w 450.00 511.31 96.00 56.00 re B Q
+q 0.851 0.467 0.024 rg 450.00 553.31 96.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 454.00 557.81 Td (log_aktivitas) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 544.31 Td (PK id_log) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 534.81 Td (FK id_pengguna) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 525.31 Td (    waktu \(DATETIME\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 454.00 515.81 Td (    aktivitas, hasil) Tj ET
+q 1.000 1.000 1.000 rg 0.350 0.380 0.420 RG 0.90 w 50.00 493.31 118.00 44.00 re B Q
+q 0.350 0.380 0.420 rg 50.00 523.31 118.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 54.00 527.81 Td (revoked_tokens) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 514.31 Td (PK token_hash \(CHAR/VC 64\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 54.00 504.81 Td (    expires_at \(DATETIME\)) Tj ET
+q 1.000 1.000 1.000 rg 0.350 0.380 0.420 RG 0.90 w 183.00 485.31 118.00 52.00 re B Q
+q 0.350 0.380 0.420 rg 183.00 523.31 118.00 14.00 re f Q
+BT /F2 6.50 Tf 1.000 1.000 1.000 rg 187.00 527.81 Td (auth_rate_limit) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 187.00 514.31 Td (PK rate_key \(VC 160\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 187.00 504.81 Td (    attempt_count \(INT\)) Tj ET
+BT /F1 5.80 Tf 0.160 0.200 0.180 rg 187.00 495.31 Td (    window_start, locked_until) Tj ET
+q 0.078 0.325 0.176 RG 1.00 w 148.00 715.31 m 173.00 715.31 l S Q
+BT /F2 5.50 Tf 0.078 0.325 0.176 rg 150.00 719.31 Td (1..N) Tj ET
+q 0.050 0.450 0.480 RG 1.00 w 293.00 706.31 m 318.00 706.31 l S Q
+BT /F2 5.50 Tf 0.050 0.450 0.480 rg 295.00 710.31 Td (1..N) Tj ET
+q 0.050 0.450 0.480 RG 1.00 w 430.00 706.31 m 450.00 706.31 l S Q
+BT /F2 5.50 Tf 0.050 0.450 0.480 rg 432.00 710.31 Td (N..1) Tj ET
+q [3 2] 0 d 0.851 0.467 0.024 RG 0.90 w 173.00 666.31 m 133.00 627.31 l S Q
+BT /F2 5.50 Tf 0.851 0.467 0.024 rg 136.00 649.31 Td (1..N) Tj ET
+q 0.086 0.396 0.204 RG 1.00 w 468.00 663.31 m 393.00 641.31 l S Q
+BT /F2 5.50 Tf 0.086 0.396 0.204 rg 420.00 653.31 Td (1:1) Tj ET
+q 0.086 0.396 0.204 RG 1.00 w 498.00 663.31 m 498.00 641.31 l S Q
+BT /F2 5.50 Tf 0.086 0.396 0.204 rg 502.00 650.31 Td (1:1) Tj ET
+q 0.086 0.396 0.204 RG 1.00 w 295.00 609.31 m 318.00 615.31 l S Q
+BT /F2 5.50 Tf 0.086 0.396 0.204 rg 298.00 617.31 Td (1..N) Tj ET
+q [3 2] 0 d 0.851 0.467 0.024 RG 0.90 w 430.00 546.31 m 450.00 546.31 l S Q
+BT /F2 5.50 Tf 0.851 0.467 0.024 rg 432.00 550.31 Td (1..N) Tj ET
+q [3 2] 0 d 0.050 0.450 0.480 RG 0.90 w 430.00 561.31 m 458.00 663.31 l S Q
+BT /F2 6.50 Tf 0.078 0.325 0.176 rg 50.00 463.31 Td (Keterangan Kardinalitas & Garis:) Tj ET
+BT /F1 6.00 Tf 0.250 0.300 0.270 rg 50.00 451.31 Td (Х Garis solid = relasi utama domain transaksi/master \(ON DELETE CASCADE untuk detail_transaksi, barang_masuk, barang_keluar\).) Tj ET
+BT /F1 6.00 Tf 0.250 0.300 0.270 rg 50.00 440.31 Td (Х Garis putus-putus = relasi referensi audit/notifikasi \(id_pengguna/id_admin nullable agar riwayat tetap aman saat soft-delete\).) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  ERD & Skema Tabel Ternormalisasi \(3NF\)  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 2 dari 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 8914 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (BAB 3  Х  Skema Tabel Ternormalisasi \(3NF\) - Kamus Data Lengkap) Tj ET
+BT /F1 7.35 Tf 0.140 0.180 0.220 rg 38.00 779.54 Td (Seluruh tabel menggunakan engine InnoDB dan collation utf8mb4_unicode_ci sesuai definisi DDL pada server/index.js.) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 754.51 88.00 17.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 761.35 Td (Tabel & Fungsi) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 126.00 754.51 215.00 17.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 130.20 761.35 Td (Kolom & Tipe Data) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 341.00 754.51 216.28 17.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 345.20 761.35 Td (Constraint / Kunci \(PK, FK, UQ, Default\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 720.38 88.00 34.13 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 744.62 Td (1. kategori) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 735.91 Td (Klasifikasi produk) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 727.20 Td (sembako) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 720.38 215.00 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 744.62 Td (id_kategori VARCHAR\(20\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 735.91 Td (nama_kategori VARCHAR\(100\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 341.00 720.38 216.28 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 744.62 Td (PK: id_kategori) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 735.91 Td (NOT NULL: nama_kategori \(cek duplikat -> HTTP 409\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 633.99 88.00 86.39 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 710.49 Td (2. pengguna) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 701.78 Td (Akun Admin & Staf) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 693.07 Td (Gudang) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 633.99 215.00 86.39 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 710.49 Td (id_pengguna VARCHAR\(30\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 701.78 Td (nama VARCHAR\(120\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 693.07 Td (username VARCHAR\(80\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 684.36 Td (kata_sandi_hash VARCHAR\(255\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 675.65 Td (peran ENUM\('ADMIN','STAF_GUDANG'\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 666.94 Td (jabatan_label VARCHAR\(80\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 658.23 Td (no_whatsapp VARCHAR\(30\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 649.52 Td (aktif TINYINT\(1\), token_version INT) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 640.81 Td (terakhir_aktif VARCHAR\(80\), created_at DATETIME) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 341.00 633.99 216.28 86.39 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 710.49 Td (PK: id_pengguna) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 701.78 Td (UQ: username) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 693.07 Td (DEFAULT peran='STAF_GUDANG', aktif=1, token_version=1) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 684.36 Td (Hash scrypt per-user salt) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 582.44 88.00 51.55 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 624.10 Td (3. supplier) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 615.39 Td (Master pemasok barang) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 582.44 215.00 51.55 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 624.10 Td (id_supplier VARCHAR\(30\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 615.39 Td (nama_perusahaan VARCHAR\(150\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 606.68 Td (kontak_pic VARCHAR\(120\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 597.97 Td (telepon VARCHAR\(50\), kota VARCHAR\(100\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 589.26 Td (pasokan INT, aktif TINYINT\(1\), created_at DATETIME) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 341.00 582.44 216.28 51.55 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 624.10 Td (PK: id_supplier) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 615.39 Td (NOT NULL: nama_perusahaan, kontak_pic) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 606.68 Td (DEFAULT telepon='', kota='', pasokan=0, aktif=1) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 504.76 88.00 77.68 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 572.55 Td (4. barang) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 563.84 Td (Master katalog & stok) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 555.13 Td (real-time) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 504.76 215.00 77.68 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 572.55 Td (id_barang VARCHAR\(30\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 563.84 Td (kode_barcode VARCHAR\(64\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 555.13 Td (nama_barang VARCHAR\(160\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 546.42 Td (id_kategori VARCHAR\(20\), satuan VARCHAR\(50\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 537.71 Td (lokasi_penyimpanan VARCHAR\(120\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 529.00 Td (harga_beli DECIMAL\(15,2\), harga_jual DECIMAL\(15,2\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 520.29 Td (stok DECIMAL\(15,2\), stok_minimal DECIMAL\(15,2\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 511.58 Td (foto_kemasan MEDIUMTEXT, created_at, updated_at) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 341.00 504.76 216.28 77.68 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 572.55 Td (PK: id_barang) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 563.84 Td (UQ/Index: kode_barcode \(nullable\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 555.13 Td (FK: id_kategori -> kategori\(id_kategori\) ON UPDATE CASCADE) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 546.42 Td (DEFAULT satuan='Karung', harga/stok=0, stok_minimal=5) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 453.21 88.00 51.55 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 494.87 Td (5. transaksi) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 486.16 Td (Header faktur mutasi) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 477.45 Td (stok) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 453.21 215.00 51.55 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 494.87 Td (id_transaksi VARCHAR\(40\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 486.16 Td (tanggal DATETIME) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 477.45 Td (jenis_transaksi ENUM\('Masuk','Keluar'\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 468.74 Td (catatan VARCHAR\(255\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 460.03 Td (id_pengguna VARCHAR\(30\), nama_petugas VARCHAR\(100\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 341.00 453.21 216.28 51.55 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 494.87 Td (PK: id_transaksi \(#IN/#OUT-YYYYMMDD-XXX\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 486.16 Td (Ref: id_pengguna -> pengguna\(id_pengguna\) \(nullable\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 477.45 Td (DEFAULT tanggal=CURRENT_TIMESTAMP,) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 468.74 Td (nama_petugas='Petugas') Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 419.08 88.00 34.13 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 443.32 Td (6. barang_masuk) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 434.61 Td (Subtype transaksi) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 425.90 Td (masuk) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 419.08 215.00 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 443.32 Td (id_transaksi VARCHAR\(40\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 434.61 Td (id_supplier VARCHAR\(30\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 425.90 Td (nama_supplier VARCHAR\(150\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 341.00 419.08 216.28 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 443.32 Td (PK & FK: id_transaksi -> transaksi\(id_transaksi\) ON DELETE) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 434.61 Td (CASCADE) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 425.90 Td (Ref: id_supplier -> supplier\(id_supplier\) \(nullable\)) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  ERD & Skema Tabel Ternormalisasi \(3NF\)  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 3 dari 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 8748 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (3.2 Lanjutan Skema Tabel Ternormalisasi \(Tabel 7 s.d. 12\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 769.80 88.00 17.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 42.20 776.64 Td (Tabel & Fungsi) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 126.00 769.80 215.00 17.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 130.20 776.64 Td (Kolom & Tipe Data) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 341.00 769.80 216.28 17.09 re B Q
+BT /F2 7.10 Tf 1.000 1.000 1.000 rg 345.20 776.64 Td (Constraint / Kunci \(PK, FK, UQ, Default\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 735.67 88.00 34.13 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 759.91 Td (7. barang_keluar) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 751.20 Td (Subtype transaksi) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 742.49 Td (keluar) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 735.67 215.00 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 759.91 Td (id_transaksi VARCHAR\(40\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 751.20 Td (jenis_keluar) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 742.49 Td (ENUM\('Terjual','Rusak','Pajangan','Penyesuaian'\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 341.00 735.67 216.28 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 759.91 Td (PK & FK: id_transaksi -> transaksi\(id_transaksi\) ON DELETE) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 751.20 Td (CASCADE) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 742.49 Td (DEFAULT jenis_keluar='Terjual') Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 684.12 88.00 51.55 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 725.78 Td (8. detail_transaksi) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 717.07 Td (Rincian item & snapshot) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 708.36 Td (harga) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 684.12 215.00 51.55 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 725.78 Td (id_detail INT AUTO_INCREMENT) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 717.07 Td (id_transaksi VARCHAR\(40\), id_barang VARCHAR\(30\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 708.36 Td (jumlah DECIMAL\(15,2\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 699.65 Td (harga_beli_satuan DECIMAL\(15,2\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 690.94 Td (harga_jual_satuan DECIMAL\(15,2\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 341.00 684.12 216.28 51.55 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 725.78 Td (PK: id_detail \(AUTO_INCREMENT\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 717.07 Td (FK: id_transaksi -> transaksi\(id_transaksi\) ON DELETE) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 708.36 Td (CASCADE) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 699.65 Td (Ref: id_barang -> barang\(id_barang\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 641.28 88.00 42.84 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 674.23 Td (9. notifikasi) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 665.52 Td (Peringatan stok menipis) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 641.28 215.00 42.84 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 674.23 Td (id_notif VARCHAR\(40\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 665.52 Td (id_barang VARCHAR\(30\), id_admin VARCHAR\(30\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 656.81 Td (jenis VARCHAR\(60\), pesan TEXT) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 648.10 Td (waktu_kirim DATETIME, status_kirim VARCHAR\(60\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 341.00 641.28 216.28 42.84 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 674.23 Td (PK: id_notif) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 665.52 Td (Ref: id_barang -> barang, id_admin -> pengguna) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 656.81 Td (DEFAULT jenis='Menipis', status_kirim='Peringatan Stok Aktif') Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 607.15 88.00 34.13 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 631.39 Td (10. log_aktivitas) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 622.68 Td (Jejak audit keamanan) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 607.15 215.00 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 631.39 Td (id_log VARCHAR\(40\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 622.68 Td (id_pengguna VARCHAR\(30\), waktu DATETIME) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 613.97 Td (aktivitas TEXT, hasil VARCHAR\(50\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 341.00 607.15 216.28 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 631.39 Td (PK: id_log) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 622.68 Td (Ref: id_pengguna -> pengguna\(id_pengguna\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 613.97 Td (DEFAULT hasil='BERHASIL') Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 573.02 88.00 34.13 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 597.26 Td (11. revoked_tokens) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 588.55 Td (Daftar token sesi) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 579.84 Td (dicabut) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 126.00 573.02 215.00 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 597.26 Td (token_hash VARCHAR\(64\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 588.55 Td (expires_at DATETIME) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 341.00 573.02 216.28 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 597.26 Td (PK: token_hash \(SHA-256 hex token\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 588.55 Td (Menjamin logout/ganti sandi berlaku lintas instance serverless) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 538.89 88.00 34.13 re B Q
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 563.13 Td (12. auth_rate_limit) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 554.42 Td (Pembatas login) Tj ET
+BT /F2 6.70 Tf 0.120 0.160 0.220 rg 42.20 545.71 Td (brute-force) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 126.00 538.89 215.00 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 563.13 Td (rate_key VARCHAR\(160\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 554.42 Td (attempt_count INT) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 130.20 545.71 Td (window_start DATETIME, locked_until DATETIME) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 341.00 538.89 216.28 34.13 re B Q
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 563.13 Td (PK: rate_key \(ip + username\)) Tj ET
+BT /F1 6.70 Tf 0.120 0.160 0.220 rg 345.20 554.42 Td (Mengunci login 3 menit setelah 5x gagal dalam 5 menit) Tj ET
+q 0.086 0.396 0.204 rg 38.00 517.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 519.69 Td (3.3 Aturan Integritas Referensial & Transaksi Atomik) Tj ET
+BT /F2 7.70 Tf 0.086 0.396 0.204 rg 40.00 507.69 Td (Х) Tj ET
+BT /F1 7.20 Tf 0.140 0.180 0.220 rg 50.00 507.69 Td (Proteksi Penghapusan \(Referential Guard\): Penghapusan barang atau pegawai yang sudah memiliki riwayat di detail_transaksi / transaksi ditolak) Tj ET
+BT /F1 7.20 Tf 0.140 0.180 0.220 rg 50.00 497.76 Td (dengan HTTP 409 agar jejak audit dan laporan historis tidak rusak; pegawai yang berhenti cukup diubah statusnya menjadi Nonaktif \(aktif = 0\).) Tj ET
+BT /F2 7.70 Tf 0.086 0.396 0.204 rg 40.00 485.82 Td (Х) Tj ET
+BT /F1 7.20 Tf 0.140 0.180 0.220 rg 50.00 485.82 Td (Penguncian Baris \(Row-Level Lock\): Setiap mutasi stok di POST /api/transaksi dan pembatalan di DELETE /api/transaksi/:id_detail menjalankan) Tj ET
+BT /F1 7.20 Tf 0.140 0.180 0.220 rg 50.00 475.88 Td (SELECT ... FOR UPDATE dalam blok transaksi SQL sehingga dua pegawai yang memindai barang sama secara bersamaan tidak menyebabkan stok minus.) Tj ET
+BT /F2 7.70 Tf 0.086 0.396 0.204 rg 40.00 463.95 Td (Х) Tj ET
+BT /F1 7.20 Tf 0.140 0.180 0.220 rg 50.00 463.95 Td (Validasi Foreign Key Sebelum Query: Endpoint barang memvalidasi keberadaan id_kategori sebelum INSERT/UPDATE sehingga kode kategori invalid) Tj ET
+BT /F1 7.20 Tf 0.140 0.180 0.220 rg 50.00 454.01 Td (mengembalikan HTTP 400 ramah tanpa membocorkan nama constraint SQL.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  ERD & Skema Tabel Ternormalisasi \(3NF\)  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 4 dari 4) Tj ET
+endstream
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000141 00000 n 
+0000000238 00000 n 
+0000000340 00000 n 
+0000000435 00000 n 
+0000000540 00000 n 
+0000000702 00000 n 
+0000010290 00000 n 
+0000010453 00000 n 
+0000019976 00000 n 
+0000020140 00000 n 
+0000029107 00000 n 
+0000029271 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+38072
+%%EOF

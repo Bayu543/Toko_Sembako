@@ -108,53 +108,7 @@ CREATE TABLE IF NOT EXISTS `log_aktivitas` (
   CONSTRAINT `fk_log_pengguna` FOREIGN KEY (`id_pengguna`) REFERENCES `pengguna` (`id_pengguna`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Membuang data untuk tabel db_toko_sembako.log_aktivitas: ~45 rows (lebih kurang)
-INSERT INTO `log_aktivitas` (`id_log`, `id_pengguna`, `waktu`, `aktivitas`, `hasil`) VALUES
-	('LOG-002768-337', 'ADM-01', '2026-11-27 17:23:22', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-007392-335', 'ADM-01', '2026-11-27 17:06:47', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-039095-320', 'ADM-01', '2026-11-27 16:50:39', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-151326-736', 'ADM-01', '2026-11-27 17:59:11', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-180739-269', 'ADM-01', '2026-11-27 17:09:40', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-252543-907', NULL, '2026-11-27 12:27:32', 'Percobaan masuk gagal (mulyomo) pada Portal Admin', 'GAGAL'),
-	('LOG-260963-699', 'ADM-01', '2026-11-27 12:27:40', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-289002-549', 'ADM-01', '2026-11-27 17:11:29', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-295479-782', 'ADM-01', '2026-11-27 13:01:35', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-296565-755', 'ADM-01', '2026-11-27 11:21:36', 'Login Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-345826-675', 'ADM-01', '2026-11-28 19:35:45', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-379530-401', 'ADM-01', '2026-11-27 17:46:19', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-385459-511', 'ADM-01', '2026-11-27 16:39:45', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-392792-620', 'ADM-01', '2026-11-28 19:36:32', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-399437-569', 'ADM-01', '2026-11-27 11:06:39', 'Login Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-448214-554', 'ADM-01', '2026-11-27 10:34:08', 'Login Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-449750-264', 'ADM-01', '2026-11-27 17:47:29', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-474959-322', 'ADM-01', '2026-11-27 16:24:34', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-489677-310', 'ADM-01', '2026-11-27 21:58:09', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-490435-300', 'ADM-01', '2026-11-27 16:08:10', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-542617-635', 'ADM-01', '2026-11-27 23:22:22', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-547790-176', 'ADM-01', '2026-11-27 16:59:07', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-574580-804', 'ADM-01', '2026-11-28 19:39:34', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-574747-186', 'ADM-01', '2026-11-28 19:39:34', 'Memperbarui profil akun (@mulyono)', 'BERHASIL'),
-	('LOG-576901-478', 'ADM-01', '2026-11-27 17:49:36', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-683745-334', 'ADM-01', '2026-11-27 17:51:23', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-698086-327', 'ADM-01', '2026-11-27 22:34:58', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-737756-267', 'ADM-01', '2026-11-27 22:18:57', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-738016-487', 'ADM-01', '2026-11-27 22:18:58', 'Membatalkan transaksi #OUT-20261127-307 (Keluar 4 Karung Barang Uji B), stok kembali menjadi 10 Karung', 'BERHASIL'),
-	('LOG-738033-460', 'ADM-01', '2026-11-27 22:18:58', 'Membatalkan transaksi #OUT-20261127-307 (Keluar 3 Karung Barang Uji A), stok kembali menjadi 10 Karung', 'BERHASIL'),
-	('LOG-738058-401', 'ADM-01', '2026-11-27 22:18:58', 'Membatalkan transaksi #IN-20261127-447 (Masuk 10 Karung Barang Uji B), stok kembali menjadi 0 Karung', 'BERHASIL'),
-	('LOG-738073-251', 'ADM-01', '2026-11-27 22:18:58', 'Membatalkan transaksi #IN-20261127-165 (Masuk 10 Karung Barang Uji A), stok kembali menjadi 0 Karung', 'BERHASIL'),
-	('LOG-753878-682', 'ADM-01', '2026-11-27 17:52:33', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-759236-474', 'ADM-01', '2026-11-27 15:55:59', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-765954-536', 'ADM-01', '2026-11-27 11:29:25', 'Login Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-820882-402', 'ADM-01', '2026-11-27 21:47:00', 'Administrator (@mulyono) mencoba masuk lewat tab Shift Pegawai', 'DITOLAK (ROLE)'),
-	('LOG-820956-246', 'ADM-01', '2026-11-27 21:47:01', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-828402-500', 'ADM-01', '2026-11-27 10:57:08', 'Login Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-841876-425', 'ADM-01', '2026-11-27 11:14:01', 'Login Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-863981-944', 'ADM-01', '2026-11-27 17:54:23', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-875456-495', 'ADM-01', '2026-11-27 17:04:35', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-881565-440', 'ADM-01', '2026-11-27 15:41:21', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-915898-107', 'ADM-01', '2026-11-27 16:15:15', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-939381-561', 'ADM-01', '2026-11-27 17:05:39', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL'),
-	('LOG-961934-299', 'ADM-01', '2026-11-28 19:46:02', 'Masuk ke Portal Admin (H. Mulyono)', 'BERHASIL');
+-- Data log_aktivitas dikosongkan untuk instalasi bersih (0 rows)
 
 -- membuang struktur untuk table db_toko_sembako.notifikasi
 CREATE TABLE IF NOT EXISTS `notifikasi` (

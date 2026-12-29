@@ -1,0 +1,732 @@
+%PDF-1.4
+%ту╧╙
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 13414 >>
+stream
+q 0.078 0.325 0.176 rg 0.00 777.89 595.28 64.00 re f Q
+q 0.133 0.545 0.286 rg 0.00 773.89 595.28 4.00 re f Q
+BT /F2 7.40 Tf 0.730 0.960 0.810 rg 38.00 820.89 Td (PROYEK SISTEM INFORMASI \(TIF708\)  Х  UNIVERSITAS PELITA BANGSA) Tj ET
+BT /F2 15.80 Tf 1.000 1.000 1.000 rg 38.00 801.89 Td (DOKUMEN ANALISIS AWAL PROYEK) Tj ET
+BT /F1 7.90 Tf 0.850 0.960 0.890 rg 38.00 787.39 Td (Problem Statement, Identifikasi Stakeholder, Tujuan & Ruang Lingkup Awal Proyek) Tj ET
+q 0.110 0.430 0.240 rg 492.64 810.89 64.64 16.00 re f Q
+BT /F2 6.80 Tf 0.860 0.980 0.900 rg 499.64 816.39 Td (TAHAP INISIASI) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 682.89 519.28 79.00 re B Q
+q 0.086 0.396 0.204 rg 38.00 682.89 3.20 79.00 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 750.29 Td (Identitas Proyek & Tim Pengembang) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 738.79 Td (Nama Proyek: Sistem Informasi Manajemen Barang Masuk & Keluar Gudang Toko Agen Sembako H. Mulyono \(Berbasis Web\).) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 727.89 Td (Mata Kuliah: Proyek Sistem Informasi \(TIF708\) | Dosen Pengampu: Andri Firmansyah, S.Kom., M.Kom. | Institusi: Universitas Pelita Bangsa) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 716.99 Td (\(2026\).) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 706.09 Td (Tim Pengembang: Afrya Dhinar Restu Panggih \(312310467\), Bayu Aji Yuwono \(312310492\), Carlos Louis Fernando \(312310458\), Muhammad) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 695.19 Td (Arif Mulyanto \(312310359\).) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 38.00 633.89 97.46 42.00 re B Q
+q 0.863 0.149 0.149 rg 38.00 672.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 44.00 662.09 Td (MASALAH UTAMA) Tj ET
+BT /F2 10.40 Tf 0.863 0.149 0.149 rg 44.00 648.39 Td (5 Poin) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 44.00 638.69 Td (PRB-01 s.d. PRB-05) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 143.46 633.89 97.46 42.00 re B Q
+q 0.078 0.325 0.176 rg 143.46 672.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 149.46 662.09 Td (STAKEHOLDER) Tj ET
+BT /F2 10.40 Tf 0.078 0.325 0.176 rg 149.46 648.39 Td (5 Pihak) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 149.46 638.69 Td (Internal & Eksternal) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 248.91 633.89 97.46 42.00 re B Q
+q 0.082 0.502 0.239 rg 248.91 672.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 254.91 662.09 Td (TUJUAN PROYEK) Tj ET
+BT /F2 10.40 Tf 0.082 0.502 0.239 rg 254.91 648.39 Td (6 Sasaran) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 254.91 638.69 Td (OBJ-01 s.d. OBJ-06) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 354.37 633.89 97.46 42.00 re B Q
+q 0.086 0.396 0.204 rg 354.37 672.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 360.37 662.09 Td (MODUL AWAL) Tj ET
+BT /F2 10.40 Tf 0.086 0.396 0.204 rg 360.37 648.39 Td (7 Modul) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 360.37 638.69 Td (+ Panduan & Keamanan) Tj ET
+q 1.000 1.000 1.000 rg 0.800 0.860 0.820 RG 0.60 w 459.82 633.89 97.46 42.00 re B Q
+q 0.086 0.396 0.204 rg 459.82 672.69 97.46 3.20 re f Q
+BT /F2 6.20 Tf 0.380 0.440 0.500 rg 465.82 662.09 Td (ROLE LOGIN) Tj ET
+BT /F2 10.40 Tf 0.086 0.396 0.204 rg 465.82 648.39 Td (2 Role) Tj ET
+BT /F1 6.00 Tf 0.420 0.470 0.540 rg 465.82 638.69 Td (ADMIN & STAF_GUDANG) Tj ET
+q 0.086 0.396 0.204 rg 38.00 610.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 612.69 Td (BAB 1  Х  Latar Belakang & Problem Statement) Tj ET
+q 0.086 0.396 0.204 rg 38.00 593.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 595.69 Td (1.1 Latar Belakang & Konteks Bisnis) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 583.44 Td (Toko Agen Sembako H. Mulyono bergerak di bidang penjualan bahan pokok \(sembako\), minuman kemasan, makanan ringan, dan kebutuhan rumah tangga) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 573.01 Td (dalam skala grosir maupun eceran dengan satuan beragam \(karung, dus/karton, sak, kilogram, pcs, renceng, peti kayu, dan bal\). Sebelum proyek ini) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 562.58 Td (dibangun, pencatatan keluar-masuk barang dan pengecekan sisa stok gudang masih mengandalkan buku catatan manual dan pemeriksaan fisik langsung) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 552.15 Td (di rak.) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 537.72 Td (Seiring bertambahnya variasi produk dan perputaran stok harian, pola kerja manual tersebut menimbulkan selisih antara catatan dan stok fisik,) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 527.29 Td (keterlambatan pemesanan ulang saat barang habis, serta risiko terbukanya informasi sensitif \(seperti harga beli modal dan omzet toko\) kepada) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 516.86 Td (staf gudang. Oleh karena itu diperlukan analisis awal untuk merumuskan masalah, memetakan stakeholder, menetapkan tujuan terukur, dan) Tj ET
+BT /F1 7.45 Tf 0.140 0.180 0.220 rg 38.00 506.43 Td (membatasi ruang lingkup pembangunan sistem berbasis web.) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 429.35 519.28 68.10 re B Q
+q 0.086 0.396 0.204 rg 38.00 429.35 3.20 68.10 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 485.85 Td (Problem Statement \(Pernyataan Masalah Utama\)) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 474.35 Td (Toko Agen Sembako H. Mulyono belum memiliki sistem terpusat untuk mencatat arus barang masuk/keluar, memantau stok minimum secara) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 463.45 Td (otomatis, serta memisahkan hak akses data finansial antara pemilik toko dan pegawai gudang. Akibatnya, pencatatan manual rawan salah) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 452.55 Td (hitung dan hilang, pengisian ulang stok kerap terlambat hingga mengganggu penjualan, penyusunan laporan laba rugi memakan waktu lama,) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 441.65 Td (dan rahasia harga beli modal tidak terlindungi dengan baik.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 408.35 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 410.15 Td (1.2 Rincian Masalah Saat Ini \(As-Is\) & Dampak Bisnis) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 390.57 42.00 14.78 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 42.20 396.35 Td (ID) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 80.00 390.57 175.00 14.78 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 84.20 396.35 Td (Masalah Operasional Saat Ini \(As-Is\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 255.00 390.57 145.00 14.78 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 259.20 396.35 Td (Akar Penyebab Utama) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 400.00 390.57 157.28 14.78 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 404.20 396.35 Td (Dampak bagi Toko & Pengguna) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 359.22 42.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 381.80 Td (PRB-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 359.22 175.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 381.80 Td (Selisih antara stok catatan dan stok fisik di gudang.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 255.00 359.22 145.00 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 381.80 Td (Pencatatan manual di buku/kertas rawan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 373.41 Td (lupa tulis, salah hitung, dan tidak ada riwayat) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 365.03 Td (koreksi \(audit trail\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 400.00 359.22 157.28 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 381.80 Td (Stok tampak ada padahal habis, atau barang) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 373.41 Td (menumpuk tanpa terpantau; sulit menelusuri) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 365.03 Td (kesalahan input.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 327.86 42.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 350.44 Td (PRB-02) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 327.86 175.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 350.44 Td (Informasi harga beli \(modal\) dan omzet berisiko) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 342.06 Td (terlihat pegawai.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 255.00 327.86 145.00 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 350.44 Td (Tidak adanya pemisahan hak akses \(RBAC\)) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 342.06 Td (berbasis akun login antara pemilik toko dan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 333.67 Td (staf gudang.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 400.00 327.86 157.28 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 350.44 Td (Kerahasiaan margin usaha dan data keuangan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 342.06 Td (pemilik toko tidak terjaga.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 296.51 42.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 319.09 Td (PRB-03) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 296.51 175.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 319.09 Td (Keterlambatan pemesanan ulang \(restock\) barang) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 310.70 Td (yang hampir habis.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 255.00 296.51 145.00 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 319.09 Td (Tidak ada batas stok minimum otomatis) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 310.70 Td (maupun peringatan dini \(alert\) beserta) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 302.32 Td (kontak cepat ke supplier.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 400.00 296.51 157.28 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 319.09 Td (Kehilangan peluang penjualan saat barang utama) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 310.70 Td (\(beras, minyak, gula\) kosong mendadak.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 265.15 42.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 287.73 Td (PRB-04) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 265.15 175.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 287.73 Td (Proses identifikasi & pencatatan barang harian) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 279.35 Td (lambat.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 255.00 265.15 145.00 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 287.73 Td (Pencarian nama barang dilakukan manual) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 279.35 Td (tanpa dukungan barcode kemasan maupun) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 270.96 Td (nomor SKU terstruktur.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 400.00 265.15 157.28 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 287.73 Td (Antrean pencatatan saat bongkar muat supplier) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 279.35 Td (dan potensi salah pilih barang yang namanya) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 270.96 Td (mirip.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 233.80 42.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 256.38 Td (PRB-05) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 233.80 175.00 31.36 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 256.38 Td (Rekap laporan penjualan, laba kotor, dan sisa stok) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 247.99 Td (lambat.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 255.00 233.80 145.00 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 256.38 Td (Harus menjumlah ulang nota kertas satu per) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 247.99 Td (satu per periode dan tidak tersedia bukti) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 259.20 239.61 Td (faktur digital.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 400.00 233.80 157.28 31.36 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 256.38 Td (Pemilik kesulitan mengambil keputusan kulakan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 404.20 247.99 Td (dan mengevaluasi keuntungan harian/bulanan.) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 170.60 519.28 57.20 re B Q
+q 0.086 0.396 0.204 rg 38.00 170.60 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 216.20 Td (Peluang Perbaikan Melalui Digitalisasi Web) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 204.70 Td (Solusi yang diusulkan adalah aplikasi web terpusat berbasis Node.js/Express, React, dan MySQL yang dapat diakses dari laptop maupun HP) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 193.80 Td (tanpa instalasi rumit. Pendekatan web memungkinkan penerapan autentikasi aman \(2 role\), pemindaian barcode kamera/USB, peringatan) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 182.90 Td (stok otomatis, tautan pemesanan WhatsApp ke supplier aktif, serta rekap laporan CSV & cetak faktur instan.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  Dokumen Analisis Awal  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 1 dari 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 16452 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (BAB 2  Х  Identifikasi Stakeholder & Pemetaan Peran) Tj ET
+BT /F1 7.30 Tf 0.140 0.180 0.220 rg 38.00 779.59 Td (Identifikasi stakeholder dilakukan agar seluruh kebutuhan, kepentingan, dan batasan dari pihak yang terdampak maupun yang terlibat dalam) Tj ET
+BT /F1 7.30 Tf 0.140 0.180 0.220 rg 38.00 769.37 Td (pengembangan sistem terakomodasi sejak tahap awal.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 747.45 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 749.25 Td (2.1 Daftar Stakeholder Proyek \(Internal & Eksternal\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 729.57 42.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 42.20 735.40 Td (ID) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 80.00 729.57 112.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 84.20 735.40 Td (Stakeholder / Pihak) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 192.00 729.57 62.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 196.20 735.40 Td (Kategori) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 254.00 729.57 215.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 258.20 735.40 Td (Kepentingan, Peran & Kebutuhan Utama) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 469.00 729.57 88.28 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 473.20 735.40 Td (Pengaruh) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 689.73 42.00 39.84 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 720.75 Td (STK-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 689.73 112.00 39.84 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 720.75 Td (Pemilik Toko / Admin) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 712.36 Td (\(H. Mulyono\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 192.00 689.73 62.00 39.84 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 720.75 Td (Internal) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 712.36 Td (\(Pengguna Inti\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 254.00 689.73 215.00 39.84 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 720.75 Td (Pengambil keputusan & pemilik bisnis. Membutuhkan visibilitas penuh) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 712.36 Td (atas stok, harga beli modal, omzet, laba kotor, pengelolaan akun) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 703.98 Td (pegawai, supplier, stok opname, pembatalan transaksi salah, dan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 695.59 Td (laporan.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 469.00 689.73 88.28 39.84 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 473.20 720.75 Td (Sangat Tinggi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 649.89 42.00 39.84 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 680.91 Td (STK-02) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 649.89 112.00 39.84 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 680.91 Td (Pegawai Gudang) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 672.52 Td (\(Staf Operasional\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 192.00 649.89 62.00 39.84 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 680.91 Td (Internal) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 672.52 Td (\(Pengguna Inti\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 254.00 649.89 215.00 39.84 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 680.91 Td (Pelaksana bongkar muat & pencatatan harian. Membutuhkan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 672.52 Td (antarmuka sederhana untuk scan barang masuk/keluar cepat, cek) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 664.14 Td (sisa stok, cetak label barcode & bukti faktur, serta kontak WA) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 655.75 Td (supplier tanpa akses ke data keuangan.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 469.00 649.89 88.28 39.84 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 473.20 680.91 Td (Tinggi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 618.44 42.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 641.07 Td (STK-03) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 618.44 112.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 641.07 Td (Mitra Pemasok /) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 632.68 Td (Supplier Barang) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 192.00 618.44 62.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 641.07 Td (Eksternal) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 632.68 Td (\(Non-Login\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 254.00 618.44 215.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 641.07 Td (Pihak pengirim stok komoditas. Membutuhkan kejelasan jenis) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 632.68 Td (barang, jumlah pesanan restock, dan komunikasi cepat \(via) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 624.30 Td (WhatsApp\) agar pengiriman tepat waktu sesuai kebutuhan toko.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 469.00 618.44 88.28 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 473.20 641.07 Td (Sedang) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 586.98 42.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 609.61 Td (STK-04) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 586.98 112.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 609.61 Td (Pelanggan Grosir /) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 601.23 Td (Eceran \(Toko/Warung\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 192.00 586.98 62.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 609.61 Td (Eksternal) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 601.23 Td (\(Tidak Langsung\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 254.00 586.98 215.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 609.61 Td (Penerima manfaat tidak langsung. Membutuhkan ketersediaan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 601.23 Td (barang sembako yang konsisten, harga jual akurat, dan nota/bukti) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 592.84 Td (transaksi barang keluar yang jelas.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 469.00 586.98 88.28 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 473.20 609.61 Td (Rendah-Sedang) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 555.53 42.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 578.16 Td (STK-05) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 555.53 112.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 578.16 Td (Tim Pengembang &) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 84.20 569.77 Td (Dosen Pengampu TIF708) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 192.00 555.53 62.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 578.16 Td (Akademik &) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 196.20 569.77 Td (Pengembangan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 254.00 555.53 215.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 578.16 Td (Tim 4 mahasiswa UPB \(analisis, perancangan, coding, pengujian,) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 569.77 Td (dokumentasi\) dan dosen pengampu sebagai penilai kesesuaian SRS,) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 258.20 561.39 Td (kualitas keamanan, pengujian, serta serah terima.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 469.00 555.53 88.28 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 473.20 578.16 Td (Tinggi) Tj ET
+q 0.086 0.396 0.204 rg 38.00 534.53 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 536.33 Td (2.2 Matriks Kepentingan-Pengaruh & Strategi Keterlibatan) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 516.65 140.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 42.20 522.48 Td (Kuadran Power-Interest) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 178.00 516.65 130.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 182.20 522.48 Td (Stakeholder Terkait) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 308.00 516.65 249.28 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 312.20 522.48 Td (Strategi Komunikasi & Keterlibatan Selama Proyek) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 493.58 140.00 23.07 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 507.83 Td (Pengaruh Tinggi ╖ Kepentingan Tinggi) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 499.44 Td (\(Manage Closely / Kelola Erat\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 178.00 493.58 130.00 23.07 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 182.20 507.83 Td (Pemilik Toko \(STK-01\), Tim & Dosen) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 182.20 499.44 Td (TIF708 \(STK-05\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 308.00 493.58 249.28 23.07 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 507.83 Td (Wawancara kebutuhan berkala, tinjauan prototipe/demo fitur, persetujuan) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 499.44 Td (SRS, pengujian UAT langsung, dan pengesahan serah terima \(BAST\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 462.13 140.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 484.76 Td (Pengaruh Sedang-Tinggi ╖ Kepentingan) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 476.37 Td (Tinggi) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 467.99 Td (\(Keep Satisfied & Consult\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 178.00 462.13 130.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 182.20 484.76 Td (Pegawai Gudang \(STK-02\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 308.00 462.13 249.28 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 484.76 Td (Libatkan dalam uji coba alur scan barcode & form harian, dengarkan kendala) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 476.37 Td (ukuran tombol/HP di gudang, lalu sediakan menu Panduan & video tutorial khusus) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 467.99 Td (pegawai.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 439.06 140.00 23.07 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 453.30 Td (Pengaruh Sedang ╖ Kepentingan Sedang) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 444.92 Td (\(Keep Informed\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 178.00 439.06 130.00 23.07 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 182.20 453.30 Td (Mitra Supplier \(STK-03\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 308.00 439.06 249.28 23.07 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 453.30 Td (Format pesan pemesanan WhatsApp yang rapi dan jelas memuat nama barang,) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 444.92 Td (SKU, dan catatan stok menipis dari sistem.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 407.60 140.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 430.23 Td (Pengaruh Rendah ╖ Kepentingan Tidak) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 421.85 Td (Langsung) Tj ET
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 413.46 Td (\(Monitor\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 178.00 407.60 130.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 182.20 430.23 Td (Pelanggan Grosir/Eceran \(STK-04\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 308.00 407.60 249.28 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 430.23 Td (Pantau ketersediaan barang cepat laku dan pastikan bukti transaksi tercetak) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 312.20 421.85 Td (akurat tanpa mengekspos data internal toko.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 386.60 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 388.40 Td (2.3 Pemetaan Aktor Sistem \(Role Login vs Entitas Eksternal\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 368.73 118.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 42.20 374.56 Td (Aktor / Entitas) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 156.00 368.73 82.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 160.20 374.56 Td (Punya Akun Login?) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 238.00 368.73 92.00 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 242.20 374.56 Td (Kode Role / Status) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 330.00 368.73 227.28 14.88 re B Q
+BT /F2 6.70 Tf 1.000 1.000 1.000 rg 334.20 374.56 Td (Ringkasan Hak Akses di Dalam Sistem) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 337.27 118.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 359.90 Td (Administrator \(Pemilik\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 156.00 337.27 82.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 160.20 359.90 Td (Ya \(Tab Admin\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 238.00 337.27 92.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 242.20 359.90 Td (ADMIN) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 330.00 337.27 227.28 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 359.90 Td (Akses penuh: Dashboard + omzet, Data Barang \(CRUD + opname\), Scan,) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 351.52 Td (Akun Pegawai, Supplier \(CRUD\), Riwayat Transaksi \(+ void\), Laporan,) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 343.13 Td (Log aktivitas, dan Panduan.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 305.82 118.00 31.46 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 328.45 Td (Pegawai Gudang) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 156.00 305.82 82.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 160.20 328.45 Td (Ya \(Tab Pegawai\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 238.00 305.82 92.00 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 242.20 328.45 Td (STAF_GUDANG) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 330.00 305.82 227.28 31.46 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 328.45 Td (Akses operasional: Dashboard tanpa omzet, Data Barang \(lihat & cetak) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 320.06 Td (barcode tanpa harga beli\), Scan Masuk/Keluar, Supplier \(lihat & WA\),) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 311.68 Td (Transaksi \(catat & bukti\), dan Panduan.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 282.75 118.00 23.07 re B Q
+BT /F2 6.45 Tf 0.120 0.160 0.220 rg 42.20 296.99 Td (Supplier & Pelanggan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 156.00 282.75 82.00 23.07 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 160.20 296.99 Td (Tidak) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 238.00 282.75 92.00 23.07 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 242.20 296.99 Td (EXTERNAL) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 330.00 282.75 227.28 23.07 re B Q
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 296.99 Td (Tidak melakukan login. Supplier dihubungi melalui tautan WhatsApp dari) Tj ET
+BT /F1 6.45 Tf 0.120 0.160 0.220 rg 334.20 288.61 Td (aplikasi; pelanggan menerima dampak ketersediaan stok & cetak faktur.) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 219.55 519.28 57.20 re B Q
+q 0.086 0.396 0.204 rg 38.00 219.55 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 265.15 Td (Prinsip Keamanan Aktor Sejak Analisis Awal) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 253.65 Td (Keputusan desain paling penting dari pemetaan stakeholder adalah penerapan prinsip hak akses minimum \(least privilege\). Aplikasi hanya) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 242.75 Td (memiliki 2 role login \(ADMIN dan STAF_GUDANG\) agar sederhana bagi operasional toko sembako, namun dipisahkan tegas baik di antarmuka) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 231.85 Td (web maupun di otorisasi backend API \(termasuk menyembunyikan nilai harga_beli menjadi null bagi akun pegawai\).) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  Dokumen Analisis Awal  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 2 dari 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 18176 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (BAB 3  Х  Tujuan Proyek, Indikator Keberhasilan & Kebutuhan Awal) Tj ET
+q 0.941 0.992 0.957 rg 0.730 0.960 0.810 RG 0.55 w 38.00 729.69 519.28 57.20 re B Q
+q 0.086 0.396 0.204 rg 38.00 729.69 3.20 57.20 re f Q
+BT /F2 7.85 Tf 0.086 0.396 0.204 rg 48.00 775.29 Td (Tujuan Umum Proyek) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 763.79 Td (Membangun Sistem Informasi Manajemen Barang Masuk & Keluar Gudang berbasis web untuk Toko Agen Sembako H. Mulyono yang akurat,) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 752.89 Td (cepat digunakan melalui laptop maupun HP, aman dalam memisahkan data sensitif antara Admin dan Pegawai, serta memudahkan pemantauan) Tj ET
+BT /F1 7.55 Tf 0.140 0.180 0.220 rg 48.00 741.99 Td (stok minimum dan penyusunan laporan penjualan maupun laba kotor secara real-time.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 708.69 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 710.49 Td (3.1 Tujuan Khusus Proyek & Indikator Keberhasilan \(SMART\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 690.98 42.00 14.71 re B Q
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 42.20 696.74 Td (ID) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 80.00 690.98 48.00 14.71 re B Q
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 84.20 696.74 Td (Menjawab) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 128.00 690.98 196.00 14.71 re B Q
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 132.20 696.74 Td (Tujuan Khusus Proyek) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 324.00 690.98 233.28 14.71 re B Q
+BT /F2 6.65 Tf 1.000 1.000 1.000 rg 328.20 696.74 Td (Indikator / Target Keberhasilan Terukur) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 659.82 42.00 31.16 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 42.20 682.25 Td (OBJ-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 659.82 48.00 31.16 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 84.20 682.25 Td (PRB-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 128.00 659.82 196.00 31.16 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 682.25 Td (Digitalisasi pencatatan barang masuk, keluar, dan stok) Tj ET
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 673.93 Td (opname secara terpusat.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 324.00 659.82 233.28 31.16 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 682.25 Td (100% mutasi stok tercatat dalam basis data relasional \(MySQL\), bebas) Tj ET
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 673.93 Td (stok minus, dan selisih opname serta pembatalan tercatat otomatis di) Tj ET
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 665.61 Td (riwayat & log aktivitas.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 636.98 42.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 42.20 651.09 Td (OBJ-02) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 636.98 48.00 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 84.20 651.09 Td (PRB-02) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 128.00 636.98 196.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 651.09 Td (Melindungi kerahasiaan harga beli modal, omzet, dan laporan) Tj ET
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 642.77 Td (keuangan.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 324.00 636.98 233.28 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 651.09 Td (100% endpoint admin menolak akun STAF_GUDANG \(HTTP 403\), dan field) Tj ET
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 642.77 Td (harga_beli dikembalikan null pada seluruh API bagi pegawai.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 614.14 42.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 42.20 628.25 Td (OBJ-03) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 614.14 48.00 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 84.20 628.25 Td (PRB-03) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 128.00 614.14 196.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 628.25 Td (Mempercepat deteksi dini stok menipis dan pemesanan ulang) Tj ET
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 619.93 Td (ke pemasok.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 324.00 614.14 233.28 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 628.25 Td (Notifikasi lonceng aktif otomatis begitu stok <= batas minimum tanpa) Tj ET
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 619.93 Td (duplikat, dilengkapi tombol pesan cepat WhatsApp ke supplier aktif terkait.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 591.30 42.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 42.20 605.41 Td (OBJ-04) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 591.30 48.00 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 84.20 605.41 Td (PRB-04) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 128.00 591.30 196.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 605.41 Td (Mempercepat identifikasi barang harian dengan dukungan) Tj ET
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 597.09 Td (barcode & SKU.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 324.00 591.30 233.28 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 605.41 Td (Waktu pencarian barcode/SKU <= 2 detik \(target NFR-01\), mendukung) Tj ET
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 597.09 Td (kamera HP/laptop, scanner USB, dan cetak stiker barcode Code-128.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 568.46 42.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 42.20 582.57 Td (OBJ-05) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 568.46 48.00 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 84.20 582.57 Td (PRB-05) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 128.00 568.46 196.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 582.57 Td (Menyediakan laporan penjualan, laba kotor, dan sisa stok) Tj ET
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 574.25 Td (yang siap pakai.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 324.00 568.46 233.28 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 582.57 Td (Filter periode \(hari ini, 7 hari, bulan ini, kustom\), Export CSV kompatibel) Tj ET
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 574.25 Td (Excel, serta cetak bukti faktur transaksi dalam hitungan detik.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 545.62 42.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 42.20 559.73 Td (OBJ-06) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 545.62 48.00 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 84.20 559.73 Td (Umum) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 128.00 545.62 196.00 22.84 re B Q
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 559.73 Td (Memastikan sistem mudah dipelajari oleh pemilik toko dan) Tj ET
+BT /F2 6.40 Tf 0.120 0.160 0.220 rg 132.20 551.41 Td (pegawai gudang.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 324.00 545.62 233.28 22.84 re B Q
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 559.73 Td (Tersedia halaman Panduan interaktif di dalam web beserta video tutorial) Tj ET
+BT /F1 6.40 Tf 0.120 0.160 0.220 rg 328.20 551.41 Td (terpisah sesuai role \(Admin & Pegawai\) berbahasa Indonesia.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 523.62 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 525.42 Td (3.2 Gambaran Kebutuhan Fungsional Awal \(High-Level FR\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 506.93 46.00 13.68 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 42.20 512.20 Td (Kode) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 84.00 506.93 112.00 13.68 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 88.20 512.20 Td (Modul / Area) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 196.00 506.93 280.00 13.68 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 200.20 512.20 Td (Kebutuhan Fungsional Tingkat Tinggi) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 476.00 506.93 81.28 13.68 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 480.20 512.20 Td (Aktor) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 485.38 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 498.78 Td (FR-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 84.00 485.38 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 498.78 Td (Autentikasi & Profil) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 485.38 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 498.78 Td (Login terpisah tab Admin/Pegawai, logout \(pencabutan token\), ubah profil & ganti kata sandi) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 490.66 Td (sendiri, serta pembatasan percobaan gagal \(rate limiter\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 476.00 485.38 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 498.78 Td (Semua) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 463.83 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 477.23 Td (FR-02) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 84.00 463.83 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 477.23 Td (Master Barang & Kategori) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 463.83 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 477.23 Td (Kelola data komoditas \(SKU, barcode, kategori, satuan, lokasi, harga beli/jual, stok min,) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 469.11 Td (foto kemasan\) & cetak label barcode SVG.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 476.00 463.83 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 477.23 Td (Admin*) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 442.28 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 455.68 Td (FR-03) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 84.00 442.28 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 455.68 Td (Akun Pegawai) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 442.28 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 455.68 Td (Pembuatan akun staf gudang, ubah jabatan/data, reset kata sandi, serta aktif/nonaktif) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 447.56 Td (akun tanpa merusak riwayat audit.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 476.00 442.28 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 455.68 Td (Admin) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 420.73 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 434.13 Td (FR-04) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 84.00 420.73 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 434.13 Td (Scan Barcode Cepat) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 420.73 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 434.13 Td (Pencarian barang via kamera, scanner USB, atau jembatan HP-ke-Laptop \(Wi-Fi lokal\),) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 426.01 Td (diikuti pencatatan stok masuk/keluar instan.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 476.00 420.73 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 434.13 Td (Semua) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 399.18 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 412.58 Td (FR-05) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 84.00 399.18 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 412.58 Td (Data Supplier) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 399.18 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 412.58 Td (Pengelolaan daftar pemasok \(perusahaan, PIC, telepon, kota, status aktif\) dan tautan) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 404.46 Td (kontak cepat WhatsApp.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 476.00 399.18 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 412.58 Td (Admin*) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 377.63 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 391.03 Td (FR-06) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 84.00 377.63 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 391.03 Td (Transaksi & Koreksi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 377.63 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 391.03 Td (Pencatatan faktur masuk/keluar \(termasuk multi-barang & angka desimal\), cetak bukti) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 382.91 Td (faktur, serta pembatalan transaksi \(void\) pengembali stok.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 476.00 377.63 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 391.03 Td (Semua*) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 356.08 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 369.48 Td (FR-07) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 84.00 356.08 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 369.48 Td (Peringatan Stok) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 196.00 356.08 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 369.48 Td (Deteksi otomatis stok <= batas minimum, badge lonceng notifikasi, tombol WA restock ke) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 361.36 Td (supplier aktif, dan pintasan isi stok.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 476.00 356.08 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 369.48 Td (Semua*) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 334.53 46.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 347.93 Td (FR-08) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 84.00 334.53 112.00 21.55 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 88.20 347.93 Td (Dashboard, Laporan & Panduan) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 196.00 334.53 280.00 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 347.93 Td (Ringkasan KPI & grafik kategori, laporan Penjualan/Laba Kotor/Sisa Stok + Export CSV, log) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 200.20 339.81 Td (aktivitas Admin, serta menu Panduan & video tutorial.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 476.00 334.53 81.28 21.55 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 480.20 347.93 Td (Admin*) Tj ET
+BT /F1 6.50 Tf 0.390 0.450 0.420 rg 38.00 323.03 Td (Catatan: Tanda bintang \(*\) menandakan pegawai hanya memperoleh akses baca/operasional terbatas sesuai matriks RBAC pada Bab 2.3.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 300.43 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 302.23 Td (3.3 Kebutuhan Non-Fungsional Awal \(NFR\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 283.75 46.00 13.68 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 42.20 289.02 Td (Kode) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 84.00 283.75 108.00 13.68 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 88.20 289.02 Td (Aspek Kualitas) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 192.00 283.75 365.28 13.68 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 196.20 289.02 Td (Kriteria / Target Awal yang Ditetapkan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 269.75 46.00 14.00 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 42.20 275.56 Td (NFR-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 84.00 269.75 108.00 14.00 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 88.20 275.56 Td (Performa) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 192.00 269.75 365.28 14.00 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 196.20 275.56 Td (Waktu respons endpoint inti dan pencarian scan barcode <= 2.000 ms \(2 detik\) pada kondisi normal/warm.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 255.75 46.00 14.00 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 42.20 261.56 Td (NFR-02) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 84.00 255.75 108.00 14.00 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 88.20 261.56 Td (Keandalan & Integritas) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 192.00 255.75 365.28 14.00 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 196.20 261.56 Td (Transaksi mutasi stok berjalan atomik \(SQL transaction + row lock\) agar tidak terjadi stok minus atau data korup.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 234.07 46.00 21.68 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 42.20 247.56 Td (NFR-03) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 84.00 234.07 108.00 21.68 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 88.20 247.56 Td (Keamanan & Privasi) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 192.00 234.07 365.28 21.68 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 196.20 247.56 Td (Kata sandi di-hash \(scrypt\), token sesi HMAC-SHA256, proteksi brute-force, query berparameter anti-SQLi, dan isolasi) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 196.20 239.37 Td (RBAC ketat.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 212.39 46.00 21.68 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 42.20 225.88 Td (NFR-04) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 84.00 212.39 108.00 21.68 re B Q
+BT /F2 6.30 Tf 0.120 0.160 0.220 rg 88.20 225.88 Td (Kemudahan Pakai \(UX\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 192.00 212.39 365.28 21.68 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 196.20 225.88 Td (Antarmuka web responsif \(laptop & HP\), berbahasa Indonesia sederhana, disertai panduan tertulis dan video tutorial per) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 196.20 217.69 Td (role.) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  Dokumen Analisis Awal  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 3 dari 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 13018 >>
+stream
+q 0.086 0.396 0.204 rg 38.00 789.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 791.69 Td (BAB 4  Х  Ruang Lingkup Awal, Batasan, Risiko & Pengesahan) Tj ET
+q 0.086 0.396 0.204 rg 38.00 772.89 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 774.69 Td (4.1 Ruang Lingkup Awal Proyek \(In-Scope vs Out-of-Scope\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 755.74 259.64 14.15 re B Q
+BT /F2 6.60 Tf 1.000 1.000 1.000 rg 42.20 761.23 Td (Termasuk Ruang Lingkup Awal \(In-Scope\)) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 297.64 755.74 259.64 14.15 re B Q
+BT /F2 6.60 Tf 1.000 1.000 1.000 rg 301.84 761.23 Td (Di Luar Ruang Lingkup Awal \(Out-of-Scope\)) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 733.66 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 747.35 Td (Х Aplikasi web responsif \(desktop & mobile browser\) untuk 1 lokasi Toko Agen) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 739.16 Td (Sembako H. Mulyono.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 297.64 733.66 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 747.35 Td (Х Pengelolaan multi-cabang gudang terpisah maupun sinkronisasi antar cabang.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 711.58 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 725.27 Td (Х Autentikasi 2 role \(ADMIN & STAF_GUDANG\), pemisahan tab login, profil & ganti) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 717.08 Td (kata sandi aman.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 297.64 711.58 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 725.27 Td (Х Sistem kasir POS eceran lengkap \(cetak struk thermal 58mm otomatis,) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 717.08 Td (promo/diskon member, piutang/bon pelanggan\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 689.50 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 703.19 Td (Х Master barang, kategori, foto kemasan, multi-satuan, SKU unik, barcode, dan cetak) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 695.00 Td (label SVG Code-128.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 297.64 689.50 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 703.19 Td (Х Akuntansi buku besar lengkap, jurnal otomatis, laporan neraca, perhitungan gaji) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 695.00 Td (pegawai, dan pelaporan pajak.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 667.42 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 681.11 Td (Х Pencatatan barang masuk/keluar \(satuan & multi-item, termasuk desimal\), stok) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 672.92 Td (opname, dan void faktur.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 297.64 667.42 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 681.11 Td (Х Integrasi payment gateway \(QRIS/transfer otomatis\), marketplace eksternal,) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 672.92 Td (atau kurir ekspedisi.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 645.34 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 659.03 Td (Х Notifikasi stok menipis otomatis + tautan pesan WhatsApp \(wa.me\) ke supplier) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 650.84 Td (aktif.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 297.64 645.34 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 659.03 Td (Х Pengiriman pesan WhatsApp otomatis terjadwal lewat WhatsApp Business API) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 650.84 Td (berbayar \(blast/webhook\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 623.26 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 636.95 Td (Х Dashboard ringkasan, laporan Penjualan/Laba Kotor/Sisa Stok \(Export CSV &) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 42.20 628.76 Td (cetak\), serta Panduan & video tutorial.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 297.64 623.26 259.64 22.08 re B Q
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 636.95 Td (Х Aplikasi mobile native \(APK Android Play Store / iOS App Store\) di luar akses) Tj ET
+BT /F1 6.30 Tf 0.120 0.160 0.220 rg 301.84 628.76 Td (browser web.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 603.26 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 605.06 Td (4.2 Asumsi, Batasan Awal & Identifikasi Risiko Proyek) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 586.48 42.00 13.78 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 42.20 591.80 Td (ID) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 80.00 586.48 148.00 13.78 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 84.20 591.80 Td (Risiko / Kendala Awal) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 228.00 586.48 52.00 13.78 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 232.20 591.80 Td (Tingkat) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 280.00 586.48 277.28 13.78 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 284.20 591.80 Td (Asumsi / Strategi Mitigasi Awal) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 564.83 42.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 578.28 Td (RSK-01) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 564.83 148.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 578.28 Td (Perubahan kebutuhan fitur di tengah) Tj ET
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 570.15 Td (pengerjaan \(scope creep\).) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 228.00 564.83 52.00 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 232.20 578.28 Td (Sedang) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 564.83 277.28 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 578.28 Td (Kunci kebutuhan prioritas pada dokumen SRS dan fokuskan iterasi pertama pada fitur inti) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 570.15 Td (gudang \(MVP\).) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 543.18 42.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 556.63 Td (RSK-02) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 543.18 148.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 556.63 Td (Kualitas kamera laptop buram saat memindai) Tj ET
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 548.50 Td (barcode kemasan.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 228.00 543.18 52.00 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 232.20 556.63 Td (Sedang) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 543.18 277.28 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 556.63 Td (Sediakan 3 alternatif input: scanner USB, unggah foto kemasan, dan jembatan kamera HP) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 548.50 Td (via Wi-Fi lokal.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 521.53 42.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 534.98 Td (RSK-03) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 80.00 521.53 148.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 534.98 Td (Koneksi internet atau cold-start hosting) Tj ET
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 526.85 Td (cloud sempat lambat.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 228.00 521.53 52.00 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 232.20 534.98 Td (Sedang) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 280.00 521.53 277.28 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 534.98 Td (Gunakan endpoint bootstrap terpadu 1-request, retry otomatis pada frontend, dan) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 526.85 Td (lingkungan lokal MySQL untuk uji cepat.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 499.88 42.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 513.33 Td (RSK-04) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 80.00 499.88 148.00 21.65 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 513.33 Td (Kebocoran kata sandi / salah pakai akun pada) Tj ET
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 84.20 505.20 Td (komputer bersama.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 228.00 499.88 52.00 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 232.20 513.33 Td (Tinggi) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 280.00 499.88 277.28 21.65 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 513.33 Td (Hash scrypt, rate limiter 5x gagal, tombol Keluar pembersih state, serta pencabutan token) Tj ET
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 284.20 505.20 Td (otomatis saat ganti sandi.) Tj ET
+q 0.086 0.396 0.204 rg 38.00 479.88 3.00 11.00 re f Q
+BT /F2 9.00 Tf 0.078 0.325 0.176 rg 46.00 481.68 Td (4.3 Peta Tahapan Proyek & Keterkaitan Dokumen PSI) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 38.00 463.29 112.00 13.58 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 42.20 468.51 Td (Tahap / Fase) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 150.00 463.29 195.00 13.58 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 154.20 468.51 Td (Aktivitas Utama) Tj ET
+q 0.086 0.396 0.204 rg 0.760 0.840 0.790 RG 0.45 w 345.00 463.29 212.28 13.58 re B Q
+BT /F2 6.55 Tf 1.000 1.000 1.000 rg 349.20 468.51 Td (Dokumen / Luaran Proyek) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 449.29 112.00 14.00 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 455.19 Td (1. Inisiasi & Analisis Awal) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 150.00 449.29 195.00 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 154.20 455.19 Td (Identifikasi masalah, stakeholder, tujuan, & ruang lingkup awal.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 345.00 449.29 212.28 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 349.20 455.19 Td (Dokumen Analisis Awal Proyek \(dokumen ini\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 435.29 112.00 14.00 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 441.19 Td (2. Spesifikasi & Desain) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 150.00 435.29 195.00 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 154.20 441.19 Td (Penyusunan kebutuhan rinci, use case, ERD, dan desain UI.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 345.00 435.29 212.28 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 349.20 441.19 Td (Dokumen SRS & Rancangan Sistem) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 421.29 112.00 14.00 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 427.19 Td (3. Implementasi & Uji) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 150.00 421.29 195.00 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 154.20 427.19 Td (Pengembangan React + Express + MySQL serta uji fungsional.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 345.00 421.29 212.28 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 349.20 427.19 Td (Rencana Pengujian & Bug Tracker) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 407.29 112.00 14.00 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 413.19 Td (4. Evaluasi & UAT) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 150.00 407.29 195.00 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 154.20 413.19 Td (Validasi hasil uji terhadap SRS & umpan balik pengguna toko.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 345.00 407.29 212.28 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 349.20 413.19 Td (Laporan Evaluasi, UAT & Launch Checklist) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 38.00 393.29 112.00 14.00 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 399.19 Td (5. Kualitas & Keamanan) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 150.00 393.29 195.00 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 154.20 399.19 Td (Audit kode, pemeriksaan keamanan, & rencana pemeliharaan.) Tj ET
+q 1.000 1.000 1.000 rg 0.810 0.860 0.830 RG 0.45 w 345.00 393.29 212.28 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 349.20 399.19 Td (Laporan Kualitas, Keamanan & Pemeliharaan \(BAB 13\)) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 38.00 379.29 112.00 14.00 re B Q
+BT /F2 6.25 Tf 0.120 0.160 0.220 rg 42.20 385.19 Td (6. Dokumentasi & BAST) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 150.00 379.29 195.00 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 154.20 385.19 Td (Pelengkapan dokumentasi akhir, tinjauan silang & serah terima.) Tj ET
+q 0.962 0.986 0.969 rg 0.810 0.860 0.830 RG 0.45 w 345.00 379.29 212.28 14.00 re B Q
+BT /F1 6.25 Tf 0.120 0.160 0.220 rg 349.20 385.19 Td (Paket 6 PDF Dokumentasi, Laporan Akhir & BAST \(BAB 14\)) Tj ET
+q 0.80 0.86 0.82 RG 0.5 w 38.00 30.00 m 557.28 30.00 l S Q
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 38.00 19.00 Td (Proyek Sistem Informasi \(TIF708\)  |  Dokumen Analisis Awal  -  Toko Agen Sembako H. Mulyono) Tj ET
+BT /F1 7.00 Tf 0.400 0.460 0.420 rg 504.15 19.00 Td (Halaman 4 dari 4) Tj ET
+endstream
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000141 00000 n 
+0000000238 00000 n 
+0000000340 00000 n 
+0000000435 00000 n 
+0000000540 00000 n 
+0000000702 00000 n 
+0000014169 00000 n 
+0000014332 00000 n 
+0000030838 00000 n 
+0000031002 00000 n 
+0000049232 00000 n 
+0000049396 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+62468
+%%EOF
